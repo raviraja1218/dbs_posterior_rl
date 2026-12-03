@@ -1,10 +1,10 @@
 F1: 100/100 runs finite and bounded
 F2: finite True, corr(amplitude, STN rate) = 0.55
-F3 target 0: max normalised error 0.64
-F3 target 1: max normalised error 1.63
-F3 target 2: max normalised error 5.76
-F3 target 3: max normalised error 0.74
-F3 target 4: max normalised error 4.04
+F3 target 0: fitted 0.99 vs unfitted 3.99 (ratio 0.25; within 25%/3 Hz: True)  359 s
+F3 target 1: fitted 1.01 vs unfitted 3.35 (ratio 0.30; within 25%/3 Hz: False)  451 s
+F3 target 2: fitted 1.55 vs unfitted 5.69 (ratio 0.27; within 25%/3 Hz: False)  360 s
+F3 target 3: fitted 1.70 vs unfitted 2.87 (ratio 0.59; within 25%/3 Hz: False)  305 s
+F3 target 4: fitted 1.14 vs unfitted 3.34 (ratio 0.34; within 25%/3 Hz: False)  286 s
 F1_prior_robustness      PASS
 F2_amplitude_switching   PASS
 F3_meanfield_fit         FAIL
