@@ -1,0 +1,6 @@
+healthy  STN 18.2  GPe 53.8 spikes/s  peak 25.0 Hz
+pd       STN 22.3  GPe 46.1 spikes/s  peak 20.0 Hz
+mean-field DBS change in 7-35 Hz power (%): {20: 18.4, 60: -25.0, 130: -71.2, 180: -93.2}
+M1_pd_beta_peak        PASS
+M2_power_ratio         PASS
+OVERALL PASS
