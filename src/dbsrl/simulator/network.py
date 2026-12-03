@@ -27,7 +27,6 @@ POPS = ("th", "stn", "gpe", "gpi", "d2", "d1", "rs", "fsi")
 DEFAULT_PARAMS = dict(pd=0.0, g_stn_gpe=1.0, g_gpe_stn=1.0, g_gpe_gpe=1.0, g_str_gpe=1.0,
                       g_ctx_stn=1.0, g_gpi_th=1.0, I_stn_bias=0.0, I_gpe_app=3.0, noise_sd=0.0)
 PARAM_NAMES = tuple(DEFAULT_PARAMS)
-RING = 600
 
 # kernel name -> (source population, config synapse key)
 KERNEL_MAP = {"S7": ("th", "th_to_rs"), "S2a": ("stn", "stn_to_gpe_ampa"), "S2an": ("stn", "stn_to_gpe_nmda"),
@@ -63,6 +62,7 @@ def _build(cfg_path: str, dt: float):
     cfg = nj.load_config(cfg_path)
     P = {k: {kk: F32(v) for kk, v in nj.cell_params(cfg, k).items()} for k in nj.CELL_TYPES}
     KT = kernel_table(cfg, dt)
+    RING = max(D for *_, D in KT.values()) + 2          # delay ring length in steps (depends on dt)
     syn = cfg["synapses"]
     E = {k: float(v["E"]) for k, v in syn.items() if "E" in v}
     tau_i = float(cfg["populations"]["str"]["gaba_gate"]["tau_i"])
