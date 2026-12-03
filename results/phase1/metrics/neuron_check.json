@@ -1,0 +1,79 @@
+{
+ "target": "MARE <= 0.10 over levels with reference >= 5 Hz, rheobase within one level",
+ "conditions": {
+  "th": {
+   "mare": 0.0,
+   "max_abs_diff_hz": 0.0,
+   "rheobase_ref_uA": 0.0,
+   "rheobase_jax_uA": 0.0,
+   "PASS": true
+  },
+  "stn": {
+   "mare": 0.0,
+   "max_abs_diff_hz": 0.0,
+   "rheobase_ref_uA": 0.0,
+   "rheobase_jax_uA": 0.0,
+   "PASS": true
+  },
+  "gpe": {
+   "mare": 0.0,
+   "max_abs_diff_hz": 0.0,
+   "rheobase_ref_uA": -2.0,
+   "rheobase_jax_uA": -2.0,
+   "PASS": true
+  },
+  "gpi": {
+   "mare": 0.0,
+   "max_abs_diff_hz": 0.0,
+   "rheobase_ref_uA": -2.0,
+   "rheobase_jax_uA": -2.0,
+   "PASS": true
+  },
+  "str_healthy": {
+   "mare": 0.0,
+   "max_abs_diff_hz": 0.0,
+   "rheobase_ref_uA": 3.0,
+   "rheobase_jax_uA": 3.0,
+   "PASS": true
+  },
+  "str_pd": {
+   "mare": 0.0,
+   "max_abs_diff_hz": 0.0,
+   "rheobase_ref_uA": 2.0,
+   "rheobase_jax_uA": 2.0,
+   "PASS": true
+  },
+  "ctx_rs": {
+   "mare": 0.0,
+   "max_abs_diff_hz": 0.0,
+   "rheobase_ref_uA": 4.0,
+   "rheobase_jax_uA": 4.0,
+   "PASS": true
+  },
+  "ctx_fsi": {
+   "mare": 0.00037230081906180194,
+   "max_abs_diff_hz": 0.5,
+   "rheobase_ref_uA": 4.0,
+   "rheobase_jax_uA": 4.0,
+   "PASS": true
+  }
+ },
+ "PASS": true,
+ "device": "cuda:0",
+ "provenance": {
+  "simulator_version": "1.0.0+a47030b53f6a",
+  "git_hash": "a47030b53f6a449c6eabae4afa62b7909ce91dad",
+  "config_path": "configs/phase1_sim.yaml",
+  "config_sha256": "3905dd129121a44ef94957290cb044b40db90717cb9b4be2bb369a3103551c41",
+  "seed": 0,
+  "params": {
+   "T_ms": 2500.0,
+   "window_start_ms": 500.0,
+   "dt": 0.01
+  },
+  "created_utc": "2026-12-03T08:51:47Z",
+  "python": "3.10.22",
+  "jax": "0.6.2",
+  "reference_csv_sha256": "da3788d1766f118d6614a8adb209dab4d0d3258b89a4b913c530793535f8bb4f"
+ }
+}

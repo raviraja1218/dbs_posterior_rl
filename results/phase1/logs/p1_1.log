@@ -1,0 +1,9 @@
+th           MARE 0.0000  max|diff| 0.00 Hz  PASS
+stn          MARE 0.0000  max|diff| 0.00 Hz  PASS
+gpe          MARE 0.0000  max|diff| 0.00 Hz  PASS
+gpi          MARE 0.0000  max|diff| 0.00 Hz  PASS
+str_healthy  MARE 0.0000  max|diff| 0.00 Hz  PASS
+str_pd       MARE 0.0000  max|diff| 0.00 Hz  PASS
+ctx_rs       MARE 0.0000  max|diff| 0.00 Hz  PASS
+ctx_fsi      MARE 0.0004  max|diff| 0.50 Hz  PASS
+OVERALL PASS
