@@ -1,0 +1,9 @@
+th           done in  23.5 s
+stn          done in  66.3 s
+gpe          done in  31.1 s
+gpi          done in  30.1 s
+str_healthy  done in  27.7 s
+str_pd       done in  28.0 s
+ctx_rs       done in   6.6 s
+ctx_fsi      done in   6.3 s
+wrote /home/raviraja/projects/dbs_posterior_rl/configs/phase1_reference_fI.csv
