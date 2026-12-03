@@ -1,0 +1,14 @@
+{
+ "jax_version": "0.6.2",
+ "jax_devices": [
+  "cuda:0"
+ ],
+ "torch_version": "2.14.1+cu130",
+ "torch_cuda": "13.0",
+ "torch_cuda_available": true,
+ "tol": 0.0001,
+ "jax_rel_err": 1.8853774115845837e-06,
+ "torch_device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+ "torch_rel_err": 1.8853774115845837e-06,
+ "PASS": true
+}

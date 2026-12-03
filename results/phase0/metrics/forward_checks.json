@@ -1,0 +1,7 @@
+{
+ "torch_free_GB_before": 5.318377472,
+ "jax_4GiB": true,
+ "torch_op": true,
+ "jax_after_torch": true,
+ "PASS": true
+}
