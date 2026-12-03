@@ -1,0 +1,7 @@
+batch   256:    39.1 s per 5 s  ->    32.71 net-s/s,  100k x 5 s =    4.2 h,  peak GPU 0.11 GB
+batch   512:    44.1 s per 5 s  ->    58.04 net-s/s,  100k x 5 s =    2.4 h,  peak GPU 0.23 GB
+batch  1024:    45.5 s per 5 s  ->   112.42 net-s/s,  100k x 5 s =    1.2 h,  peak GPU 0.43 GB
+batch  2048:    48.5 s per 5 s  ->   211.18 net-s/s,  100k x 5 s =    0.7 h,  peak GPU 0.85 GB
+batch  4096:   132.2 s per 5 s  ->   154.87 net-s/s,  100k x 5 s =    0.9 h,  peak GPU 1.71 GB
+batch  8192:   300.1 s per 5 s  ->   136.47 net-s/s,  100k x 5 s =    1.0 h,  peak GPU 3.26 GB
+T1_throughput PASS (best 211.18, need 2.89)

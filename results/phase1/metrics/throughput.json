@@ -1,0 +1,81 @@
+{
+ "rows": [
+  {
+   "batch": 256,
+   "wall_s_per_5s": 39.13704586029053,
+   "throughput_net_s_per_s": 32.705585510191035,
+   "hours_100k_x_5s": 4.246641260882219,
+   "hours_100k_x_3s": 2.547984756529331,
+   "peak_gpu_gb": 0.109722368,
+   "finite": true
+  },
+  {
+   "batch": 512,
+   "wall_s_per_5s": 44.10934329032898,
+   "throughput_net_s_per_s": 58.03759042953792,
+   "hours_100k_x_5s": 2.3930850309423275,
+   "hours_100k_x_3s": 1.4358510185653965,
+   "peak_gpu_gb": 0.225367552,
+   "finite": true
+  },
+  {
+   "batch": 1024,
+   "wall_s_per_5s": 45.543914556503296,
+   "throughput_net_s_per_s": 112.4189707858326,
+   "hours_100k_x_5s": 1.235457751641257,
+   "hours_100k_x_3s": 0.7412746509847542,
+   "peak_gpu_gb": 0.425931008,
+   "finite": true
+  },
+  {
+   "batch": 2048,
+   "wall_s_per_5s": 48.48973250389099,
+   "throughput_net_s_per_s": 211.1787273559058,
+   "hours_100k_x_5s": 0.657684088865709,
+   "hours_100k_x_3s": 0.3946104533194254,
+   "peak_gpu_gb": 0.849749248,
+   "finite": true
+  },
+  {
+   "batch": 4096,
+   "wall_s_per_5s": 132.23934817314148,
+   "throughput_net_s_per_s": 154.87069683060943,
+   "hours_100k_x_5s": 0.896805475349538,
+   "hours_100k_x_3s": 0.5380832852097228,
+   "peak_gpu_gb": 1.705828608,
+   "finite": true
+  },
+  {
+   "batch": 8192,
+   "wall_s_per_5s": 300.13122606277466,
+   "throughput_net_s_per_s": 136.47363700647702,
+   "hours_100k_x_5s": 1.01769757101364,
+   "hours_100k_x_3s": 0.6106185426081842,
+   "peak_gpu_gb": 3.262948096,
+   "finite": true
+  }
+ ],
+ "gate_T1": {
+  "best_batch": 2048,
+  "best_throughput": 211.1787273559058,
+  "needed_5s": 2.8935185185185186,
+  "needed_3s": 1.7361111111111112,
+  "PASS": true
+ },
+ "PASS": true,
+ "device": "cuda:0",
+ "provenance": {
+  "simulator_version": "1.1.0+5131df96d13e",
+  "git_hash": "5131df96d13ebc4035f016605ec560984a568912",
+  "config_path": "configs/phase1_sim.yaml",
+  "config_sha256": "c99c197226eeb9d81195acf97d58cb4053c1c03f9972b60126ac469e1c2f3e67",
+  "seed": 0,
+  "params": {
+   "pd": 1.0,
+   "noise_sd": 0.5
+  },
+  "created_utc": "2026-12-03T14:16:33Z",
+  "python": "3.10.22",
+  "jax": "0.6.2"
+ }
+}
