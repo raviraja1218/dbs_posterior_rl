@@ -183,6 +183,26 @@ dbs:
   period_steps: "round((1000/f)/dt)"
   source_sweep_hz: [5, 200, 5]
 
+# ------------------------------------------------------------------ recording model (project; Report module A)
+recording:
+  lfp_proxy: "sum over STN cells of (GPe->STN + CTX->STN AMPA + CTX->STN NMDA) synaptic current, driving force at V_ref"
+  driving_force_V_ref_mV: -60    # STN leak reversal; fixed driving force (CHANGE_LOG 1.3-E2)
+  anti_alias: {type: cascaded_first_order_lowpass, n_stages: 4, fc_hz: 200}   # applied at dt, then sampled at 1 kHz
+  sample_rate_hz: 1000
+
+device:                         # device-realism layer (src/dbsrl/simulator/recording.py), levels x sigma_ref
+  sigma_ref: 12.0               # typical SD of the clean PD proxy (dev seeds 200-204, median 12.1)
+  pink_sd: 0.5                  # 1/f background
+  white_sd: 0.1                 # amplifier noise
+  line_hz: 50                   # mains frequency of the OpenNeuro ds004998 site (Germany) and India
+  line_amp: 0.2
+  artifact_amp: 3.0             # stimulation artifact peak
+  artifact_tau_ms: 2.0
+  max_s: 60                     # recording limit
+  bp_band_hz: [13, 30]          # band-power-only variant: beta band of the pre-registered features
+  bp_window_s: 1.0
+  bp_rate_hz: 2
+
 # ------------------------------------------------------------------ cortical stimulation (validation only, not used)
 cortical_stim: {used: false, amplitude: 350, at_ms: 1000, width_ms: 0.3}
 

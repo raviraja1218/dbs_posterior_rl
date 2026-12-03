@@ -5,7 +5,7 @@
     with delay ring buffers (equivalence with the source kernel sums: tests/test_kernels.py);
   * nested lax.scan: outer loop = 1 ms output sample, inner loop = 1/dt Euler steps.
     Only per-ms outputs leave the GPU: population spike counts, the LFP proxy (summed STN synaptic
-    current, mean over the ms) and, optionally, per-neuron spike counts (validation only);
+    current, anti-alias low-pass filtered at the integration rate, sampled at the end of each ms) and, optionally, per-neuron spike counts (validation only);
   * chunked: run(state, ...) returns the state, so DBS amplitude can change between chunks
     (Phase 1 forward check, Phase 5 environment).
 
@@ -72,6 +72,10 @@ def _build(cfg_path: str, dt: float):
     per_ms = int(round(1.0 / dt))
     DTF = F32(dt)
     sq_dt = F32(math.sqrt(dt))
+    aa = cfg["recording"]["anti_alias"]
+    lp_a = F32(1.0 - math.exp(-dt * 2 * math.pi * aa["fc_hz"] / 1000.0))   # per-stage coefficient
+    n_lp = int(aa["n_stages"])
+    V_ref = F32(cfg["recording"]["driving_force_V_ref_mV"])        # fixed driving force for the LFP proxy
 
     def init_state(inst, prm):
         st = {
@@ -85,6 +89,7 @@ def _build(cfg_path: str, dt: float):
             "S1a": jnp.zeros(10, F32), "Z1a": jnp.zeros(10, F32), "S1b": jnp.zeros(10, F32),
             "Z1b": jnp.zeros(10, F32), "S1c": jnp.zeros(10, F32), "S8": jnp.zeros(10, F32),
             "k": jnp.zeros((), jnp.int32),
+            "lp": jnp.zeros(n_lp, F32),
         }
         return st
 
@@ -164,9 +169,18 @@ def _build(cfg_path: str, dt: float):
             else:
                 K[n] = (q1 * A + starts, q2 * B + starts)
         rec = jnp.stack([(V[c] <= -20) & (new[c]["V"] > -20) for c in POPS])          # (8, 10)
-        lfp = jnp.sum(Igesn + Icsa + Icsn)
-        new.update(K=K, ring=ring, S1a=S1a, Z1a=Z1a, S1b=S1b, Z1b=Z1b, S1c=S1c, S8=S8, k=k)
-        return new, rec, lfp
+        # LFP proxy: synaptic input currents to STN with the driving force fixed at V_ref, so the proxy
+        # tracks synaptic activity and not the intracellular DBS depolarisation (CHANGE_LOG 1.3-E2)
+        Vr = jnp.full(10, V_ref)
+        x = jnp.sum(0.5 * pr["g_gpe_stn"] * (Vr - E["gpe_to_stn"]) * (S["S3a"] + roll(S["S3a"], 1))
+                    + inst["gcorsna"] * pr["g_ctx_stn"] * (Vr - E["rs_to_stn_ampa"]) * (S["S6b"] + roll(S["S6b"], 1))
+                    + inst["gcorsnn"] * pr["g_ctx_stn"] * (Vr - E["rs_to_stn_nmda"]) * (S["S6bn"] + roll(S["S6bn"], 1)))
+        lp = st["lp"]; stages = []
+        for i in range(n_lp):                          # anti-alias low-pass before 1 kHz sampling
+            x = lp[i] + lp_a * (x - lp[i]); stages.append(x)
+        new.update(K=K, ring=ring, S1a=S1a, Z1a=Z1a, S1b=S1b, Z1b=Z1b, S1c=S1c, S8=S8, k=k,
+                   lp=jnp.stack(stages))
+        return new, rec, x
 
     def run_one(st, inst, prm, dbs_amp, period, key, n_ms, record_neurons, noise):
         def one_ms(carry, key_ms):
@@ -177,10 +191,10 @@ def _build(cfg_path: str, dt: float):
             def body(c, xi):
                 st, acc, lf = c
                 st, rec, lfp = step(st, inst, prm, dbs_amp, period, xi)
-                return (st, acc + rec.astype(jnp.int32), lf + lfp), None
+                return (st, acc + rec.astype(jnp.int32), lfp), None
 
             (st, acc, lf), _ = jax.lax.scan(body, (st, jnp.zeros((8, 10), jnp.int32), F32(0.0)), xis)
-            out = (acc.sum(1), lf / per_ms, acc.astype(jnp.int8) if record_neurons else None)
+            out = (acc.sum(1), lf, acc.astype(jnp.int8) if record_neurons else None)   # sample at ms end
             return st, out
 
         keys = jax.random.split(key, n_ms)

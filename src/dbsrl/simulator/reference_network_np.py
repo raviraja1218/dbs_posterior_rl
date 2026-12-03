@@ -82,7 +82,7 @@ class Kernels:
 def simulate(inst: dict, pd: float, tmax_ms: float, dbs_freq: float = 0.0, amplitude: float = 300.0,
              PW: float = 0.3, dt: float = DT, record_neurons: bool = False):
     """inst: stacked instance arrays (batch first). Returns per-ms population spike counts
-    {pop: (batch, n_ms)}, per-ms mean LFP proxy (batch, n_ms) and optionally per-neuron counts."""
+    {pop: (batch, n_ms)}, the anti-aliased LFP proxy sampled at 1 kHz (batch, n_ms) and optionally per-neuron counts."""
     with np.errstate(all="ignore"):
         return _simulate(inst, pd, tmax_ms, dbs_freq, amplitude, PW, dt, record_neurons)
 
@@ -130,6 +130,7 @@ def _simulate(inst, pd, tmax_ms, dbs_freq, amplitude, PW, dt, record_neurons):
     pops = ("th", "stn", "gpe", "gpi", "d2", "d1", "rs", "fsi")
     counts = {p: np.zeros((Bn, n_ms), np.int32) for p in pops}
     lfp = np.zeros((Bn, n_ms))
+    lp_a = 1.0 - np.exp(-dt * 2 * np.pi * 200.0 / 1000.0); lp = [np.zeros(Bn) for _ in range(4)]  # anti-alias, 4 x 1st order, 200 Hz
     neur = np.zeros((Bn, len(pops), n, n_ms), np.int8) if record_neurons else None
 
     for step in range(1, nsteps + 1):
@@ -241,6 +242,11 @@ def _simulate(inst, pd, tmax_ms, dbs_freq, amplitude, PW, dt, record_neurons):
             counts[p][:, ms] += sp[i].sum(1)
             if record_neurons:
                 neur[:, i, :, ms] += sp[i]
-        lfp[:, ms] += (Igesn + Icorsnampa + Icorsnnmda).sum(1) / per_ms
+        Vref = -60.0                                      # fixed driving force (project LFP proxy, CHANGE_LOG 1.3-E2)
+        x = (ggesn * (Vref - Esyn[0]) * (S["S3a"] + S31a) + gcorsna * (Vref - Esyn[1]) * (S["S6b"] + S61b)
+             + gcorsnn * (Vref - Esyn[1]) * (S["S6bn"] + S61bn)).sum(1)
+        for i in range(4):
+            lp[i] = lp[i] + lp_a * (x - lp[i]); x = lp[i]
+        lfp[:, ms] = x                                    # sample at the end of each ms
 
     return counts, lfp, neur
