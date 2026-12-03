@@ -28,3 +28,4 @@ Details: results/phase1/logs/source_notes.md.
   reference ranges are the mean ± 50% of the authors' model run as a float64 reference network
   (10 seeds × 10 s per state). The direction of change stated in the paper text is required as well:
   STN, GPi and striatum rise in PD; GPe falls; every BG population stays below 40 spikes/s.
+
