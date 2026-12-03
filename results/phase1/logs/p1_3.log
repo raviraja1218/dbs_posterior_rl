@@ -1,0 +1,7 @@
+simulated 45 runs x 10 s in 91.7 s
+LFP 7-35 change by frequency: {0: np.float64(0.0), 20: np.float64(-16.4), 40: np.float64(-34.9), 60: np.float64(-64.1), 80: np.float64(-71.3), 100: np.float64(-69.2), 130: np.float64(-71.1), 160: np.float64(-73.9), 180: np.float64(-77.3)}
+GPi spikes 7-35 change:       {0: np.float64(0.0), 20: np.float64(-3.6), 40: np.float64(-46.9), 60: np.float64(-69.8), 80: np.float64(-82.2), 100: np.float64(-84.2), 130: np.float64(-84.9), 160: np.float64(-87.2), 180: np.float64(-88.8)}
+G1_130Hz_reduction       PASS
+G2_20Hz_no_reduction     PASS
+G3_device_1f_and_peak    PASS
+OVERALL PASS

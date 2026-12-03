@@ -1,0 +1,128 @@
+{
+ "gates": {
+  "G1_130Hz_reduction": {
+   "mean_change_pct": -71.07654200251991,
+   "per_seed": [
+    -79.5,
+    -64.7,
+    -80.2,
+    -72.6,
+    -58.4
+   ],
+   "PASS": true
+  },
+  "G2_20Hz_no_reduction": {
+   "mean_change_pct": -16.362647701577945,
+   "per_seed": [
+    -14.1,
+    -17.9,
+    -24.7,
+    -20.5,
+    -4.7
+   ],
+   "PASS": true
+  },
+  "G3_device_1f_and_peak": {
+   "seeds_ok": 5,
+   "detail": [
+    {
+     "exponent": 0.8493903787424206,
+     "peak_7_35": true,
+     "r2": 0.8653285857555675
+    },
+    {
+     "exponent": 0.6714500108840497,
+     "peak_7_35": true,
+     "r2": 0.8448616160342275
+    },
+    {
+     "exponent": 0.919703376849809,
+     "peak_7_35": true,
+     "r2": 0.8795544807398006
+    },
+    {
+     "exponent": 0.8453204648112158,
+     "peak_7_35": true,
+     "r2": 0.8752640617664765
+    },
+    {
+     "exponent": 0.6313628037925687,
+     "peak_7_35": true,
+     "r2": 0.8849278069911446
+    }
+   ],
+   "PASS": true
+  }
+ },
+ "descriptive": {
+  "sweep_hz": [
+   0,
+   20,
+   40,
+   60,
+   80,
+   100,
+   130,
+   160,
+   180
+  ],
+  "lfp_change_mean_pct": [
+   0.0,
+   -16.4,
+   -34.9,
+   -64.1,
+   -71.3,
+   -69.2,
+   -71.1,
+   -73.9,
+   -77.3
+  ],
+  "gpi_spike_change_mean_pct (source measure)": [
+   0.0,
+   -3.6,
+   -46.9,
+   -69.8,
+   -82.2,
+   -84.2,
+   -84.9,
+   -87.2,
+   -88.8
+  ],
+  "wall_s": 91.7026731967926
+ },
+ "PASS": true,
+ "provenance": {
+  "simulator_version": "1.1.0+cf66e1c4fce8",
+  "git_hash": "cf66e1c4fce80689e91babc0389860f7c366fc8f",
+  "config_path": "configs/phase1_sim.yaml",
+  "config_sha256": "daa5684bbd34993eabdfa6fca5377283537fb0102abcfdf96754c9c8611b582f",
+  "seed": 300,
+  "params": {
+   "pd": 1.0,
+   "dbs_amp": 300.0
+  },
+  "created_utc": "2026-12-03T11:30:02Z",
+  "python": "3.10.22",
+  "jax": "0.6.2",
+  "seeds": [
+   300,
+   301,
+   302,
+   303,
+   304
+  ],
+  "freqs": [
+   0,
+   20,
+   40,
+   60,
+   80,
+   100,
+   130,
+   160,
+   180
+  ],
+  "T_ms": 10000,
+  "device": "cuda:0"
+ }
+}
