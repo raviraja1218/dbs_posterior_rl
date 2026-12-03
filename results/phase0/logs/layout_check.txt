@@ -1,0 +1,98 @@
+== data link
+/home/raviraja/Research/Datasets/dbs_posterior_rl
+p1_validation_runs
+p2_cohort
+p2_pilot_100
+p2_sim_bank
+p3_features
+== ignored?
+.gitignore:1:/data	data
+== disk (WSL)
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  191G  766G  20% /
+== host C:
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             450G  386G   65G  86% /mnt/c
+== git
+4143ee4 Phase 0.1-0.4: env, GPU checks, project layout
+== tree
+.
+./configs
+./notebooks
+./paper
+./paper/figures
+./paper/manuscript
+./paper/supplementary
+./paper/tables
+./results
+./results/phase0
+./results/phase0/figures
+./results/phase0/logs
+./results/phase0/metrics
+./results/phase0/tables
+./results/phase1
+./results/phase1/figures
+./results/phase1/logs
+./results/phase1/metrics
+./results/phase1/tables
+./results/phase2
+./results/phase2/figures
+./results/phase2/logs
+./results/phase2/metrics
+./results/phase2/tables
+./results/phase3
+./results/phase3/figures
+./results/phase3/logs
+./results/phase3/metrics
+./results/phase3/models
+./results/phase3/tables
+./results/phase4
+./results/phase4/figures
+./results/phase4/logs
+./results/phase4/metrics
+./results/phase4/tables
+./results/phase5
+./results/phase5/figures
+./results/phase5/logs
+./results/phase5/metrics
+./results/phase5/tables
+./results/phase6
+./results/phase6/figures
+./results/phase6/logs
+./results/phase6/metrics
+./results/phase6/models
+./results/phase6/tables
+./results/phase7
+./results/phase7/figures
+./results/phase7/logs
+./results/phase7/metrics
+./results/phase7/tables
+./results/phase8
+./results/phase8/figures
+./results/phase8/logs
+./results/phase8/metrics
+./results/phase8/tables
+./results/phase9
+./results/phase9/figures
+./results/phase9/logs
+./results/phase9/metrics
+./results/phase9/tables
+./scripts
+./src
+./src/dbsrl
+./src/dbsrl/cohort
+./src/dbsrl/control
+./src/dbsrl/evaluation
+./src/dbsrl/features
+./src/dbsrl/inference
+./src/dbsrl/plotting
+./src/dbsrl/simulator
+./tests
+  NAME            STATE           VERSION
+* Ubuntu          Running         2
+  Ubuntu-22.04    Stopped         2
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             450G  380G   71G  85% /mnt/c
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             450G  380G   71G  85% /mnt/c
