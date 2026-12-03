@@ -93,15 +93,15 @@
    "PASS": true
   },
   "G4_band_power_ratio": {
-   "ratio_of_means": 17.43962482007688,
-   "per_seed_ratio_min": 12.11080975318719,
+   "ratio_of_means": 13.706679846598464,
+   "per_seed_ratio_min": 9.736040129746534,
    "PASS": true
   },
   "G5_peak_only_in_pd": {
    "pd_seeds_with_peak": 10,
    "healthy_seeds_with_peak": 1,
    "pd_peak_freq_hz": 30.0,
-   "fooof_r2_median": 0.8477645702898932,
+   "fooof_r2_median": 0.8899561601318674,
    "PASS": true
   }
  },
@@ -115,19 +115,19 @@
   "healthy_stn_rate_hz (paper text 2-10)": 7.665555555555555,
   "gpi_spike_peak_pd_hz": 19.0,
   "wall_s": {
-   "healthy": 72.46211504936218,
-   "pd": 69.48250484466553
+   "healthy": 94.66197443008423,
+   "pd": 84.54820823669434
   }
  },
  "PASS": true,
  "provenance": {
-  "simulator_version": "1.0.0+c3848a3bec3c",
-  "git_hash": "c3848a3bec3ca0927e40e277027333be9bb91b68",
+  "simulator_version": "1.1.0+54adae59c9a2",
+  "git_hash": "54adae59c9a274c03765dbdf21d5edfe4c691976",
   "config_path": "configs/phase1_sim.yaml",
-  "config_sha256": "3905dd129121a44ef94957290cb044b40db90717cb9b4be2bb369a3103551c41",
+  "config_sha256": "daa5684bbd34993eabdfa6fca5377283537fb0102abcfdf96754c9c8611b582f",
   "seed": 100,
   "params": {},
-  "created_utc": "2026-12-03T10:15:38Z",
+  "created_utc": "2026-12-03T11:28:18Z",
   "python": "3.10.22",
   "jax": "0.6.2",
   "reference_rates_sha256": "a3eb5649509772147f888d25a7bf59251179360e6a4c9169b77d872d60a698b3"
