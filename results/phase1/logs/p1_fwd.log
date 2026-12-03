@@ -1,0 +1,11 @@
+F1: 100/100 runs finite and bounded
+F2: finite True, corr(amplitude, STN rate) = 0.55
+F3 target 0: max normalised error 1.45
+F3 target 1: max normalised error 1.14
+F3 target 2: max normalised error 1.31
+F3 target 3: max normalised error 1.07
+F3 target 4: max normalised error 0.69
+F1_prior_robustness      PASS
+F2_amplitude_switching   PASS
+F3_meanfield_fit         FAIL
+OVERALL FAIL
