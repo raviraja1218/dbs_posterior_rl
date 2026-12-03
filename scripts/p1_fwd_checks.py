@@ -4,9 +4,11 @@ F1 prior robustness: 100 random parameter sets from configs/phase2_prior_draft.y
    800-899), 5 s with the noise path on. >= 90 must end with finite outputs and |V| < 200 mV everywhere.
 F2 amplitude switching: 5 PD networks (seeds 900-904), 130 Hz DBS, amplitude redrawn U(0, 300) every
    100 ms for 5 s through the chunked interface. All outputs finite and |V| < 200 mV.
-F3 mean-field fitting: the mean-field model is fitted (cross-entropy search, 512 candidates x 8 rounds)
-   to the six features of 5 spiking PD runs (seeds 910-914). A target counts as fitted when peak
-   frequency is within 3 Hz and the other five features within 25%. >= 3/5 targets fitted.
+F3 mean-field fitting: the mean-field model is fitted (cross-entropy search, 512 candidates x 10 rounds,
+   20 s per candidate; free: pd, 5 weight scales, noise SD, noise tau, output scale, tau_S and tau_G
+   scales) to the six features of 5 spiking PD runs (seeds 910-914). The best candidate is re-evaluated
+   on fresh noise, and that re-evaluation is scored. A target counts as fitted when peak frequency is
+   within 3 Hz and the other five features within 25%. >= 3/5 targets fitted (CHANGE_LOG 1.5-F3 fix).
 Output: results/phase1/metrics/forward_checks.json
 """
 import pathlib
@@ -76,15 +78,16 @@ st, ij = net.init(ss.stack_instances(range(910, 915)), prm)
 _, _, l, _ = net.run(st, ij, prm, 10000, jax.random.PRNGKey(0))
 targets = [q.six_features(x) for x in np.asarray(l)[:, 1000:]]
 mf = MeanField()
-lo = np.array([0.0] + [np.log(0.25)] * 5 + [0.2, np.log(0.003), np.log(0.5)])
-hi = np.array([1.0] + [np.log(4.0)] * 5 + [12.0, np.log(3.0), np.log(50.0)])
-NC, ROUNDS = 512, 8
+lo = np.array([0.0] + [np.log(0.25)] * 5 + [0.2, np.log(0.003), np.log(0.5), np.log(0.5), np.log(0.5)])
+hi = np.array([1.0] + [np.log(4.0)] * 5 + [12.0, np.log(3.0), np.log(50.0), np.log(2.0), np.log(2.0)])
+NC, ROUNDS, T_FIT = 512, 10, 20000
 
 
 def mf_features(Z, key):
     P = mf.params(len(Z)); P[:, 0] = np.clip(Z[:, 0], 0, 1); P[:, 1:6] = np.exp(Z[:, 1:6])
     P[:, 6] = np.clip(Z[:, 6], 0.05, None); P[:, 8] = np.exp(Z[:, 8])
-    _, lm, _, _ = mf.run(P, 10000, key)
+    P[:, 9] = np.exp(Z[:, 9]); P[:, 10] = np.exp(Z[:, 10])
+    _, lm, _, _ = mf.run(P, T_FIT, key)
     return [q.six_features(x * s) for x, s in zip(lm[:, 1000:], np.exp(Z[:, 7]))]
 
 
@@ -106,10 +109,12 @@ for ti, t in enumerate(targets):
         el = np.argsort(S)[:NC // 10]
         mu, sd = Z[el].mean(0), Z[el].std(0) + 1e-3
         if S[el[0]] < best[0]:
-            best = (S[el[0]], fs[el[0]], E[el[0]])
-    mx = float(max(best[2])) if best[2] is not None else float("inf")
-    fits.append({"target": {k: t[k] for k in FEATS}, "fit": {k: best[1][k] for k in FEATS},
-                 "max_normalised_error": mx, "fitted": bool(mx <= 1.0)})
+            best = (S[el[0]], Z[el[0]])
+    f_re = mf_features(best[1][None], jax.random.PRNGKey(99999 + ti))[0]        # fresh-noise re-evaluation
+    e_re = norm_err(f_re, t)
+    mx = float(max(e_re)) if e_re is not None else float("inf")
+    fits.append({"target": {k: t[k] for k in FEATS}, "fit_reevaluated": {k: f_re[k] for k in FEATS},
+                 "params_z": best[1].tolist(), "max_normalised_error": mx, "fitted": bool(mx <= 1.0)})
     print(f"F3 target {ti}: max normalised error {mx:.2f}")
 n_fit = sum(f["fitted"] for f in fits)
 out["F3_meanfield_fit"] = {"n_fitted": int(n_fit), "detail": fits, "PASS": bool(n_fit >= 3)}

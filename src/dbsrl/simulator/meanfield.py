@@ -27,12 +27,12 @@ from . import neurons as nj
 
 F32 = jnp.float32
 MF_PARAM_NAMES = ("pd", "w_scale_sg", "w_scale_gs", "w_scale_gg", "w_scale_cs", "w_scale_xg",
-                  "ctx_noise_sd", "dbs_gain", "ctx_ou_tau_ms")
+                  "ctx_noise_sd", "dbs_gain", "ctx_ou_tau_ms", "tau_scale_S", "tau_scale_G")
 
 
 def mf_params_array(**kw) -> np.ndarray:
     d = dict(pd=0.0, w_scale_sg=1.0, w_scale_gs=1.0, w_scale_gg=1.0, w_scale_cs=1.0, w_scale_xg=1.0,
-             ctx_noise_sd=None, dbs_gain=None, ctx_ou_tau_ms=None)
+             ctx_noise_sd=None, dbs_gain=None, ctx_ou_tau_ms=None, tau_scale_S=1.0, tau_scale_G=1.0)
     d.update(kw)
     return d
 
@@ -65,6 +65,7 @@ def _build(cfg_path: str):
     def run_one(st, prm, dbs_amp, period, key, n_ms):
         w = weights(prm); sd, gain = prm[6], prm[7]
         a_ou = jnp.exp(-dt / prm[8]); b_ou = jnp.sqrt(1.0 - a_ou ** 2)
+        tSx, tGx = tS * prm[9], tG * prm[10]                    # time constants (fit freedom, CHANGE_LOG 1.5-F3)
 
         def one_ms(st, key_ms):
             xi = jax.random.normal(key_ms, (per_ms,), F32)
@@ -76,8 +77,8 @@ def _build(cfg_path: str):
                 ou = a_ou * st["ou"] + sd * b_ou * x       # stationary SD = ctx_noise_sd
                 ctx = ctx0 + ou
                 idbs = jnp.where((period > 0) & ((k + 1) % jnp.maximum(period, 1) < pw), gain * dbs_amp, F32(0.0))
-                Sn = S + dt / tS * (F(w["cs"] * ctx - w["gs"] * Gd_gs + idbs, MS, BS) - S)
-                Gn = G + dt / tG * (F(w["sg"] * Sd_sg - w["gg"] * Gd_gg - w["xg"] * strv, MG, BG) - G)
+                Sn = S + dt / tSx * (F(w["cs"] * ctx - w["gs"] * Gd_gs + idbs, MS, BS) - S)
+                Gn = G + dt / tGx * (F(w["sg"] * Sd_sg - w["gg"] * Gd_gg - w["xg"] * strv, MG, BG) - G)
                 lfp = w["gs"] * Gd_gs - w["cs"] * ctx
                 st = {"S": st["S"].at[(k + 1) % RING].set(Sn), "G": st["G"].at[(k + 1) % RING].set(Gn),
                       "ou": ou, "k": k + 1}
