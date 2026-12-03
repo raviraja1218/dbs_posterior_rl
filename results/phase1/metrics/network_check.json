@@ -1,0 +1,135 @@
+{
+ "gates": {
+  "G1_rates_vs_reference": {
+   "detail": {
+    "healthy/th": {
+     "jax": 26.833,
+     "ref": 26.774,
+     "PASS": true
+    },
+    "healthy/stn": {
+     "jax": 7.666,
+     "ref": 7.72,
+     "PASS": true
+    },
+    "healthy/gpe": {
+     "jax": 40.32,
+     "ref": 40.333,
+     "PASS": true
+    },
+    "healthy/gpi": {
+     "jax": 23.869,
+     "ref": 23.919,
+     "PASS": true
+    },
+    "healthy/d2": {
+     "jax": 0.0,
+     "ref": 0.0,
+     "PASS": true
+    },
+    "healthy/d1": {
+     "jax": 0.0,
+     "ref": 0.0,
+     "PASS": true
+    },
+    "healthy/rs": {
+     "jax": 3.423,
+     "ref": 3.474,
+     "PASS": true
+    },
+    "healthy/fsi": {
+     "jax": 2.603,
+     "ref": 2.543,
+     "PASS": true
+    },
+    "pd/th": {
+     "jax": 19.151,
+     "ref": 19.123,
+     "PASS": true
+    },
+    "pd/stn": {
+     "jax": 16.496,
+     "ref": 16.484,
+     "PASS": true
+    },
+    "pd/gpe": {
+     "jax": 24.588,
+     "ref": 24.648,
+     "PASS": true
+    },
+    "pd/gpi": {
+     "jax": 38.743,
+     "ref": 38.73,
+     "PASS": true
+    },
+    "pd/d2": {
+     "jax": 4.353,
+     "ref": 4.351,
+     "PASS": true
+    },
+    "pd/d1": {
+     "jax": 0.0,
+     "ref": 0.0,
+     "PASS": true
+    },
+    "pd/rs": {
+     "jax": 4.504,
+     "ref": 4.497,
+     "PASS": true
+    },
+    "pd/fsi": {
+     "jax": 4.166,
+     "ref": 4.233,
+     "PASS": true
+    }
+   },
+   "PASS": true
+  },
+  "G2_direction": {
+   "stn_up": true,
+   "gpi_up": true,
+   "d2_up": true,
+   "gpe_down": true,
+   "PASS": true
+  },
+  "G4_band_power_ratio": {
+   "ratio_of_means": 17.43962482007688,
+   "per_seed_ratio_min": 12.11080975318719,
+   "PASS": true
+  },
+  "G5_peak_only_in_pd": {
+   "pd_seeds_with_peak": 10,
+   "healthy_seeds_with_peak": 1,
+   "pd_peak_freq_hz": 30.0,
+   "fooof_r2_median": 0.8477645702898932,
+   "PASS": true
+  }
+ },
+ "descriptive": {
+  "bg_below_40 (paper text)": {
+   "max_bg_mean_healthy": 40.32,
+   "max_bg_mean_pd": 38.74333333333334,
+   "below_40": false,
+   "note": "descriptive only (CHANGE_LOG 1.2-C3): authors' code itself gives healthy GPe ~40.5"
+  },
+  "healthy_stn_rate_hz (paper text 2-10)": 7.665555555555555,
+  "gpi_spike_peak_pd_hz": 19.0,
+  "wall_s": {
+   "healthy": 72.46211504936218,
+   "pd": 69.48250484466553
+  }
+ },
+ "PASS": true,
+ "provenance": {
+  "simulator_version": "1.0.0+c3848a3bec3c",
+  "git_hash": "c3848a3bec3ca0927e40e277027333be9bb91b68",
+  "config_path": "configs/phase1_sim.yaml",
+  "config_sha256": "3905dd129121a44ef94957290cb044b40db90717cb9b4be2bb369a3103551c41",
+  "seed": 100,
+  "params": {},
+  "created_utc": "2026-12-03T10:15:38Z",
+  "python": "3.10.22",
+  "jax": "0.6.2",
+  "reference_rates_sha256": "a3eb5649509772147f888d25a7bf59251179360e6a4c9169b77d872d60a698b3"
+ }
+}

@@ -1,0 +1,7 @@
+healthy   72.5 s  th 26.8  stn 7.7  gpe 40.3  gpi 23.9  d2 0.0  d1 0.0  rs 3.4  fsi 2.6
+pd        69.5 s  th 19.2  stn 16.5  gpe 24.6  gpi 38.7  d2 4.4  d1 0.0  rs 4.5  fsi 4.2
+G1_rates_vs_reference    PASS
+G2_direction             PASS
+G4_band_power_ratio      PASS
+G5_peak_only_in_pd       PASS
+OVERALL PASS
