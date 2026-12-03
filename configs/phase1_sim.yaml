@@ -203,6 +203,28 @@ device:                         # device-realism layer (src/dbsrl/simulator/reco
   bp_window_s: 1.0
   bp_rate_hz: 2
 
+# ------------------------------------------------------------------ mean-field STN-GPe model (second model class)
+meanfield:                      # Nevado Holgado, Terry & Bogacz 2010, J Neurosci 30:12340 (Table 1, Table 3)
+  source: "doi:10.1523/JNEUROSCI.0817-10.2010; equation form as ModelDB 184491 model_eqs.m (commit 2b1d5329)"
+  dt_ms: 0.1
+  tau_S_ms: 6
+  tau_G_ms: 14
+  M_S: 300
+  B_S: 17
+  M_G: 400
+  B_G: 75
+  ctx: 27                       # spikes/s, constant cortical input
+  str: 2                        # spikes/s, constant striatal input
+  delays_ms: {sg: 6, gs: 6, gg: 4}
+  weights_healthy: {sg: 19.0, gs: 1.12, gg: 6.60, cs: 2.42, xg: 15.1}
+  weights_pd:      {sg: 20.0, gs: 10.7, gg: 12.3, cs: 9.2, xg: 139.4}
+  scaling: "w = w_healthy + pd * (w_pd - w_healthy)  (Holgado's K; linear assumed, formula only as image)"
+  project:                      # additions, CHANGE_LOG step 1.5
+    ctx_ou_tau_ms: 10
+    ctx_noise_sd: 2.0           # spikes/s, stationary SD of the cortical-input fluctuation
+    dbs_gain: 5.0               # STN input (spikes/s) per uA/cm2 of pulse amplitude; calibrated, CHANGE_LOG 1.5
+    dbs_pulse_width_ms: 0.3
+
 # ------------------------------------------------------------------ cortical stimulation (validation only, not used)
 cortical_stim: {used: false, amplitude: 350, at_ms: 1000, width_ms: 0.3}
 
