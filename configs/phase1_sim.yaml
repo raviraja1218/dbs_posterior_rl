@@ -1,0 +1,212 @@
+# Phase 1 simulator configuration: Kumaravelu, Brocker & Grill 2016 (J Comput Neurosci 40:207-229)
+# Transcribed in step 1.0 from the authors' code. This file becomes S1 Table.
+#
+# SOURCE RULE: the authors' executable code is authoritative. Where a paper table differs,
+#              the code value is used and the difference is listed under `discrepancies`.
+# Units: mV, ms, uF/cm2, mS/cm2, uA/cm2 (currents), mM for STN calcium.
+
+meta:
+  paper_doi: 10.1007/s10827-016-0593-9
+  paper_pmc: PMC4975943
+  modeldb_id: 206232
+  code_repo: https://github.com/ModelDBRepository/206232
+  code_commit: 0addcc04d7e6f16213a937591e4d2952e3a911ed   # 2016-12-12, includes authors' typo fix
+  code_file: simulate_network_model.m
+  code_sha256: b436bc18b06ae2940be54a9e6a9b2e535b6863fb9962bc32cd00165c553a2d49
+  transcribed: 2026-12-03
+
+numerics:
+  dt_ms: 0.01                 # source value; paper reports peaks robust for 0.005-0.025
+  method: forward_euler       # source method (voltage, gating, synapses). Report's exp-Euler is NOT used; see CHANGE_LOG
+  dtype: float32
+  n_per_population: 10        # fixed; source code hard-codes randperm(10,.) for sparse STN projections
+  spike_threshold_syn_mV: -10     # upward crossing triggers synaptic events
+  spike_threshold_record_mV: -20  # upward crossing used for recorded spike times
+  izh_reset_mV: 30                # Izhikevich reset checked on the PREVIOUS step's voltage (source quirk, kept)
+  output_rate_hz: 1000            # simulator writes one sample per ms (design rule)
+
+constants:
+  Cm: 1.0
+  stn_calcium: {Z: 2, F: 96485, R: 8314, T: 298, Cao: 2000, Ca0: 0.005, Kca: 2.0e-3}
+  # E_Ca(STN) = (R*T/(Z*F)) * ln(Cao/Ca) = 12.84 * ln(Cao/Ca) mV ; alp = 1/(Z*F)
+
+initial_conditions:
+  V_mean_mV: {th: -62, stn: -62, gpe: -62, gpi: -62, str_d2: -63.8, str_d1: -63.8}
+  V_sd_mV: 5
+  gating: steady_state_at_V0
+  gp_calcium: 0.1             # GPe and GPi CA
+  izh: {v: c, u: "b * v0"}
+
+# ------------------------------------------------------------------ neurons
+populations:
+
+  th:                         # thalamocortical relay (Rubin-Terman type)
+    gl: 0.05
+    El: -70
+    gna: 3
+    Ena: 50  # Ina = gna*minf^3*H*(V-Ena); minf = 1/(1+exp(-(V+37)/7))
+    gk: 5
+    Ek: -75  # Ik  = gk*(0.75*(1-H))^4*(V-Ek)
+    gt: 5
+    Et: 0  # It  = gt*pinf^2*R*(V-Et); pinf = 1/(1+exp(-(V+60)/6.2))
+    Iapp: 1.2
+    gating:
+      H: {inf: "1/(1+exp((V+41)/4))", tau: "1/(0.128*exp(-(V+46)/18) + 4/(1+exp(-(V+23)/5)))"}
+      R: {inf: "1/(1+exp((V+84)/4))", tau: "0.15*(28+exp(-(V+25)/10.5))"}
+
+  stn:                        # Otsuka et al. 2004 type
+    gl: 0.35
+    El: -60
+    gna: 49
+    Ena: 60  # Ina = gna*M^3*H*(V-Ena)
+    gk: 57
+    Ek: -90  # Ik  = gk*N^4*(V-Ek)
+    ga: 5                     # Ia  = ga*A^2*B*(V-Ek)
+    gL: 15                    # IL  = gL*C^2*D1*D2*(V-ECa)
+    gt: 5                     # It  = gt*P^2*Q*(V-ECa)
+    gcak: 1                   # Icak= gcak*R^2*(V-Ek)
+    Iapp: 0                   # none in source
+    calcium: "dCa/dt = -(1/(Z*F))*(IL+It) - Kca*Ca"
+    gating:
+      M:  {inf: "1/(1+exp(-(V+40)/8))",    tau: "0.2+3/(1+exp(-(V+53)/-0.7))"}
+      H:  {inf: "1/(1+exp((V+45.5)/6.4))", tau: "24.5/(exp(-(V+50)/-15)+exp(-(V+50)/16))"}
+      N:  {inf: "1/(1+exp(-(V+41)/14))",   tau: "11/(exp(-(V+40)/-40)+exp(-(V+40)/50))"}
+      A:  {inf: "1/(1+exp(-(V+45)/14.7))", tau: "1+1/(1+exp(-(V+40)/-0.5))"}
+      B:  {inf: "1/(1+exp((V+90)/7.5))",   tau: "200/(exp(-(V+60)/-30)+exp(-(V+40)/10))"}
+      C:  {inf: "1/(1+exp(-(V+30.6)/5))",  tau: "45+10/(exp(-(V+27)/-20)+exp(-(V+50)/15))"}
+      D1: {inf: "1/(1+exp((V+60)/7.5))",   tau: "400+500/(exp(-(V+40)/-15)+exp(-(V+20)/20))"}
+      D2: {inf: "1/(1+exp((V-0.1)/0.02))", tau: "130"}
+      P:  {inf: "1/(1+exp(-(V+56)/6.7))",  tau: "5+0.33/(exp(-(V+27)/-10)+exp(-(V+102)/15))"}
+      Q:  {inf: "1/(1+exp((V+85)/5.8))",   tau: "400/(exp(-(V+50)/-15)+exp(-(V+50)/16))"}
+      R:  {inf: "1/(1+exp(-(V-0.17)/0.08))", tau: "2"}
+
+  gpe: &gp                    # Terman/Rubin GP type; GPi uses identical intrinsic parameters
+    gl: 0.1
+    El: -65
+    gna: 120
+    Ena: 55  # Ina = gna*minf^3*H*(V-Ena)
+    gk: 30
+    Ek: -80  # Ik  = gk*N^4*(V-Ek)
+    gt: 0.5                   # It  = gt*ainf^3*R*(V-Eca)   (code uses Eca=120, see discrepancies)
+    gca: 0.15
+    Eca: 120  # Ica = gca*sinf^2*(V-Eca)
+    gahp: 10
+    k1: 10                    # Iahp = gahp*(V-Ek)*CA/(CA+k1)
+    kca: 15
+    Iapp: 3                   # source: 3 - 2*corstim*(1-pd); corstim = 0 in this project
+    phi: {N: 0.1, H: 0.05, R: 1.0}
+    calcium: "dCA/dt = 1e-4*(-Ica - It - kca*CA)"
+    gating:
+      m: {inf: "1/(1+exp(-(V+37)/10))"}
+      N: {inf: "1/(1+exp(-(V+50)/14))", tau: "0.05+0.27/(1+exp(-(V+40)/-12))"}
+      H: {inf: "1/(1+exp((V+58)/12))",  tau: "0.05+0.27/(1+exp(-(V+40)/-12))"}
+      a: {inf: "1/(1+exp(-(V+57)/2))"}
+      s: {inf: "1/(1+exp(-(V+35)/2))"}
+      R: {inf: "1/(1+exp((V+70)/2))",   tau: "30"}
+
+  gpi:
+    <<: *gp
+    Iapp: 3
+
+  str: &msn                   # striatal MSN (McCarthy et al. 2011 type); D2 = indirect, D1 = direct
+    gl: 0.1
+    El: -67
+    gna: 100
+    Ena: 50  # Ina = gna*m^3*h*(V-Ena)
+    gk: 80
+    Ek: -100  # Ik  = gk*n^4*(V-Ek)
+    gm: 1.0
+    Em: -100  # Im  = (2.6 - 1.1*pd)*gm*p*(V-Em)   (dopamine-dependent M-current)
+    Iapp: 0
+    rates:                    # dx/dt = alpha_x(V)*(1-x) - beta_x(V)*x
+      alpha_m: "0.32*(54+V)/(1-exp((-54-V)/4))"
+      beta_m:  "0.28*(V+27)/(exp((27+V)/5)-1)"
+      alpha_h: "0.128*exp((-50-V)/18)"
+      beta_h:  "4/(1+exp((-27-V)/5))"
+      alpha_n: "0.032*(52+V)/(1-exp((-52-V)/5))"
+      beta_n:  "0.5*exp((-57-V)/40)"
+      alpha_p: "3.209e-4*(30+V)/(1-exp((-30-V)/9))"
+      beta_p:  "-3.209e-4*(30+V)/(1-exp((30+V)/9))"
+    gaba_gate: {G: "2*(1+tanh(V/4))", tau_i: 13}   # dS/dt = G(V)*(1-S) - S/tau_i
+
+  ctx_rs:                     # Izhikevich regular spiking (excitatory)
+    izh: {a: 0.02, b: 0.2, c: -65, d: 8}
+    eq: "dv/dt = 0.04 v^2 + 5 v + 140 - u - Isyn ; du/dt = a(bv - u)"
+
+  ctx_fsi:                    # Izhikevich fast spiking (inhibitory)
+    izh: {a: 0.1, b: 0.2, c: -65, d: 2}
+    eq: "dv/dt = 0.04 v^2 + 5 v + 140 - u - Isyn ; du/dt = a(bv - u)"
+
+# ------------------------------------------------------------------ synapses
+# Kernels (spike at t_s, delay td):
+#   alpha : g(t) = gpeak/(tau*e^-1) * (t-t_s-td) * exp(-(t-t_s-td)/tau)              peak = gpeak
+#   biexp : g(t) = gpeak*f * (exp(-(t-t_s-td)/tau_d) - exp(-(t-t_s-td)/tau_r))       peak = gpeak
+#   Source sums kernels over past spikes (truncated at 1000 ms). The JAX version uses the exactly
+#   equivalent linear ODE form (alpha = 2nd-order, biexp = two 1st-order states) with delay ring buffers.
+# Inputs: "offsets" = presynaptic index j+k (mod 10) feeding postsynaptic j; "all" = all 10;
+#         "perm x K" = K independent random permutations drawn once per network instance.
+gpeak: {exc: 0.43, inh: 0.3}
+
+synapses:
+  th_to_rs:      {kernel: alpha, gpeak: 0.43, tau: 5,  td: 5,   E: 0,   g: 0.15,  inputs: "offsets [0]"}
+  stn_to_gpe_ampa: {kernel: biexp, gpeak: 0.43, tau_r: 0.4, tau_d: 2.5, td: 2, E: 0, g: "sparse: 2 random GPe cells get U(0,0.3), others 0", inputs: "offsets [0,-1]"}
+  stn_to_gpe_nmda: {kernel: biexp, gpeak: 0.43, tau_r: 2,   tau_d: 67,  td: 2, E: 0, g: "sparse: 2 random GPe cells get U(0,0.002), others 0", inputs: "offsets [0,-1]"}
+  stn_to_gpi:    {kernel: alpha, gpeak: 0.43, tau: 5,  td: 1.5, E: 0,   g: "sparse: 5 random GPi cells get 0.15, others 0", inputs: "offsets [0,-1]"}
+  gpe_to_stn:    {kernel: biexp, gpeak: 0.3, tau_r: 0.4, tau_d: 7.7, td: 4, E: -85, g: 0.5, inputs: "offsets [0,+1]"}
+  gpe_to_gpi:    {kernel: alpha, gpeak: 0.3,  tau: 5,  td: 3,   E: -85, g: 0.5,   inputs: "offsets [+1,-2]"}
+  gpe_to_gpe:    {kernel: alpha, gpeak: 0.3,  tau: 5,  td: 1,   E: -85, g: "0.25*(3*pd+1) * U(0,1) per cell", inputs: "offsets [+1,-2]"}
+  gpi_to_th:     {kernel: alpha, gpeak: 0.3,  tau: 5,  td: 5,   E: -85, g: 0.112, inputs: "offsets [0]"}
+  d2_to_gpe:     {kernel: alpha, gpeak: 0.3,  tau: 5,  td: 5,   E: -85, g: 0.5,   inputs: "all"}
+  d1_to_gpi:     {kernel: alpha, gpeak: 0.3,  tau: 5,  td: 4,   E: -85, g: 0.5,   inputs: "all"}
+  rs_to_d2:      {kernel: alpha, gpeak: 0.43, tau: 5,  td: 5.1, E: 0,   g: 0.07,  inputs: "offsets [0]"}
+  rs_to_d1:      {kernel: alpha, gpeak: 0.43, tau: 5,  td: 5.1, E: 0,   g: "0.07 - 0.044*pd + U(0,0.001) per cell", inputs: "offsets [0]"}
+  rs_to_stn_ampa: {kernel: biexp, gpeak: 0.43, tau_r: 0.5, tau_d: 2.49, td: 5.9, E: 0, g: "U(0,0.3) per cell", inputs: "offsets [0,+1]"}
+  rs_to_stn_nmda: {kernel: biexp, gpeak: 0.43, tau_r: 2,   tau_d: 90,   td: 5.9, E: 0, g: "U(0,0.003) per cell", inputs: "offsets [0,+1]"}
+  rs_to_fsi:     {kernel: alpha_ode, gpeak: 0.43, tau: 5, td: 0, E: 0,   g: 0.1, inputs: "perm x 4"}
+  fsi_to_rs:     {kernel: alpha_ode, gpeak: 0.43, tau: 5, td: 0, E: -85, g: 0.2, inputs: "perm x 4"}
+  d2_to_d2:      {kernel: gaba_gate, E: -80, g: "0.1/4", inputs: "perm x 4"}
+  d1_to_d1:      {kernel: gaba_gate, E: -80, g: "0.1/3", inputs: "perm x 3"}
+
+# ------------------------------------------------------------------ dopamine (healthy -> PD)
+dopamine:                     # pd in [0,1]; source uses pd = 0 (healthy) or 1 (PD); all effects linear in pd
+  str_gm_scale: "2.6 - 1.1*pd"        # 2.6 -> 1.5 (Table 11)
+  rs_to_d1_g:   "0.07 - 0.044*pd"     # 0.07 -> 0.026 (Table 11)
+  gpe_to_gpe_scale: "0.25*(3*pd+1)"   # mean 0.125 -> 0.5 (Table 11)
+
+# ------------------------------------------------------------------ DBS
+dbs:
+  target: all STN cells, added to STN membrane equation
+  waveform: monophasic          # source code: single positive pulse; paper does not state; see CHANGE_LOG
+  amplitude_uA_cm2: 300
+  pulse_width_ms: 0.3
+  first_pulse_ms: 0
+  period_steps: "round((1000/f)/dt)"
+  source_sweep_hz: [5, 200, 5]
+
+# ------------------------------------------------------------------ cortical stimulation (validation only, not used)
+cortical_stim: {used: false, amplitude: 350, at_ms: 1000, width_ms: 0.3}
+
+# ------------------------------------------------------------------ added by this project (NOT in source)
+project_additions:
+  network_noise_sd_uA_cm2: 0.0  # cohort "noise amplitude" parameter; 0 during source validation (1.1-1.4)
+  stn_bias_current_uA_cm2: 0.0  # cohort "background current to STN"; 0 = source
+
+# ------------------------------------------------------------------ reference values (fill BEFORE running 1.1 / 1.2)
+reference:
+  analysis_in_source: "multitaper spectrum of GPi spike times, power integrated 7-35 Hz"
+  reported_peaks: "PD: ~20 Hz beta in cortex/BG; ~9 Hz alpha in STN and GPi (paper text)"
+  fI_reference: configs/phase1_reference_fI.csv        # generated by scripts/p1_1a_reference_fI.py (CHANGE_LOG D1)
+  firing_rate_ranges_hz:                               # filled in step 1.2 from the reference network, mean +/- 50% (CHANGE_LOG D5)
+    healthy: {stn: null, gpe: null, gpi: null, str_d2: null, str_d1: null, th: null, ctx_rs: null}
+    pd:      {stn: null, gpe: null, gpi: null, str_d2: null, str_d1: null, th: null, ctx_rs: null}
+
+# ------------------------------------------------------------------ paper table vs code
+discrepancies:
+  - {item: "GP It reversal", table: "Et = 0", code: "Eca(3) = 120", used: code}
+  - {item: "GP R time constant", table: "tau_r = 15", code: "tr3 = tr4 = 30", used: code}
+  - {item: "TH->RS delay", table: "td = 5.6", code: "t_d_th_cor = 5", used: code}
+  - {item: "RS->STN NMDA convergence", table: "10 CTX -> 1 STN", code: "2 CTX -> 1 STN", used: code}
+  - {item: "RS->STN NMDA conductance", table: "0.003", code: "U(0,0.003), mean 0.0015", used: code}
+  - {item: "RS<->FSI delay", table: "td = 1", code: "no delay (alpha ODE triggered at -10 mV crossing)", used: code}
+  - {item: "DBS units", table: "uA/cm2 (text)", code: "comment says nA/cm2", used: "uA/cm2 (consistent with mS/cm2, mV)"}
+  - {item: "DBS waveform", table: "not stated", code: monophasic, used: code}

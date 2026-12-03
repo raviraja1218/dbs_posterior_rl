@@ -1,0 +1,20 @@
+# DRAFT prior: written in Phase 1 step 1.0 ONLY for the Phase 1 forward check
+# ("100 random parameter sets across the full planned prior, >= 90% finish without NaN").
+# NOT LOCKED. Step 2.1 replaces it with configs/phase2_prior.yaml, every range justified by a cited source.
+#
+# Gains are multiplicative scales on the source (Kumaravelu 2016) conductance, sampled log-uniformly.
+# Names follow the Report, module B.
+
+status: draft-not-locked
+parameters:
+  g_stn_gpe:   {dist: loguniform, low: 0.5, high: 2.0, applies_to: [stn_to_gpe_ampa, stn_to_gpe_nmda]}
+  g_gpe_stn:   {dist: loguniform, low: 0.5, high: 2.0, applies_to: [gpe_to_stn]}
+  g_gpe_gpe:   {dist: loguniform, low: 0.5, high: 2.0, applies_to: [gpe_to_gpe]}
+  g_str_gpe:   {dist: loguniform, low: 0.5, high: 2.0, applies_to: [d2_to_gpe]}
+  g_ctx_stn:   {dist: loguniform, low: 0.5, high: 2.0, applies_to: [rs_to_stn_ampa, rs_to_stn_nmda]}
+  g_gpi_th:    {dist: loguniform, low: 0.5, high: 2.0, applies_to: [gpi_to_th]}
+  I_stn_bias:  {dist: uniform, low: -2.0, high: 2.0, units: uA/cm2, note: "added to STN; source = 0"}
+  I_gpe_app:   {dist: uniform, low: 1.0, high: 5.0,  units: uA/cm2, note: "source = 3"}
+  dopamine_loss_pd: {dist: uniform, low: 0.0, high: 1.0, note: "0 = healthy, 1 = source PD; linear in source"}
+  noise_sd:    {dist: uniform, low: 0.0, high: 2.0,  units: uA/cm2, note: "Gaussian current noise, all HH cells; source = 0"}
+network_instance_seed: "random connectivity and per-cell conductances, as in source"

@@ -1,0 +1,25 @@
+{
+ "phase0_files_verified": 12,
+ "config_sha256": "3905dd129121a44ef94957290cb044b40db90717cb9b4be2bb369a3103551c41",
+ "n_populations": 7,
+ "n_synapse_types": 18,
+ "n_discrepancies_recorded": 8,
+ "prior_draft_params": [
+  "g_stn_gpe",
+  "g_gpe_stn",
+  "g_gpe_gpe",
+  "g_str_gpe",
+  "g_ctx_stn",
+  "g_gpi_th",
+  "I_stn_bias",
+  "I_gpe_app",
+  "dopamine_loss_pd",
+  "noise_sd"
+ ],
+ "source_code_sha256_match": true,
+ "open_items": {
+  "firing_rate_ranges_filled": false,
+  "fI_reference_exists": false
+ },
+ "simulator_version": "1.0.0+3ef259f643d8"
+}
