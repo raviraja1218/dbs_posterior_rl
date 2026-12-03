@@ -4,11 +4,12 @@ F1 prior robustness: 100 random parameter sets from configs/phase2_prior_draft.y
    800-899), 5 s with the noise path on. >= 90 must end with finite outputs and |V| < 200 mV everywhere.
 F2 amplitude switching: 5 PD networks (seeds 900-904), 130 Hz DBS, amplitude redrawn U(0, 300) every
    100 ms for 5 s through the chunked interface. All outputs finite and |V| < 200 mV.
-F3 mean-field fitting (src/dbsrl/evaluation/meanfield_fit.py, robust fit; CHANGE_LOG "F3 failed twice"):
+F3 mean-field fitting of the H4 model (Pavlides et al. 2015 cortex-BG model; src/dbsrl/evaluation/
+   meanfield_fit.py robust fit; CHANGE_LOG "F3 failed three times"):
    targets = six features of 5 spiking PD runs (seeds 910-914).
    F3a the fit completes for all 5 targets with finite errors on every fresh noise realisation;
    F3b for every target the fitted median max-normalised error is <= 0.5 x that of the unfitted
-       Holgado PD model (only its output scale matched);
+       published Pavlides model (only its output scale matched);
    F3c (descriptive, carried to Phase 7) number of targets within 3 Hz / 25 % (max error <= 1).
 Output: results/phase1/metrics/forward_checks.json
 """
@@ -78,12 +79,13 @@ prm = np.stack([nw.params_array(pd=1.0)] * 5)
 st, ij = net.init(ss.stack_instances(range(910, 915)), prm)
 _, _, l, _ = net.run(st, ij, prm, 10000, jax.random.PRNGKey(0))
 targets = [q.six_features(x) for x in np.asarray(l)[:, 1000:]]
-mf = MeanField()
+from dbsrl.simulator.meanfield_pavlides import PavlidesModel  # noqa: E402
+spec = mff.pavlides_spec(PavlidesModel())          # H4 "different world" (CHANGE_LOG: F3 failed three times)
 fits = []
 for ti, t in enumerate(targets):
     t0 = time.time()
-    r = mff.fit(mf, t, seed=910 + ti)
-    b = mff.baseline(mf, t, seed=910 + ti)
+    r = mff.fit_spec(spec, t, seed=910 + ti)
+    b = mff.baseline_spec(spec, t, seed=910 + ti)
     r["unfitted_max_normalised_error"] = b["max_normalised_error"]
     r["ratio_to_unfitted"] = r["max_normalised_error"] / b["max_normalised_error"]
     r["all_fresh_finite"] = bool(np.isfinite(r["fresh_errors"]).all())
