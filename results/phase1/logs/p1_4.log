@@ -1,0 +1,15 @@
+brian2 seed 700 done (cython)
+brian2 seed 701 done (cython)
+brian2 seed 702 done (cython)
+brian2 seed 703 done (cython)
+brian2 seed 704 done (cython)
+dt=0.01 healthy   158.8 s
+dt=0.01 pd        159.2 s
+dt=0.005 healthy   353.6 s
+dt=0.005 pd        400.1 s
+Brian2 (cython) 5 x 6 s in 1674 s
+A1_dt_rates            PASS
+A2_dt_beta_power       PASS
+B1_brian2_rates        PASS
+B2_brian2_peak_freq    PASS
+OVERALL PASS

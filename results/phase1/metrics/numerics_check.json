@@ -1,0 +1,204 @@
+{
+ "gates": {
+  "A1_dt_rates": {
+   "detail": {
+    "healthy/th": {
+     "dt_0.01": 26.959,
+     "dt_0.005": 27.015,
+     "PASS": true
+    },
+    "healthy/stn": {
+     "dt_0.01": 7.374,
+     "dt_0.005": 7.402,
+     "PASS": true
+    },
+    "healthy/gpe": {
+     "dt_0.01": 40.639,
+     "dt_0.005": 40.779,
+     "PASS": true
+    },
+    "healthy/gpi": {
+     "dt_0.01": 23.63,
+     "dt_0.005": 23.624,
+     "PASS": true
+    },
+    "healthy/d2": {
+     "dt_0.01": 0.0,
+     "dt_0.005": 0.0,
+     "PASS": true
+    },
+    "healthy/d1": {
+     "dt_0.01": 0.0,
+     "dt_0.005": 0.0,
+     "PASS": true
+    },
+    "healthy/rs": {
+     "dt_0.01": 3.429,
+     "dt_0.005": 3.401,
+     "PASS": true
+    },
+    "healthy/fsi": {
+     "dt_0.01": 2.648,
+     "dt_0.005": 2.639,
+     "PASS": true
+    },
+    "pd/th": {
+     "dt_0.01": 19.306,
+     "dt_0.005": 19.154,
+     "PASS": true
+    },
+    "pd/stn": {
+     "dt_0.01": 16.328,
+     "dt_0.005": 16.577,
+     "PASS": true
+    },
+    "pd/gpe": {
+     "dt_0.01": 24.781,
+     "dt_0.005": 24.768,
+     "PASS": true
+    },
+    "pd/gpi": {
+     "dt_0.01": 38.504,
+     "dt_0.005": 38.741,
+     "PASS": true
+    },
+    "pd/d2": {
+     "dt_0.01": 4.341,
+     "dt_0.005": 4.351,
+     "PASS": true
+    },
+    "pd/d1": {
+     "dt_0.01": 0.0,
+     "dt_0.005": 0.0,
+     "PASS": true
+    },
+    "pd/rs": {
+     "dt_0.01": 4.507,
+     "dt_0.005": 4.539,
+     "PASS": true
+    },
+    "pd/fsi": {
+     "dt_0.01": 4.313,
+     "dt_0.005": 4.414,
+     "PASS": true
+    }
+   },
+   "PASS": true
+  },
+  "A2_dt_beta_power": {
+   "healthy": {
+    "change_pct": -0.9330188550312868,
+    "ci95": [
+     -4.09,
+     2.24
+    ],
+    "PASS": true
+   },
+   "pd": {
+    "change_pct": -1.3176830078498014,
+    "ci95": [
+     -3.63,
+     1.15
+    ],
+    "PASS": true
+   },
+   "PASS": true
+  },
+  "B1_brian2_rates": {
+   "detail": {
+    "th": {
+     "jax": 19.236,
+     "brian2": 19.04,
+     "PASS": true
+    },
+    "stn": {
+     "jax": 16.164,
+     "brian2": 16.32,
+     "PASS": true
+    },
+    "gpe": {
+     "jax": 24.528,
+     "brian2": 24.484,
+     "PASS": true
+    },
+    "gpi": {
+     "jax": 38.72,
+     "brian2": 38.848,
+     "PASS": true
+    },
+    "d2": {
+     "jax": 4.36,
+     "brian2": 4.48,
+     "PASS": true
+    },
+    "d1": {
+     "jax": 0.0,
+     "brian2": 0.0,
+     "PASS": true
+    },
+    "rs": {
+     "jax": 4.52,
+     "brian2": 4.624,
+     "PASS": true
+    },
+    "fsi": {
+     "jax": 4.088,
+     "brian2": 4.384,
+     "PASS": true
+    }
+   },
+   "PASS": true
+  },
+  "B2_brian2_peak_freq": {
+   "jax_hz": 18.6170727309778,
+   "brian2_hz": 18.496824963455975,
+   "diff_pct": -0.6459005089545522,
+   "PASS": true
+  }
+ },
+ "PASS": true,
+ "production_dt_ms": 0.01,
+ "brian2_target": "cython",
+ "brian2_wall_s": 1673.8570399284363,
+ "provenance": {
+  "simulator_version": "1.1.0+917d1afbeff0",
+  "git_hash": "917d1afbeff05bcb3f4e484df88b8c715caf89ff",
+  "config_path": "configs/phase1_sim.yaml",
+  "config_sha256": "daa5684bbd34993eabdfa6fca5377283537fb0102abcfdf96754c9c8611b582f",
+  "seed": 600,
+  "params": {},
+  "created_utc": "2026-12-03T13:35:37Z",
+  "python": "3.10.22",
+  "jax": "0.6.2",
+  "seeds_dt": [
+   600,
+   601,
+   602,
+   603,
+   604,
+   605,
+   606,
+   607,
+   608,
+   609,
+   610,
+   611,
+   612,
+   613,
+   614,
+   615,
+   616,
+   617,
+   618,
+   619
+  ],
+  "seeds_brian2": [
+   700,
+   701,
+   702,
+   703,
+   704
+  ],
+  "device": "cuda:0"
+ }
+}
