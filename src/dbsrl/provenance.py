@@ -49,17 +49,28 @@ def verify_locked(phase: int) -> int:
     return n
 
 
+_GIT_STATE: dict = {}
+
+
 def git_hash(require_clean: bool = True) -> str:
-    """HEAD commit; with require_clean, refuse if tracked files have uncommitted changes."""
-    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
-                          text=True, check=True).stdout.strip()
-    dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT,
-                           capture_output=True, text=True, check=True).stdout.strip()
+    """HEAD commit, read ONCE per process (call it at script start, before any output is written);
+    with require_clean, refuse if tracked files had uncommitted changes at that moment."""
+    if "head" not in _GIT_STATE:
+        _GIT_STATE["head"], _GIT_STATE["dirty"] = _read_git()
+    head, dirty = _GIT_STATE["head"], _GIT_STATE["dirty"]
     if dirty:
         if require_clean:
             raise RuntimeError("uncommitted changes in tracked files; commit before writing data:\n" + dirty)
         return head + "-dirty"
     return head
+
+
+def _read_git():
+    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
+                          text=True, check=True).stdout.strip()
+    dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT,
+                           capture_output=True, text=True, check=True).stdout.strip()
+    return head, dirty
 
 
 def simulator_version(require_clean: bool = True) -> str:

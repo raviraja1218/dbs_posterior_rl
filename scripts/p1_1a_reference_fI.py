@@ -19,6 +19,7 @@ from dbsrl.simulator import reference_np as rn  # noqa: E402
 
 DEV = "--dev" in sys.argv
 pv.verify_locked(0)
+pv.git_hash(require_clean=not DEV)   # freeze provenance at start, before any output
 
 LEVELS = np.arange(-2, 21, 1, dtype=float)
 T_MS, WIN_START_MS, DT = 2500.0, 500.0, 0.01

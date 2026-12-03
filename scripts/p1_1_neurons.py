@@ -23,6 +23,7 @@ from dbsrl.simulator import neurons as nj  # noqa: E402
 
 DEV = "--dev" in sys.argv
 pv.verify_locked(0)
+pv.git_hash(require_clean=not DEV)   # freeze provenance at start, before any output
 REF = pv.ROOT / "configs/phase1_reference_fI.csv"
 if not REF.exists():
     sys.exit("run scripts/p1_1a_reference_fI.py first")

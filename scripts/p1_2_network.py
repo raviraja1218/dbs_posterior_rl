@@ -30,6 +30,7 @@ from dbsrl.simulator import structure as ss  # noqa: E402
 
 DEV = "--dev" in sys.argv
 pv.verify_locked(0)
+pv.git_hash(require_clean=not DEV)   # freeze provenance at start, before any output
 REF = json.loads((pv.ROOT / "configs/phase1_reference_rates.json").read_text())
 SEEDS, T_MS, BURN = REF["seeds"], REF["T_ms"], REF["burn_ms"]
 POPS = nw.POPS

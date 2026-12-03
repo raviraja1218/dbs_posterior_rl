@@ -18,6 +18,7 @@ from dbsrl.simulator import structure as ss  # noqa: E402
 
 DEV = "--dev" in sys.argv
 pv.verify_locked(0)
+pv.git_hash(require_clean=not DEV)   # freeze provenance at start, before any output
 SEEDS = list(range(100, 110))
 T_MS, BURN_MS = (2000, 500) if "--quick" in sys.argv else (10000, 1000)  # --quick: dev dry run only
 DATA = pv.ROOT / "data/p1_validation_runs"; DATA.mkdir(parents=True, exist_ok=True)

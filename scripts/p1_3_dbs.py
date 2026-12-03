@@ -31,6 +31,7 @@ from dbsrl.simulator import structure as ss  # noqa: E402
 
 DEV = "--dev" in sys.argv
 pv.verify_locked(0)
+pv.git_hash(require_clean=not DEV)   # freeze provenance at start, before any output
 SEEDS = [300, 301, 302, 303, 304]
 FREQS = [0, 20, 40, 60, 80, 100, 130, 160, 180]
 T_MS, BURN = 10000, 1000
