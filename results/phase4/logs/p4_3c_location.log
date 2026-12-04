@@ -1,0 +1,9 @@
+  job 1/1 done, 7.6 min
+limit:                                       0.1184
+O1 true parameters, new instance:            median LSD 0.0947
+P1 posterior median, new instance:           median LSD 0.1042  (P1/O1 = 1.100; rule cut 1.10)
+posterior draws (step 4.3):                  median LSD 0.1199
+Spearman(excess over O1, posterior width):   rho +0.07, p 0.608  (descriptive)
+non-finite simulations: 0/500
+rule outcome: (c1) centre as good as truth; excess = posterior width; 4.3 stays FAILED
+PPC LOCATION DIAGNOSIS DONE
