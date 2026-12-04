@@ -343,3 +343,13 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   draws, seeds, checks and thresholds are unchanged. Dry run on my side: C1–C4 PASS (98% / 79% / 1.00 / 1.00 /
   1.00; healthy 0.75 descriptive).
   Rule for all later scripts: finish all JAX simulation before importing fooof, pandas or pyarrow, or run them in separate processes.
+- Step 2.2 fix, second correction: the segfault recurred with no fooof, pandas or pyarrow loaded, so the
+  pyarrow explanation was wrong. Observed pattern: the first JAX GPU simulation in a process runs, and a second
+  one in the same process segfaults inside jaxlib under WSL. The likely cause is a jaxlib/CUDA-on-WSL issue,
+  not the model. Fix: the population simulation runs in its own process (scripts/p2_2_population_sim.py, one
+  init + one run) before the pilot uses the GPU. If that process crashes, it re-runs on CPU with the same draws,
+  seeds and key, and the backend is recorded as population_backend in pilot_validity.json. Draws, seeds, checks
+  and thresholds are unchanged. Dry run on my side: C1–C4 PASS (98% / 79% / 1.00 / 1.00 / 1.00; healthy 0.75
+  descriptive).
+  Standing rule (replaces the previous one): one GPU simulation call sequence per process. Scripts that need
+  several independent simulations launch them as separate processes, or as one batched call.
