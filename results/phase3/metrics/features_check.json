@@ -1,0 +1,69 @@
+{
+ "targets": {
+  "T1_no_missing": {
+   "missing_bank": 0,
+   "missing_cohort": 0,
+   "PASS": true
+  },
+  "T2_fooof_r2": {
+   "r2_min": 0.9,
+   "share_bank_at_or_above": 0.08697,
+   "share_valid_items": 0.0852605667320024,
+   "r2_median_bank": 0.8551689982414246,
+   "cohort_r2_median_dev_off": 0.8481562901524669,
+   "PASS": false
+  },
+  "T3_feature_varies": {
+   "max_abs_rho": {
+    "beta_peak_power": 0.3987,
+    "beta_peak_freq": 0.3017,
+    "aperiodic_exponent": 0.2734,
+    "aperiodic_offset": 0.6189,
+    "burst_rate_hz": 0.1872,
+    "burst_mean_dur_ms": 0.1872
+   },
+   "best_param": {
+    "beta_peak_power": "noise_sd",
+    "beta_peak_freq": "g_gpe_stn",
+    "aperiodic_exponent": "g_gpe_stn",
+    "aperiodic_offset": "g_gpe_stn",
+    "burst_rate_hz": "I_gpe_app",
+    "burst_mean_dur_ms": "I_gpe_app"
+   },
+   "PASS": true
+  }
+ },
+ "r2_source": "configs/phase3_features.yaml fooof_r2_min = 0.9",
+ "bank_has_peak_share": 0.76473,
+ "n_bank": 200000,
+ "n_valid": 195401,
+ "wall_min": 11.3,
+ "provenance": {
+  "simulator_version": "1.1.0+1e136ed4aedd",
+  "git_hash": "1e136ed4aedd7736d74eef7d74cfa689250f217a",
+  "config_path": "configs/phase2_prior.yaml",
+  "config_sha256": "bb23b80b3836fa1a54759dbdf8d81d40b027703b4ae5f1125b31e537551b9db4",
+  "seed": 0,
+  "params": {},
+  "created_utc": "2026-12-04T09:32:13Z",
+  "python": "3.10.22",
+  "jax": "0.6.2",
+  "step": "3.2",
+  "features": [
+   "beta_peak_power",
+   "beta_peak_freq",
+   "aperiodic_exponent",
+   "aperiodic_offset",
+   "burst_rate_hz",
+   "burst_mean_dur_ms"
+  ],
+  "bp_features": [
+   "bp_log_mean",
+   "bp_log_sd"
+  ],
+  "window_s": 4.0,
+  "fooof_r2_min": 0.9,
+  "phase2_checksums_sha256": "bb7c6815431b79e0bf6c37213b53acf0a13b5281a84f0e3310dd6af982b7476f"
+ },
+ "PASS": false
+}
