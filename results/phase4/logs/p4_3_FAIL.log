@@ -1,0 +1,6 @@
+PREREGISTRATION row 4.3: | 4.3 | Median log-spectral distance (1-100 Hz) of posterior predictive vs recording < 50% of the median distance between different dev patients [D] |
+pre-registered limit (relative): 50% of the median between-patient LSD 0.2368 (1225 pairs of dev patients, OFF) = 0.1184 log10 units
+simulations: 2550 (0 non-finite), 0.1 min
+median LSD (posterior predictive): 0.120 log10 units; prior-predictive reference 0.339
+patients above the limit: 27 ['P000', 'P002', 'P004', 'P021', 'P030', 'P038', 'P051', 'P054', 'P061', 'P072', 'P075', 'P080', 'P081', 'P098', 'P102', 'P107', 'P113', 'P114', 'P131', 'P134', 'P141', 'P146', 'P160', 'P169', 'P173', 'P175', 'P184']
+STEP 4.3 FAIL

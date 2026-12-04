@@ -574,3 +574,13 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   limit = 50% of the median LSD over all 1,225 pairs of different dev patients' OFF spectra (same LSD
   definition), computed from the locked patient spectra. Re-evaluated from the saved simulations (no
   re-simulation); the verdict stands as it comes out.
+- Step 4.3: FAIL, kept on record (results/phase4/logs/p4_3_FAIL.log). Median posterior-predictive LSD 0.1200 vs
+  pre-registered limit 0.1184 log10 units (50% of the median between-dev-patient LSD, 0.2368; 1,225 pairs).
+  27/50 patients above the limit; prior reference 0.339. Threshold unchanged.
+- Step 4.3 diagnosis (scripts/p4_3b_ppc_floor.py, written before it runs): the noise floor. O1 = each dev
+  patient's TRUE OFF parameters re-simulated on new network instances (10 each; seeds 7,300,000+ / device
+  7,400,000+ / keys 7,500,000+), as in 4.3. O2 = true parameters on the patient's own network, new noise
+  only (5 each). Fix rule, fixed now:
+  (a) if the O1 median LSD >= the limit, the criterion lies below the simulator's own floor; 4.3 stays
+      FAILED and the PPC is reported relative to the floor (posterior / O1 ratio);
+  (b) otherwise the excess is inference-related and is diagnosed further before any change.
