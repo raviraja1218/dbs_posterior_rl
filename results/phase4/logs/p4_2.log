@@ -1,0 +1,24 @@
+PREREGISTRATION row 4.2: (none found)
+parameter   state  shrink  mean z   sd z    err    rho  cov50  cov90
+pd          OFF     0.446   -0.62   0.45  0.127   0.61   0.64   0.96
+g_stn_gpe   OFF     0.032    0.06   0.63  0.122   0.01   0.82   1.00
+g_gpe_stn   OFF     0.938   -0.35   0.54  0.029   0.97   0.72   1.00
+g_gpe_gpe   OFF     0.272    0.04   0.47  0.073   0.73   0.92   1.00
+g_str_gpe   OFF     0.471   -0.23   0.58  0.075   0.74   0.72   0.98
+g_ctx_stn   OFF     0.338   -0.18   0.61  0.114   0.53   0.76   1.00
+g_gpi_th    OFF     0.257    0.39   0.54  0.117   0.79   0.76   1.00
+I_stn_bias  OFF     0.050    0.43   0.69  0.142   0.12   0.72   0.96
+I_gpe_app   OFF     0.863   -0.32   0.60  0.063   0.91   0.58   1.00
+noise_sd    OFF     0.761    0.27   0.44  0.046   0.96   0.88   0.98
+pd          ON      0.463    0.38   0.44  0.088   0.50   0.76   1.00
+g_stn_gpe   ON      0.029    0.06   0.62  0.115   0.18   0.86   1.00
+g_gpe_stn   ON      0.950   -0.58   0.60  0.039   0.96   0.50   0.94
+g_gpe_gpe   ON      0.242   -0.29   0.51  0.081   0.66   0.78   1.00
+g_str_gpe   ON      0.492   -0.32   0.52  0.067   0.78   0.78   1.00
+g_ctx_stn   ON      0.303   -0.22   0.54  0.106   0.61   0.78   1.00
+g_gpi_th    ON      0.209    0.17   0.54  0.100   0.70   0.86   1.00
+I_stn_bias  ON      0.055    0.37   0.67  0.127   0.40   0.72   0.96
+I_gpe_app   ON      0.931   -0.11   0.58  0.035   0.98   0.68   1.00
+noise_sd    ON      0.817    0.22   0.47  0.037   0.93   0.80   1.00
+all metrics computed for all parameters and both states: True
+STEP 4.2 PASS
