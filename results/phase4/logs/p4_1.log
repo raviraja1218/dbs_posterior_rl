@@ -1,0 +1,6 @@
+PREREGISTRATION row 4.1: (none found)
+OFF: 50/50 valid posteriors, 50/50 with every sample inside the prior
+ON : 50/50 valid posteriors, 50/50 with every sample inside the prior
+median posterior SD (unit scale, OFF): pd 0.215, g_stn_gpe 0.284, g_gpe_stn 0.072, g_gpe_gpe 0.246, g_str_gpe 0.210, g_ctx_stn 0.235, g_gpi_th 0.249, I_stn_bias 0.281, I_gpe_app 0.107, noise_sd 0.141
+Fig 3A example patient: P000
+STEP 4.1 PASS

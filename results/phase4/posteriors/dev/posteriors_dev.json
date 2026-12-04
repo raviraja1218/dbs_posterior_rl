@@ -1,0 +1,16 @@
+{
+ "simulator_version": "1.1.0+6d965b02909a",
+ "git_hash": "6d965b02909a32e7801efa3949000c185cdca7a4",
+ "config_path": "configs/phase2_prior.yaml",
+ "config_sha256": "bb23b80b3836fa1a54759dbdf8d81d40b027703b4ae5f1125b31e537551b9db4",
+ "seed": 100,
+ "params": {},
+ "created_utc": "2026-12-04T18:07:45Z",
+ "python": "3.10.22",
+ "jax": "0.6.2",
+ "step": "4.1",
+ "estimator": "B_cnn_ensemble5",
+ "samples": 1000,
+ "input": "dev_L_off/dev_L_on (cohort_features.npz)",
+ "phase3_checksums_sha256": "6efe7a32fce4aa64ca2a8088774f7bbb3892e44972148ba4c95a2291176a7295"
+}
