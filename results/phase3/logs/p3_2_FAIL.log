@@ -1,0 +1,22 @@
+FOOOF R2 minimum (pre-registered): 0.9
+bank: 200000 items, 98 chunks to do, 15 worker processes
+  10/98 chunks, 1.4 min, ~12 min left
+  20/98 chunks, 2.8 min, ~11 min left
+  30/98 chunks, 2.9 min, ~6 min left
+  40/98 chunks, 4.2 min, ~6 min left
+  50/98 chunks, 5.6 min, ~5 min left
+  60/98 chunks, 5.8 min, ~4 min left
+  70/98 chunks, 7.2 min, ~3 min left
+  80/98 chunks, 8.6 min, ~2 min left
+  90/98 chunks, 8.8 min, ~1 min left
+  98/98 chunks, 9.5 min, ~0 min left
+T1 missing values: bank 0, cohort 0  PASS
+T2 R2 >= 0.9: 0.0870 of bank items (median R2 0.855)  FAIL
+   beta_peak_power      max |rho| 0.399 (noise_sd)
+   beta_peak_freq       max |rho| 0.302 (g_gpe_stn)
+   aperiodic_exponent   max |rho| 0.273 (g_gpe_stn)
+   aperiodic_offset     max |rho| 0.619 (g_gpe_stn)
+   burst_rate_hz        max |rho| 0.187 (I_gpe_app)
+   burst_mean_dur_ms    max |rho| 0.187 (I_gpe_app)
+T3 every feature |rho| >= 0.10 with a parameter  PASS
+STEP 3.2 FAIL

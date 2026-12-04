@@ -453,3 +453,16 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
 - Step 3.2: the first launch stopped before any computation because the PREREGISTRATION row holds two numbers
   (R^2 0.90, Spearman 0.1). Both are copied verbatim into configs/phase3_features.yaml (fooof_r2_min 0.90,
   share 0.95, spearman_min 0.10), which the script reads. No result had been computed.
+- Step 3.2: FAIL, kept on record (results/phase3/logs/p3_2_FAIL.log). T1 PASS (0 missing); T3 PASS (every
+  feature |rho| >= 0.187); T2 FAIL: only 8.7% of 4 s bank windows reach FOOOF R2 >= 0.90 (median 0.855;
+  target >= 95%). Thresholds unchanged.
+  * Suspected cause: a 4 s window gives only 7 Welch segments; the variance of that spectrum caps R2.
+    Diagnosis: scripts/p3_2_r2_diagnose.py.
+  * Fix rule, fixed BEFORE the real-data diagnosis is seen; the first option that applies is taken:
+    (1) a lower-variance estimator on 4 s that gives >= 95% at R2 >= 0.90 AND keeps every step 3.1
+        accuracy tolerance (peak +/- 1 Hz, exponent bias < 0.05) -> adopt it; re-run 3.1 and 3.2.
+    (2) otherwise longer bank items: L = the shortest length in {8, 12, 16, 20, 30} s at which >= 97% of
+        dev-recording windows reach R2 >= 0.90. This reopens Phase 2 step 2.4 (Phase 0 rule: reason
+        here, re-simulate the bank with L-second items on new seeds, redo the Phase 2 gate, tag
+        phase2-locked-v2). The feature window becomes L s; patient features = median over 60/L windows.
+    (3) if no length qualifies: T2 stays failed and the threshold question goes to the author.
