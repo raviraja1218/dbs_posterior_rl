@@ -252,3 +252,21 @@ The CPU throughput of 3.5 network-seconds per second at batch 8 is indicative on
   calibrated on the development patients so that continuous 130 Hz DBS at 300 µA/cm² gives the same
   mean 7–35 Hz suppression as in the spiking model. The rule is the same as for the Holgado model.
 - **Fourth official run:** the same targets (seeds 910–914) and the same F3a/F3b/F3c definitions.
+
+## 2026-12-04 — Phase 2, step 2.1: prior and population distribution (before any Phase 2 sampling)
+- **Prior** (`configs/phase2_prior.yaml`, becomes Table 1): the 10 simulator parameters, in PARAM_NAMES order.
+  - pd ~ U(0, 1).
+  - Six gain scales ~ log-U(0.5, 2) × source.
+  - I_stn_bias ~ U(−2, 2) µA/cm².
+  - I_gpe_app ~ U(1, 5) µA/cm².
+  - noise_sd ~ U(0, 2).
+  - The network seed is a nuisance variable and is not inferred.
+  - Each range is justified, with its reference, in the config. The ranges equal the Phase 1 draft
+    prior, which passed forward check F1 (100/100 stable).
+- **Patient population** (used in step 2.3), lying inside the prior:
+  - OFF state: pd ~ U(0.6, 1.0); gains ~ log-normal(0, 0.25²); I_stn_bias ~ N(0, 0.7²) and
+    I_gpe_app ~ N(3, 0.7²), both truncated to the prior; noise_sd ~ U(0.3, 1.5).
+  - ON analogue: the same patient with pd_on = pd_off × U(0.3, 0.6).
+  - These are design choices (marked [D] in the Phase 2 plan), fixed now, before any sampling.
+- **Seed namespace for Phase 2:** ≥ 20,000. Phase 1 used seeds 100–914.
+- **Code:** sampling, transforms and density are in `src/dbsrl/cohort/prior.py`.
