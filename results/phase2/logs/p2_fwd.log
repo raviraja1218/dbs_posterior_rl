@@ -1,0 +1,19 @@
+F1 bank features: 1000 items, missing 0, spectral beta peak in 0.76 (no-peak rule 236)  PASS
+  param:pd                     p 0.545  Holm 1.000
+  param:g_stn_gpe              p 0.567  Holm 1.000
+  param:g_gpe_stn              p 0.408  Holm 1.000
+  param:g_gpe_gpe              p 0.575  Holm 1.000
+  param:g_str_gpe              p 0.120  Holm 1.000
+  param:g_ctx_stn              p 0.503  Holm 1.000
+  param:g_gpi_th               p 0.614  Holm 1.000
+  param:I_stn_bias             p 0.607  Holm 1.000
+  param:I_gpe_app              p 0.365  Holm 1.000
+  param:noise_sd               p 0.754  Holm 1.000
+  feature:beta_peak_power      p 0.633  Holm 1.000
+  feature:beta_peak_freq       p 0.832  Holm 1.000
+  feature:aperiodic_exponent   p 0.702  Holm 1.000
+  feature:aperiodic_offset     p 0.499  Holm 1.000
+  feature:burst_rate_hz        p 0.436  Holm 1.000
+  feature:burst_mean_dur_ms    p 0.436  Holm 1.000
+F2 dev vs test (16 tests, Holm): min corrected p 1.000  PASS
+PHASE 2 FORWARD CHECKS PASS

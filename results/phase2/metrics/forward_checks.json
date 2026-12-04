@@ -1,0 +1,158 @@
+{
+ "F1_bank_features": {
+  "n_items": 1000,
+  "n_valid_items": 979,
+  "missing_values": 0,
+  "missing_by_feature": {
+   "beta_peak_power": 0,
+   "beta_peak_freq": 0,
+   "aperiodic_exponent": 0,
+   "aperiodic_offset": 0,
+   "burst_rate_hz": 0,
+   "burst_mean_dur_ms": 0
+  },
+  "share_with_fooof_beta_peak": 0.764,
+  "no_peak_rule_used": 236,
+  "feature_median": {
+   "beta_peak_power": 0.7113,
+   "beta_peak_freq": 21.9041,
+   "aperiodic_exponent": 0.8681,
+   "aperiodic_offset": 0.9548,
+   "burst_rate_hz": 5.25,
+   "burst_mean_dur_ms": 47.619
+  },
+  "PASS": true
+ },
+ "F2_dev_vs_test": {
+  "n_dev": 50,
+  "n_test": 150,
+  "tests": [
+   {
+    "test": "param:pd",
+    "kind": "Welch t (test aggregates)",
+    "stat": 0.608429286572598,
+    "p": 0.5446198299181111,
+    "p_holm": 1.0
+   },
+   {
+    "test": "param:g_stn_gpe",
+    "kind": "Welch t (test aggregates)",
+    "stat": -0.5752502112385676,
+    "p": 0.5667579026313075,
+    "p_holm": 1.0
+   },
+   {
+    "test": "param:g_gpe_stn",
+    "kind": "Welch t (test aggregates)",
+    "stat": 0.8316208947717542,
+    "p": 0.4079551690112876,
+    "p_holm": 1.0
+   },
+   {
+    "test": "param:g_gpe_gpe",
+    "kind": "Welch t (test aggregates)",
+    "stat": 0.563621010755815,
+    "p": 0.5745319004382923,
+    "p_holm": 1.0
+   },
+   {
+    "test": "param:g_str_gpe",
+    "kind": "Welch t (test aggregates)",
+    "stat": -1.5710071355915378,
+    "p": 0.11964550878927031,
+    "p_holm": 1.0
+   },
+   {
+    "test": "param:g_ctx_stn",
+    "kind": "Welch t (test aggregates)",
+    "stat": -0.6730838052612511,
+    "p": 0.5027037234732934,
+    "p_holm": 1.0
+   },
+   {
+    "test": "param:g_gpi_th",
+    "kind": "Welch t (test aggregates)",
+    "stat": 0.5061057200612398,
+    "p": 0.6142006271187814,
+    "p_holm": 1.0
+   },
+   {
+    "test": "param:I_stn_bias",
+    "kind": "Welch t (test aggregates)",
+    "stat": 0.5157447325822316,
+    "p": 0.607462983340375,
+    "p_holm": 1.0
+   },
+   {
+    "test": "param:I_gpe_app",
+    "kind": "Welch t (test aggregates)",
+    "stat": 0.9110330353167435,
+    "p": 0.36490014719738617,
+    "p_holm": 1.0
+   },
+   {
+    "test": "param:noise_sd",
+    "kind": "Welch t (test aggregates)",
+    "stat": -0.3136845001718626,
+    "p": 0.7544884034981894,
+    "p_holm": 1.0
+   },
+   {
+    "test": "feature:beta_peak_power",
+    "kind": "KS two-sample (OFF recordings)",
+    "stat": 0.12,
+    "p": 0.6331032404296345,
+    "p_holm": 1.0
+   },
+   {
+    "test": "feature:beta_peak_freq",
+    "kind": "KS two-sample (OFF recordings)",
+    "stat": 0.1,
+    "p": 0.831660437229159,
+    "p_holm": 1.0
+   },
+   {
+    "test": "feature:aperiodic_exponent",
+    "kind": "KS two-sample (OFF recordings)",
+    "stat": 0.11333333333333333,
+    "p": 0.702058238639604,
+    "p_holm": 1.0
+   },
+   {
+    "test": "feature:aperiodic_offset",
+    "kind": "KS two-sample (OFF recordings)",
+    "stat": 0.13333333333333333,
+    "p": 0.4986806631750012,
+    "p_holm": 1.0
+   },
+   {
+    "test": "feature:burst_rate_hz",
+    "kind": "KS two-sample (OFF recordings)",
+    "stat": 0.14,
+    "p": 0.4363535753309122,
+    "p_holm": 1.0
+   },
+   {
+    "test": "feature:burst_mean_dur_ms",
+    "kind": "KS two-sample (OFF recordings)",
+    "stat": 0.14,
+    "p": 0.4363535753309122,
+    "p_holm": 1.0
+   }
+  ],
+  "min_p_holm": 1.0,
+  "PASS": true
+ },
+ "PASS": true,
+ "provenance": {
+  "simulator_version": "1.1.0+b73562676c75",
+  "git_hash": "b73562676c75960e158111772fa4ba85cafba31c",
+  "config_path": "configs/phase2_prior.yaml",
+  "config_sha256": "bb23b80b3836fa1a54759dbdf8d81d40b027703b4ae5f1125b31e537551b9db4",
+  "seed": 43,
+  "params": {},
+  "created_utc": "2026-12-04T09:10:57Z",
+  "python": "3.10.22",
+  "jax": "0.6.2"
+ }
+}
