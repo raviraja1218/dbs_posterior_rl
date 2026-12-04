@@ -1,0 +1,22 @@
+D1 NaN/inf: 0
+D2 extreme outliers (|robust z| > 8) per feature: {'beta_peak_power': 0, 'beta_peak_freq': 0, 'aperiodic_exponent': 0, 'aperiodic_offset': 0, 'burst_rate_hz': 0, 'burst_mean_dur_ms': 0}
+D3 duplicated simulations: {'network_seed': 0, 'theta_rows': 0, 'feature_rows': 0}
+D4 train/test leakage: {'indices': 0, 'network_seeds': 0, 'theta_rows': 0, 'feature_rows': 0}
+data checks: nothing to fix
+ Neural network successfully converged after 72 epochs.  member 1/5 (seed 55): 72 epochs, best validation loss -1.832
+ Neural network successfully converged after 59 epochs.  member 2/5 (seed 56): 59 epochs, best validation loss -1.852
+ Neural network successfully converged after 66 epochs.  member 3/5 (seed 57): 66 epochs, best validation loss -1.816
+ Neural network successfully converged after 85 epochs.  member 4/5 (seed 58): 85 epochs, best validation loss -1.789
+ Neural network successfully converged after 65 epochs.  member 5/5 (seed 59): 65 epochs, best validation loss -1.797
+   pd          rho  0.314  one-sided p 3.4e-47
+   g_stn_gpe   rho  0.065  one-sided p 1.8e-03   <- loop gain
+   g_gpe_stn   rho  0.913  one-sided p 0.0e+00   <- loop gain
+   g_gpe_gpe   rho  0.373  one-sided p 2.7e-67
+   g_str_gpe   rho  0.416  one-sided p 6.8e-85
+   g_ctx_stn   rho  0.346  one-sided p 1.1e-57
+   g_gpi_th    rho  0.216  one-sided p 6.9e-23
+   I_stn_bias  rho  0.008  one-sided p 3.6e-01
+   I_gpe_app   rho  0.516  one-sided p 5.0e-137
+   noise_sd    rho  0.444  one-sided p 1.7e-97
+all members converged: True; loop gains correlate with truth: FAIL
+STEP 3.3 FAIL (ensemble)
