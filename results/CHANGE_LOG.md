@@ -441,3 +441,12 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
     +/- 1 Hz; exponent unbiased within 0.05 over 20 windows of 4 s (a single 4 s window has SD ~0.1) and
     within 0.15 on 60 s; bursts within 10% (rate) and 15% (duration) of a planted envelope. With a
     percentile threshold, mean burst duration = 0.25 x length / number of bursts; noted for Methods.
+- Step 3.2 definitions (written before the run; docstring of scripts/p3_2_features.py):
+  * Bank: device layer with each item's device_seed on the clean 4 s LFP, then six features, FOOOF R2,
+    has_peak, log spectrum and band-power features of the same device recording. An item whose pipeline
+    raises is flagged ok = False and counts as missing.
+  * Cohort: 60 s recordings reduced by the 15-window median (step 3.1); band-power features from the
+    stored 2 Hz streams.
+  * T1: 0 missing values. T2: FOOOF R2 >= the PREREGISTRATION minimum for >= 95% of bank items.
+    T3: every feature has |Spearman rho| >= 0.10 with at least one parameter (valid bank items).
+  * Fig S5: feature distributions (bank vs dev OFF/ON) and the 6 x 10 Spearman heatmap.
