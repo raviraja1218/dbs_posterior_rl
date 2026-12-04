@@ -1,0 +1,30 @@
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 1/5 items 1000-3047: valid 2007/2048, 50 s; ~3 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 2/5 items 3048-5095: valid 2002/2048, 53 s; ~3 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 3/5 items 5096-7143: valid 1994/2048, 53 s; ~2 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 4/5 items 7144-9191: valid 2001/2048, 55 s; ~1 min left
+  worker (gpu): 808 networks x 5 s, finite 808
+  batch 5/5 items 9192-9999: valid 793/808, 41 s; ~0 min left
+/home/raviraja/projects/dbs_posterior_rl/scripts/p2_4_bank.py:164: DeprecationWarning: 
+  stage                  2
+  first_item             1000
+  last_item              9999
+  n_items                9000
+  valid_rate             0.9774
+  finite_rate            1.0
+  physiological_rate     0.9774
+  spectral_ok_rate       1.0
+  pilot_valid_rate       0.99
+  abs_diff_vs_pilot      0.0126
+  beta_share_subsample   0.8188
+  beta_subsample_n       5000
+  cpu_items              0
+  bank_size_GB           0.139
+  free_disk_GB           828.6
+  sim_wall_min           5.8
+  git_hash               a7255055589b9f13fd77e436f589a899bb142fe1
+  PASS                   True
+STEP 2.4 STAGE 2 PASS
