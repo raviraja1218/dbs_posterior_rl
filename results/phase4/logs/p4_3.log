@@ -1,0 +1,18 @@
+PREREGISTRATION row 4.3: | 4.3 | Median log-spectral distance (1-100 Hz) of posterior predictive vs recording < 50% of the median distance between different dev patients [D] |
+pre-registered limit: median LSD < 50.0 log10 units
+  worker (gpu): 500 networks x 61 s, finite 500
+  job 1/6: 500 networks, 500 finite; 8.3 min
+  worker (gpu): 500 networks x 61 s, finite 500
+  job 2/6: 500 networks, 500 finite; 16.8 min
+  worker (gpu): 500 networks x 61 s, finite 500
+  job 3/6: 500 networks, 500 finite; 25.1 min
+  worker (gpu): 500 networks x 61 s, finite 500
+  job 4/6: 500 networks, 500 finite; 34.1 min
+  worker (gpu): 500 networks x 61 s, finite 500
+  job 5/6: 500 networks, 500 finite; 43.7 min
+  worker (gpu): 50 networks x 61 s, finite 50
+  job 6/6: 50 networks, 50 finite; 51.3 min
+simulations: 2550 (0 non-finite), 51.4 min
+median LSD (posterior predictive): 0.120 log10 units; prior-predictive reference 0.339
+patients above the limit: 0 []
+STEP 4.3 PASS
