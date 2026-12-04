@@ -544,3 +544,7 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   * F3: a test patient's posterior from its recording only; sealed checksums unchanged.
   * Gate = the plan's items (features fixed; estimator chosen and frozen; calibration passed) + forward
     checks. Step-level failures and deviations are listed in GATE_REPORT.md.
+- Step 4.1 definitions (written before the run; docstring of scripts/p4_1_dev_posteriors.py): locked inputs
+  dev_L_off/dev_L_on; npe_final.pt (ensemble of 5); 1,000 samples per patient and state (seed 100), mapped to
+  physical units. Target: all posteriors finite and every sample inside prior v2. Fig 3A example patient =
+  the first development patient by ID (fixed before any posterior is seen).
