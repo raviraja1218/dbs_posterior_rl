@@ -1,0 +1,206 @@
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 1/93 items 10000-12047: valid 1997/2048, 51 s; ~78 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 2/93 items 12048-14095: valid 2017/2048, 52 s; ~78 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 3/93 items 14096-16143: valid 1997/2048, 54 s; ~79 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 4/93 items 16144-18191: valid 2007/2048, 54 s; ~78 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 5/93 items 18192-20239: valid 1992/2048, 54 s; ~78 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 6/93 items 20240-22287: valid 1998/2048, 56 s; ~78 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 7/93 items 22288-24335: valid 2002/2048, 55 s; ~77 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 8/93 items 24336-26383: valid 1989/2048, 56 s; ~77 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 9/93 items 26384-28431: valid 2008/2048, 56 s; ~76 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 10/93 items 28432-30479: valid 1997/2048, 55 s; ~75 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 11/93 items 30480-32527: valid 2008/2048, 56 s; ~75 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 12/93 items 32528-34575: valid 2007/2048, 56 s; ~74 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 13/93 items 34576-36623: valid 2003/2048, 56 s; ~73 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 14/93 items 36624-38671: valid 2004/2048, 55 s; ~72 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 15/93 items 38672-40719: valid 1994/2048, 56 s; ~71 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 16/93 items 40720-42767: valid 1994/2048, 55 s; ~70 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 17/93 items 42768-44815: valid 2004/2048, 54 s; ~69 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 18/93 items 44816-46863: valid 2005/2048, 56 s; ~69 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 19/93 items 46864-48911: valid 1993/2048, 56 s; ~68 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 20/93 items 48912-50959: valid 1992/2048, 55 s; ~67 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 21/93 items 50960-53007: valid 1997/2048, 56 s; ~66 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 22/93 items 53008-55055: valid 2004/2048, 55 s; ~65 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 23/93 items 55056-57103: valid 2006/2048, 55 s; ~64 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 24/93 items 57104-59151: valid 1999/2048, 56 s; ~63 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 25/93 items 59152-61199: valid 1990/2048, 54 s; ~62 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 26/93 items 61200-63247: valid 1996/2048, 56 s; ~61 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 27/93 items 63248-65295: valid 1996/2048, 56 s; ~61 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 28/93 items 65296-67343: valid 2002/2048, 56 s; ~60 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 29/93 items 67344-69391: valid 2002/2048, 63 s; ~59 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 30/93 items 69392-71439: valid 1995/2048, 67 s; ~59 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 31/93 items 71440-73487: valid 2004/2048, 66 s; ~58 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 32/93 items 73488-75535: valid 2006/2048, 66 s; ~57 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 33/93 items 75536-77583: valid 2008/2048, 65 s; ~57 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 34/93 items 77584-79631: valid 1991/2048, 66 s; ~56 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 35/93 items 79632-81679: valid 1998/2048, 66 s; ~55 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 36/93 items 81680-83727: valid 2010/2048, 65 s; ~55 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 37/93 items 83728-85775: valid 1996/2048, 65 s; ~54 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 38/93 items 85776-87823: valid 1998/2048, 65 s; ~53 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 39/93 items 87824-89871: valid 1999/2048, 65 s; ~52 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 40/93 items 89872-91919: valid 1999/2048, 66 s; ~51 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 41/93 items 91920-93967: valid 2014/2048, 66 s; ~51 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 42/93 items 93968-96015: valid 2000/2048, 65 s; ~50 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 43/93 items 96016-98063: valid 1998/2048, 66 s; ~49 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 44/93 items 98064-100111: valid 1997/2048, 65 s; ~48 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 45/93 items 100112-102159: valid 1997/2048, 65 s; ~47 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 46/93 items 102160-104207: valid 2010/2048, 67 s; ~46 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 47/93 items 104208-106255: valid 2006/2048, 54 s; ~45 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 48/93 items 106256-108303: valid 2000/2048, 53 s; ~44 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 49/93 items 108304-110351: valid 2014/2048, 53 s; ~43 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 50/93 items 110352-112399: valid 1994/2048, 55 s; ~42 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 51/93 items 112400-114447: valid 2007/2048, 55 s; ~41 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 52/93 items 114448-116495: valid 1999/2048, 55 s; ~40 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 53/93 items 116496-118543: valid 2003/2048, 56 s; ~39 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 54/93 items 118544-120591: valid 1997/2048, 57 s; ~38 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 55/93 items 120592-122639: valid 1996/2048, 55 s; ~37 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 56/93 items 122640-124687: valid 2000/2048, 56 s; ~36 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 57/93 items 124688-126735: valid 2008/2048, 56 s; ~35 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 58/93 items 126736-128783: valid 2004/2048, 55 s; ~34 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 59/93 items 128784-130831: valid 1995/2048, 56 s; ~33 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 60/93 items 130832-132879: valid 2003/2048, 56 s; ~32 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 61/93 items 132880-134927: valid 2002/2048, 56 s; ~31 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 62/93 items 134928-136975: valid 2002/2048, 56 s; ~30 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 63/93 items 136976-139023: valid 1995/2048, 56 s; ~29 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 64/93 items 139024-141071: valid 1984/2048, 55 s; ~28 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 65/93 items 141072-143119: valid 2015/2048, 56 s; ~27 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 66/93 items 143120-145167: valid 2011/2048, 56 s; ~26 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 67/93 items 145168-147215: valid 1993/2048, 55 s; ~25 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 68/93 items 147216-149263: valid 1992/2048, 56 s; ~24 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 69/93 items 149264-151311: valid 2001/2048, 57 s; ~23 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 70/93 items 151312-153359: valid 1995/2048, 55 s; ~22 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 71/93 items 153360-155407: valid 2000/2048, 57 s; ~21 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 72/93 items 155408-157455: valid 2000/2048, 56 s; ~20 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 73/93 items 157456-159503: valid 2004/2048, 55 s; ~19 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 74/93 items 159504-161551: valid 1994/2048, 56 s; ~18 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 75/93 items 161552-163599: valid 2002/2048, 57 s; ~17 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 76/93 items 163600-165647: valid 2005/2048, 56 s; ~16 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 77/93 items 165648-167695: valid 2000/2048, 55 s; ~15 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 78/93 items 167696-169743: valid 1992/2048, 56 s; ~14 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 79/93 items 169744-171791: valid 2000/2048, 56 s; ~13 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 80/93 items 171792-173839: valid 2000/2048, 54 s; ~12 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 81/93 items 173840-175887: valid 2007/2048, 57 s; ~12 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 82/93 items 175888-177935: valid 2006/2048, 56 s; ~11 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 83/93 items 177936-179983: valid 2006/2048, 56 s; ~10 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 84/93 items 179984-182031: valid 2012/2048, 57 s; ~9 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 85/93 items 182032-184079: valid 1996/2048, 56 s; ~8 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 86/93 items 184080-186127: valid 1995/2048, 55 s; ~7 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 87/93 items 186128-188175: valid 2005/2048, 56 s; ~6 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 88/93 items 188176-190223: valid 2001/2048, 56 s; ~5 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 89/93 items 190224-192271: valid 2009/2048, 55 s; ~4 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 90/93 items 192272-194319: valid 2001/2048, 56 s; ~3 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 91/93 items 194320-196367: valid 2010/2048, 56 s; ~2 min left
+  worker (gpu): 2048 networks x 5 s, finite 2048
+  batch 92/93 items 196368-198415: valid 1997/2048, 55 s; ~1 min left
+  worker (gpu): 1584 networks x 5 s, finite 1584
+  batch 93/93 items 198416-199999: valid 1548/1584, 52 s; ~0 min left
+/home/raviraja/projects/dbs_posterior_rl/scripts/p2_4_bank.py:164: DeprecationWarning: 
+  stage                  3
+  first_item             10000
+  last_item              199999
+  n_items                190000
+  valid_rate             0.977
+  finite_rate            1.0
+  physiological_rate     0.977
+  spectral_ok_rate       1.0
+  pilot_valid_rate       0.99
+  abs_diff_vs_pilot      0.013
+  beta_share_subsample   0.805
+  beta_subsample_n       5000
+  cpu_items              0
+  bank_size_GB           2.657
+  free_disk_GB           826.1
+  sim_wall_min           90.7
+  git_hash               701f72f9f9ff60f6e87ffa7aa449c1a9ced4a66c
+  PASS                   True
+STEP 2.4 STAGE 3 PASS
