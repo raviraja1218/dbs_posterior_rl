@@ -1,0 +1,9 @@
+population runs (gpu): 100 networks, finite 100
+simulated 100 x 5 s in 29.9 s; finite 100/100
+/home/raviraja/projects/dbs_posterior_rl/scripts/p2_2_pilot.py:91: DeprecationWarning: 
+C1_no_nan              PASS  n_finite=100
+C2_physiological       PASS  fraction=0.99
+C3_beta_share          PASS  fraction=0.82
+C4_prior_predictive    PASS  coverage_pd=1.0, coverage_population_off=1.0, coverage_population_on=1.0, coverage_healthy (descriptive, deviation)=0.64
+per-population fraction in range: {'th': 1.0, 'stn': 1.0, 'gpe': 1.0, 'gpi': 1.0, 'd2': 1.0, 'd1': 1.0, 'rs': 0.99, 'fsi': 0.99}
+STEP 2.2 PASS
