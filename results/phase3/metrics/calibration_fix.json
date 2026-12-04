@@ -1,0 +1,181 @@
+{
+ "part0_single_model_prereg": {
+  "sbc_bins_outside_band": {
+   "pd": 0,
+   "g_stn_gpe": 0,
+   "g_gpe_stn": 0,
+   "g_gpe_gpe": 0,
+   "g_str_gpe": 0,
+   "g_ctx_stn": 0,
+   "g_gpi_th": 0,
+   "I_stn_bias": 1,
+   "I_gpe_app": 0,
+   "noise_sd": 0
+  },
+  "band": [
+   33.0,
+   69.0
+  ],
+  "sbc_PASS": true,
+  "coverage50": {
+   "pd": 0.509,
+   "g_stn_gpe": 0.501,
+   "g_gpe_stn": 0.464,
+   "g_gpe_gpe": 0.493,
+   "g_str_gpe": 0.508,
+   "g_ctx_stn": 0.494,
+   "g_gpi_th": 0.48,
+   "I_stn_bias": 0.515,
+   "I_gpe_app": 0.518,
+   "noise_sd": 0.482
+  },
+  "coverage90": {
+   "pd": 0.898,
+   "g_stn_gpe": 0.914,
+   "g_gpe_stn": 0.901,
+   "g_gpe_gpe": 0.881,
+   "g_str_gpe": 0.907,
+   "g_ctx_stn": 0.889,
+   "g_gpi_th": 0.898,
+   "I_stn_bias": 0.891,
+   "I_gpe_app": 0.889,
+   "noise_sd": 0.883
+  },
+  "marginal_ok": {
+   "pd": true,
+   "g_stn_gpe": true,
+   "g_gpe_stn": true,
+   "g_gpe_gpe": true,
+   "g_str_gpe": true,
+   "g_ctx_stn": true,
+   "g_gpi_th": true,
+   "I_stn_bias": true,
+   "I_gpe_app": true,
+   "noise_sd": true
+  },
+  "joint50": 0.436,
+  "joint90": 0.877,
+  "joint_ok": false,
+  "coverage_PASS": false,
+  "PASS": false
+ },
+ "part1_data_checks": {
+  "D1": 0,
+  "D2_items_extreme_bin": 0,
+  "D3": {
+   "network_seed": 0,
+   "theta_rows": 0,
+   "x_rows": 0
+  },
+  "D4": {
+   "indices": 0,
+   "network_seeds": 0,
+   "theta_rows": 0,
+   "x_rows": 0
+  },
+  "problem": false
+ },
+ "part2_members": [
+  {
+   "seed": 63,
+   "reused": true
+  },
+  {
+   "seed": 66,
+   "epochs": 110,
+   "converged": true,
+   "train_min": 52.6
+  },
+  {
+   "seed": 67,
+   "epochs": 82,
+   "converged": true,
+   "train_min": 44.9
+  },
+  {
+   "seed": 68,
+   "epochs": 103,
+   "converged": true,
+   "train_min": 38.4
+  },
+  {
+   "seed": 69,
+   "epochs": 116,
+   "converged": true,
+   "train_min": 55.1
+  }
+ ],
+ "part3_ensemble_prereg": {
+  "sbc_bins_outside_band": {
+   "pd": 1,
+   "g_stn_gpe": 0,
+   "g_gpe_stn": 0,
+   "g_gpe_gpe": 0,
+   "g_str_gpe": 0,
+   "g_ctx_stn": 0,
+   "g_gpi_th": 0,
+   "I_stn_bias": 0,
+   "I_gpe_app": 0,
+   "noise_sd": 0
+  },
+  "band": [
+   33.0,
+   69.0
+  ],
+  "sbc_PASS": true,
+  "coverage50": {
+   "pd": 0.499,
+   "g_stn_gpe": 0.496,
+   "g_gpe_stn": 0.47,
+   "g_gpe_gpe": 0.491,
+   "g_str_gpe": 0.525,
+   "g_ctx_stn": 0.491,
+   "g_gpi_th": 0.497,
+   "I_stn_bias": 0.512,
+   "I_gpe_app": 0.532,
+   "noise_sd": 0.516
+  },
+  "coverage90": {
+   "pd": 0.901,
+   "g_stn_gpe": 0.908,
+   "g_gpe_stn": 0.91,
+   "g_gpe_gpe": 0.885,
+   "g_str_gpe": 0.908,
+   "g_ctx_stn": 0.898,
+   "g_gpi_th": 0.895,
+   "I_stn_bias": 0.888,
+   "I_gpe_app": 0.894,
+   "noise_sd": 0.899
+  },
+  "marginal_ok": {
+   "pd": true,
+   "g_stn_gpe": true,
+   "g_gpe_stn": true,
+   "g_gpe_gpe": true,
+   "g_str_gpe": true,
+   "g_ctx_stn": true,
+   "g_gpi_th": true,
+   "I_stn_bias": true,
+   "I_gpe_app": true,
+   "noise_sd": true
+  },
+  "joint50": 0.503,
+  "joint90": 0.904,
+  "joint_ok": true,
+  "coverage_PASS": true,
+  "PASS": true
+ },
+ "ensemble_heldout_mean_log_q": 5.800381660461426,
+ "PASS": true,
+ "provenance": {
+  "simulator_version": "1.1.0+29c90c98e94d",
+  "git_hash": "29c90c98e94df9c54f49750013f92a300f1a70fc",
+  "config_path": "configs/phase2_prior.yaml",
+  "config_sha256": "bb23b80b3836fa1a54759dbdf8d81d40b027703b4ae5f1125b31e537551b9db4",
+  "seed": 70,
+  "params": {},
+  "created_utc": "2026-12-04T17:30:16Z",
+  "python": "3.10.22",
+  "jax": "0.6.2"
+ }
+}

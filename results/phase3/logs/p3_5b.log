@@ -1,0 +1,37 @@
+--- Part 0: single model B under the PREREGISTERED criteria
+parameter   SBC bins out  cov50  cov90
+pd                     0  0.509  0.898
+g_stn_gpe              0  0.501  0.914
+g_gpe_stn              0  0.464  0.901
+g_gpe_gpe              0  0.493  0.881
+g_str_gpe              0  0.508  0.907
+g_ctx_stn              0  0.494  0.889
+g_gpi_th               0  0.480  0.898
+I_stn_bias             1  0.515  0.891
+I_gpe_app              0  0.518  0.889
+noise_sd               0  0.482  0.883
+joint (HPD)               0.436  0.877
+SBC (<= 1 bin outside 99% band): PASS; coverage at 50/90% >= nominal - 0.05: FAIL  ->  FAIL
+--- Part 1 data checks: D1 NaN 0; D2 items with an extreme bin 0 (reported); D3 {'network_seed': 0, 'theta_rows': 0, 'x_rows': 0}; D4 {'indices': 0, 'network_seeds': 0, 'theta_rows': 0, 'x_rows': 0}
+data checks: nothing to fix
+ Neural network successfully converged after 110 epochs.  member seed 66: 110 epochs, 52.6 min
+ Neural network successfully converged after 82 epochs.  member seed 67: 82 epochs, 44.9 min
+ Neural network successfully converged after 103 epochs.  member seed 68: 103 epochs, 38.4 min
+ Neural network successfully converged after 116 epochs.  member seed 69: 116 epochs, 55.1 min
+--- Part 3: ensemble of 5 under the PREREGISTERED criteria
+parameter   SBC bins out  cov50  cov90
+pd                     1  0.499  0.901
+g_stn_gpe              0  0.496  0.908
+g_gpe_stn              0  0.470  0.910
+g_gpe_gpe              0  0.491  0.885
+g_str_gpe              0  0.525  0.908
+g_ctx_stn              0  0.491  0.898
+g_gpi_th               0  0.497  0.895
+I_stn_bias             0  0.512  0.888
+I_gpe_app              0  0.532  0.894
+noise_sd               0  0.516  0.899
+joint (HPD)               0.503  0.904
+SBC (<= 1 bin outside 99% band): PASS; coverage at 50/90% >= nominal - 0.05: PASS  ->  PASS
+held-out mean log q: ensemble 5.800 (single model B in step 3.4 for comparison)
+npe_final.pt = ensemble of 5 (single model kept as npe_final_single.pt); Fig 3C = ensemble figures
+STEP 3.5 PASS (ensemble)
