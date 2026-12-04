@@ -1,0 +1,142 @@
+{
+ "checks": {
+  "K1_all_valid": {
+   "n_valid": 200,
+   "redraws": 0,
+   "rounds": [
+    {
+     "round": 0,
+     "simulated": 200,
+     "invalid": 0,
+     "backend": "gpu",
+     "wall_s": 386.9
+    }
+   ],
+   "PASS": true
+  },
+  "K2_beta_share_off": {
+   "fraction": 0.925,
+   "PASS": true
+  },
+  "K3_prior_predictive": {
+   "coverage_off": 1.0,
+   "coverage_on": 1.0,
+   "PASS": true
+  }
+ },
+ "descriptive": {
+  "beta_share_on": 0.89,
+  "beta_power_ratio_on_over_off_median": 0.9927742882024277,
+  "fraction_patients_beta_lower_on": 0.515
+ },
+ "PASS": true,
+ "n_dev": 50,
+ "n_test": 150,
+ "sim_wall_s": 386.9,
+ "dev_ids": [
+  "P000",
+  "P001",
+  "P002",
+  "P004",
+  "P007",
+  "P020",
+  "P021",
+  "P023",
+  "P025",
+  "P029",
+  "P030",
+  "P038",
+  "P045",
+  "P047",
+  "P051",
+  "P054",
+  "P057",
+  "P061",
+  "P064",
+  "P072",
+  "P075",
+  "P080",
+  "P081",
+  "P098",
+  "P102",
+  "P107",
+  "P113",
+  "P114",
+  "P116",
+  "P120",
+  "P126",
+  "P127",
+  "P129",
+  "P131",
+  "P133",
+  "P134",
+  "P138",
+  "P141",
+  "P146",
+  "P153",
+  "P159",
+  "P160",
+  "P165",
+  "P167",
+  "P169",
+  "P173",
+  "P175",
+  "P184",
+  "P187",
+  "P197"
+ ],
+ "provenance": {
+  "simulator_version": "1.1.0+f86a8e381786",
+  "git_hash": "f86a8e381786cacc4d9f78a75d1e90756107f972",
+  "config_path": "configs/phase2_prior.yaml",
+  "config_sha256": "bb23b80b3836fa1a54759dbdf8d81d40b027703b4ae5f1125b31e537551b9db4",
+  "seed": 36,
+  "params": {},
+  "created_utc": "2026-12-04T07:19:23Z",
+  "python": "3.10.22",
+  "jax": "0.6.2",
+  "step": "2.3",
+  "n_patients": 200,
+  "T_ms": 61000,
+  "burn_ms": 1000,
+  "noise": true,
+  "param_names": [
+   "pd",
+   "g_stn_gpe",
+   "g_gpe_stn",
+   "g_gpe_gpe",
+   "g_str_gpe",
+   "g_ctx_stn",
+   "g_gpi_th",
+   "I_stn_bias",
+   "I_gpe_app",
+   "noise_sd"
+  ],
+  "split_seed": 37,
+  "sim_key_base": 33000,
+  "network_seed_base": 32000,
+  "redraw_seed_base": 32200,
+  "device_seed_off_base": 41000,
+  "device_seed_on_base": 41200,
+  "device_config": {
+   "sigma_ref": 12.0,
+   "pink_sd": 0.5,
+   "white_sd": 0.1,
+   "line_hz": 50,
+   "line_amp": 0.2,
+   "artifact_amp": 3.0,
+   "artifact_tau_ms": 2.0,
+   "max_s": 60,
+   "bp_band_hz": [
+    13,
+    30
+   ],
+   "bp_window_s": 1.0,
+   "bp_rate_hz": 2
+  },
+  "backend": {
+   "round0": "gpu"
+  },
+  "phase1_sim_sha256": "c99c197226eeb9d81195acf97d58cb4053c1c03f9972b60126ac469e1c2f3e67"
+ }
+}

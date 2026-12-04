@@ -1,0 +1,12 @@
+{
+ "rejections": [],
+ "rounds": [
+  {
+   "round": 0,
+   "simulated": 200,
+   "invalid": 0,
+   "backend": "gpu",
+   "wall_s": 386.9
+  }
+ ]
+}

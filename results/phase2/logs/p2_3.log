@@ -1,0 +1,16 @@
+round 0: simulating 200 patients (OFF + ON = 400 networks, 61 s)
+  worker (gpu): 400 networks x 61 s, finite 400
+  valid 200/200, redraws needed 0
+/home/raviraja/projects/dbs_posterior_rl/scripts/p2_3_cohort.py:135: DeprecationWarning: 
+simulation 6.4 min; redraws 0 over 1 round(s)
+K1_all_valid           PASS  n_valid=200, redraws=0
+K2_beta_share_off      PASS  fraction=0.925
+K3_prior_predictive    PASS  coverage_off=1.0, coverage_on=1.0
+descriptive: {'beta_share_on': 0.89, 'beta_power_ratio_on_over_off_median': 0.993, 'fraction_patients_beta_lower_on': 0.515}
+split: 50 development, 150 test (sealed; truths not shown)
+Step 2.3 sealed test set. Do not open before step 7.1.
+sealed_utc 2026-12-04T07:19:29Z
+n_test 150
+68037948d4bef7402f1dad26165c8e4e8d91d3ef30ff59e18f15303aa6426b4a  data/p2_cohort/test_SEALED/truth_SEALED.json
+1de019fe0d1bbacf7881fbbe3a53afcfb933d4dbbe39255ecc6240380eed5b7f  data/p2_cohort/test_SEALED/clean_SEALED.npz
+STEP 2.3 PASS
