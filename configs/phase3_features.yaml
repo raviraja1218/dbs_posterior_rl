@@ -1,0 +1,6 @@
+# Phase 3 feature settings taken from PREREGISTRATION.md section 4, step 3.2 row:
+#   "0 missing values; FOOOF R^2 >= 0.90 [D] for >= 95% of items; each feature correlates with >= 1 parameter
+#    (abs Spearman >= 0.1) [D]"
+fooof_r2_min: 0.90
+fooof_r2_share: 0.95
+spearman_min: 0.10

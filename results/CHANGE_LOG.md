@@ -450,3 +450,6 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   * T1: 0 missing values. T2: FOOOF R2 >= the PREREGISTRATION minimum for >= 95% of bank items.
     T3: every feature has |Spearman rho| >= 0.10 with at least one parameter (valid bank items).
   * Fig S5: feature distributions (bank vs dev OFF/ON) and the 6 x 10 Spearman heatmap.
+- Step 3.2: the first launch stopped before any computation because the PREREGISTRATION row holds two numbers
+  (R^2 0.90, Spearman 0.1). Both are copied verbatim into configs/phase3_features.yaml (fooof_r2_min 0.90,
+  share 0.95, spearman_min 0.10), which the script reads. No result had been computed.
