@@ -594,3 +594,13 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
        underconfidence, 60 s -> 4 s reduction); 4.3 stays FAILED; locked Phase 3 estimator NOT changed;
        reported as a limitation;
   (c2) otherwise centre is biased -> per-parameter diagnosis before any change.
+- Step 4.3 diagnosis part 2 result (results/phase4/logs/p4_3c_location.log): P1 posterior median 0.1042, O1 0.0947,
+  P1/O1 1.100 (at the cut) -> rule (c1): centre ~ as good as truth; excess = posterior width. Spearman(excess,
+  width) +0.07 (p 0.61, descriptive). 4.3 FAIL stays on record.
+- Step 4.3 remedy (scripts/p4_3d_recalibrate.py, written before it runs): fix the diagnosed cause (Phase 3
+  documented underconfidence) with a post-hoc recalibration layer; the locked Phase 3 estimator is unchanged.
+  Per-parameter contraction toward the posterior median in unit space, s_k in [0.20, 1.00], fitted ONLY on
+  marginal coverage (50/68/90/95%) of the 50 dev patients' true OFF and ON parameters; 5-fold CV (seed 103).
+  Rule: (r1) all s_k >= 0.95 -> no remedy, 4.3 FAILED final; (r2) adopt as the official Phase 4 posterior
+  (4.4, 4.5, RL) iff CV coverage error < raw, decided by coverage alone; then re-run 4.3 on it (seeds
+  7,900,000+ / 8,000,000+ / 8,100,000+) with the SAME rule and limit (median < 0.1184). Original FAIL kept.
