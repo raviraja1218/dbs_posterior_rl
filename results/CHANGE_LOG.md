@@ -270,3 +270,17 @@ The CPU throughput of 3.5 network-seconds per second at batch 8 is indicative on
   - These are design choices (marked [D] in the Phase 2 plan), fixed now, before any sampling.
 - **Seed namespace for Phase 2:** ≥ 20,000. Phase 1 used seeds 100–914.
 - **Code:** sampling, transforms and density are in `src/dbsrl/cohort/prior.py`.
+
+## 2026-12-04 — Phase 2, step 2.1 correction: I_stn_bias range (before any official Phase 2 simulation)
+- **The first range was too wide.** The step 2.1 script reported isolated STN rates of 0 / 19.5 / 51.5
+  spikes/s at I_stn_bias = −2 / 0 / +2 µA/cm². That contradicts the config's justification ("shifts the
+  rate only moderately").
+- **Disclosure.** A plumbing dry run of the step 2.2 pilot on my side, with stand-in Phase 1 reference
+  files and the original pilot seeds, gave 79% physiological runs. STN was the only population often
+  out of range (80% in range; every other population ≥ 98%).
+- **New range, with a rule that uses only locked Phase 1 data.** The isolated STN rate must stay within
+  ±50% of its source value (9.75–29.25 spikes/s), the same ±50% rule as the step 2.2 rate check.
+  - Reference cell values: −0.25 → 10.5; +0.25 → 25.5; +0.50 → 30.0 spikes/s.
+  - Prior: I_stn_bias ~ U(−0.25, 0.45). Population: N(0, 0.15²), truncated.
+- **The official pilot uses fresh seeds:** draw seed 23 and network seeds 20,100–20,199, not the seeds
+  used in the dry run.

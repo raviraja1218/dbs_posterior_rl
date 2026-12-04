@@ -38,12 +38,12 @@ prior:
     meaning: "GPi->thalamus synaptic gain"
   I_stn_bias:
     dist: uniform
-    low: -2.0
-    high: 2.0
+    low: -0.25
+    high: 0.45
     units: "uA/cm2"
     source_value: 0.0
     meaning: "background current to STN"
-    justification: "The source applies no bias current. +/-2 uA/cm2 shifts the isolated STN rate only moderately: the exact rates at -2, 0 and +2 come from the locked step 1.1 reference curves and are reported by scripts/p2_1_prior.py."
+    justification: "The source applies no bias current. Range set so the isolated STN rate stays within +/-50% of its source value (19.5 spikes/s -> 9.75-29.25), the same +/-50% rule used for physiological rates in step 2.2. From the locked step 1.1 reference cell: -0.25 uA/cm2 -> 10.5, +0.45 -> about 29 spikes/s (+/-2 spanned 0-51.5 spikes/s, too wide)."
     reference: "Kumaravelu et al. 2016 [34]; Phase 1 step 1.1 (configs/phase1_reference_fI.csv)"
   I_gpe_app:
     dist: uniform
@@ -71,7 +71,7 @@ nuisance:
 population:
   pd_off: {dist: uniform, low: 0.6, high: 1.0}
   gains_log_sd: 0.25                       # log-normal around 1 for every g_* parameter
-  I_stn_bias: {dist: normal, mean: 0.0, sd: 0.7}
+  I_stn_bias: {dist: normal, mean: 0.0, sd: 0.15}
   I_gpe_app: {dist: normal, mean: 3.0, sd: 0.7}
   noise_sd: {dist: uniform, low: 0.3, high: 1.5}
   on_pd_factor: {dist: uniform, low: 0.3, high: 0.6}   # ON analogue: pd_on = pd_off * factor; all else equal
