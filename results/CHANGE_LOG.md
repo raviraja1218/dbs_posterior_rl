@@ -353,3 +353,19 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   descriptive).
   Standing rule (replaces the previous one): one GPU simulation call sequence per process. Scripts that need
   several independent simulations launch them as separate processes, or as one batched call.
+- Step 2.3 definitions (written before the run; full text in the docstring of scripts/p2_3_cohort.py):
+  * Draws: population distribution, rng seed 26; ON = same patient with pd_on = pd_off x U(0.3, 0.6).
+  * Network seeds: 30000 + slot; redraws take the next seed from 30200 upward.
+  * Simulation: 61 s per state, 1 s discarded, noise on, sim key 31000 + round; one worker process per
+    round (scripts/sim_worker.py), CPU fallback.
+  * Patient validity: OFF and ON both pass step 2.2 C1 and C2 (per-run checks). Invalid patients are redrawn
+    (rejection sampling), every redraw is listed in results/phase2/logs/p2_3_rejections.json, max 10 rounds.
+  * Cohort checks: K1 all 200 valid; K2 >= 30% of OFF recordings show a FOOOF beta peak (step 2.2
+    settings); K3 mean OFF and ON log-spectra inside the pilot 5-95% envelope in >= 95% of bins.
+  * Descriptive only: ON/OFF beta-power ratio, beta share ON.
+  * Device layer: noise seeds 40000 + i (OFF) and 40200 + i (ON); band-power stream stored.
+  * Split: seed 27 permutation, first 50 development, 150 test.
+  * Sealing: test truths in truth_SEALED.json plus clean test LFP in clean_SEALED.npz, both chmod 400,
+    SHA-256 in results/phase2/logs/sealing.txt.
+  * cohort_summary.csv: development patients individually; test as mean/sd/quartiles only (no min/max,
+    which would expose individual test values).
