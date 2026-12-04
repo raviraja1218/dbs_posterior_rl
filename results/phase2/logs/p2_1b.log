@@ -1,0 +1,10 @@
+  cut g_gpi_th    low  -> unit 0.10: removed  85 (invalid 0.27, p 3.3e-09); invalid left 0.0459
+  cut I_gpe_app   low  -> unit 0.10: removed  94 (invalid 0.26, p 4.8e-12); invalid left 0.0219
+  cut I_stn_bias  high -> unit 0.95: removed  59 (invalid 0.12, p 3.1e-04); invalid left 0.0144
+  cut pd          low  -> unit 0.05: removed  40 (invalid 0.12, p 2.7e-04); invalid left 0.0083
+  pd          v1 [0.0, 1.0] -> v2 [0.05, 1.0]
+  g_gpi_th    v1 [0.5, 2.0] -> v2 [0.574, 2.0]
+  I_stn_bias  v1 [-0.25, 0.45] -> v2 [-0.25, 0.415]
+  I_gpe_app   v1 [1.0, 5.0] -> v2 [1.4, 5.0]
+estimated invalid rate: v1 0.065 -> v2 0.0083 (722 items inside); unit volume kept 0.731; v1-population draws outside v2 0.0000
+PRIOR REVISION DONE

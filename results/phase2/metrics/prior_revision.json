@@ -1,0 +1,161 @@
+{
+ "rule": {
+  "step_unit": 0.05,
+  "cap_unit": 0.3,
+  "target_invalid": 0.01,
+  "alpha": 0.01,
+  "test": "one-sided binomial, removed items vs current invalid rate"
+ },
+ "items_used": 1000,
+ "invalid_rate_v1": 0.06499999999999995,
+ "estimated_invalid_rate_v2": 0.0083,
+ "items_inside_v2": 722,
+ "prior_v1_unit_volume_kept": 0.731,
+ "v1_population_draws_outside_v2": 0.0,
+ "trimmed": [
+  "pd",
+  "g_gpi_th",
+  "I_stn_bias",
+  "I_gpe_app"
+ ],
+ "history": [
+  {
+   "param": "g_gpi_th",
+   "side": "low",
+   "unit_bound": 0.1,
+   "items_removed": 85,
+   "removed_invalid_rate": 0.271,
+   "binomial_p": 3.25e-09,
+   "invalid_rate_after": 0.0459
+  },
+  {
+   "param": "I_gpe_app",
+   "side": "low",
+   "unit_bound": 0.1,
+   "items_removed": 94,
+   "removed_invalid_rate": 0.255,
+   "binomial_p": 4.82e-12,
+   "invalid_rate_after": 0.0219
+  },
+  {
+   "param": "I_stn_bias",
+   "side": "high",
+   "unit_bound": 0.95,
+   "items_removed": 59,
+   "removed_invalid_rate": 0.119,
+   "binomial_p": 0.000306,
+   "invalid_rate_after": 0.0144
+  },
+  {
+   "param": "pd",
+   "side": "low",
+   "unit_bound": 0.05,
+   "items_removed": 40,
+   "removed_invalid_rate": 0.125,
+   "binomial_p": 0.000271,
+   "invalid_rate_after": 0.0083
+  }
+ ],
+ "bounds": {
+  "pd": {
+   "v1": [
+    0.0,
+    1.0
+   ],
+   "v2": [
+    0.05,
+    1.0
+   ]
+  },
+  "g_stn_gpe": {
+   "v1": [
+    0.5,
+    2.0
+   ],
+   "v2": [
+    0.5,
+    2.0
+   ]
+  },
+  "g_gpe_stn": {
+   "v1": [
+    0.5,
+    2.0
+   ],
+   "v2": [
+    0.5,
+    2.0
+   ]
+  },
+  "g_gpe_gpe": {
+   "v1": [
+    0.5,
+    2.0
+   ],
+   "v2": [
+    0.5,
+    2.0
+   ]
+  },
+  "g_str_gpe": {
+   "v1": [
+    0.5,
+    2.0
+   ],
+   "v2": [
+    0.5,
+    2.0
+   ]
+  },
+  "g_ctx_stn": {
+   "v1": [
+    0.5,
+    2.0
+   ],
+   "v2": [
+    0.5,
+    2.0
+   ]
+  },
+  "g_gpi_th": {
+   "v1": [
+    0.5,
+    2.0
+   ],
+   "v2": [
+    0.574,
+    2.0
+   ]
+  },
+  "I_stn_bias": {
+   "v1": [
+    -0.25,
+    0.45
+   ],
+   "v2": [
+    -0.25,
+    0.415
+   ]
+  },
+  "I_gpe_app": {
+   "v1": [
+    1.0,
+    5.0
+   ],
+   "v2": [
+    1.4,
+    5.0
+   ]
+  },
+  "noise_sd": {
+   "v1": [
+    0.0,
+    2.0
+   ],
+   "v2": [
+    0.0,
+    2.0
+   ]
+  }
+ }
+}

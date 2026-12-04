@@ -1,77 +1,142 @@
-# Phase 2 prior (step 2.1). Committed before any Phase 2 sampling. Replaces configs/phase2_prior_draft.yaml.
-# Order of parameters = dbsrl.simulator.network.PARAM_NAMES. Gains are multiplicative scales on the
-# source conductances (Kumaravelu et al. 2016, ModelDB 206232). Becomes Table 1 of the paper.
-version: 1
+# Phase 2 prior, VERSION 2 (step 2.1b revision after step 2.4 stage-1 FAIL; CHANGE_LOG).
+# Version 1 is kept in configs/phase2_prior_v1.yaml. Parameter order = simulator PARAM_NAMES.
+# Gains are multiplicative scales on the source conductances (Kumaravelu et al. 2016). Table 1.
+version: 2
 prior:
   pd:
     dist: uniform
-    low: 0.0
+    low: 0.05
     high: 1.0
-    units: "-"
-    source_value: "0 (healthy), 1 (PD)"
-    meaning: "dopamine-loss level"
-    justification: "The source changes three terms linearly in pd between healthy (0) and PD (1): striatal M-current 2.6->1.5, CTX->D1 0.07->0.026, GPe->GPe scale 0.25->1. The prior spans that whole interval."
-    reference: "Kumaravelu et al. 2016 [34]; ModelDB 206232"
-  g_stn_gpe: &gain
+    units: '-'
+    source_value: 0 (healthy), 1 (PD)
+    meaning: dopamine-loss level
+    justification: 'The source changes three terms linearly in pd between healthy (0) and PD (1): striatal M-current 2.6->1.5,
+      CTX->D1 0.07->0.026, GPe->GPe scale 0.25->1. The prior spans that whole interval. Revised in step 2.1b (prior v2): trimmed
+      from [0, 1] to [0.05, 1], removing a region where stage-1 bank draws gave non-physiological firing rates (results/phase2/metrics/prior_revision.json).'
+    reference: Kumaravelu et al. 2016 [34]; ModelDB 206232
+  g_stn_gpe:
     dist: loguniform
     low: 0.5
     high: 2.0
-    units: "x source"
+    units: x source
     source_value: 1.0
-    meaning: "STN->GPe synaptic gain (AMPA and NMDA)"
-    justification: "The source itself draws per-cell conductances between 0 and 2x their mean (e.g. CTX->STN U(0,0.3), GPe->GPe U(0,1), sparse STN->GPe). Holgado et al. 2010 (Table 1) report healthy-to-PD changes in STN-GPe loop strengths of 1.05x to 9.6x. A per-patient range of 0.5-2x is therefore conservative."
-    reference: "Kumaravelu et al. 2016 [34]; Nevado Holgado et al. 2010 [29]"
+    meaning: STN->GPe synaptic gain (AMPA and NMDA)
+    justification: The source itself draws per-cell conductances between 0 and 2x their mean (e.g. CTX->STN U(0,0.3), GPe->GPe
+      U(0,1), sparse STN->GPe). Holgado et al. 2010 (Table 1) report healthy-to-PD changes in STN-GPe loop strengths of 1.05x
+      to 9.6x. A per-patient range of 0.5-2x is therefore conservative.
+    reference: Kumaravelu et al. 2016 [34]; Nevado Holgado et al. 2010 [29]
   g_gpe_stn:
-    <<: *gain
-    meaning: "GPe->STN synaptic gain"
+    dist: loguniform
+    low: 0.5
+    high: 2.0
+    units: x source
+    source_value: 1.0
+    meaning: GPe->STN synaptic gain
+    justification: The source itself draws per-cell conductances between 0 and 2x their mean (e.g. CTX->STN U(0,0.3), GPe->GPe
+      U(0,1), sparse STN->GPe). Holgado et al. 2010 (Table 1) report healthy-to-PD changes in STN-GPe loop strengths of 1.05x
+      to 9.6x. A per-patient range of 0.5-2x is therefore conservative.
+    reference: Kumaravelu et al. 2016 [34]; Nevado Holgado et al. 2010 [29]
   g_gpe_gpe:
-    <<: *gain
-    meaning: "GPe->GPe (lateral inhibition) gain, multiplies the dopamine-dependent term"
+    dist: loguniform
+    low: 0.5
+    high: 2.0
+    units: x source
+    source_value: 1.0
+    meaning: GPe->GPe (lateral inhibition) gain, multiplies the dopamine-dependent term
+    justification: The source itself draws per-cell conductances between 0 and 2x their mean (e.g. CTX->STN U(0,0.3), GPe->GPe
+      U(0,1), sparse STN->GPe). Holgado et al. 2010 (Table 1) report healthy-to-PD changes in STN-GPe loop strengths of 1.05x
+      to 9.6x. A per-patient range of 0.5-2x is therefore conservative.
+    reference: Kumaravelu et al. 2016 [34]; Nevado Holgado et al. 2010 [29]
   g_str_gpe:
-    <<: *gain
-    meaning: "striatum (D2)->GPe synaptic gain"
+    dist: loguniform
+    low: 0.5
+    high: 2.0
+    units: x source
+    source_value: 1.0
+    meaning: striatum (D2)->GPe synaptic gain
+    justification: The source itself draws per-cell conductances between 0 and 2x their mean (e.g. CTX->STN U(0,0.3), GPe->GPe
+      U(0,1), sparse STN->GPe). Holgado et al. 2010 (Table 1) report healthy-to-PD changes in STN-GPe loop strengths of 1.05x
+      to 9.6x. A per-patient range of 0.5-2x is therefore conservative.
+    reference: Kumaravelu et al. 2016 [34]; Nevado Holgado et al. 2010 [29]
   g_ctx_stn:
-    <<: *gain
-    meaning: "cortex->STN synaptic gain (hyperdirect; AMPA and NMDA)"
+    dist: loguniform
+    low: 0.5
+    high: 2.0
+    units: x source
+    source_value: 1.0
+    meaning: cortex->STN synaptic gain (hyperdirect; AMPA and NMDA)
+    justification: The source itself draws per-cell conductances between 0 and 2x their mean (e.g. CTX->STN U(0,0.3), GPe->GPe
+      U(0,1), sparse STN->GPe). Holgado et al. 2010 (Table 1) report healthy-to-PD changes in STN-GPe loop strengths of 1.05x
+      to 9.6x. A per-patient range of 0.5-2x is therefore conservative.
+    reference: Kumaravelu et al. 2016 [34]; Nevado Holgado et al. 2010 [29]
   g_gpi_th:
-    <<: *gain
-    meaning: "GPi->thalamus synaptic gain"
+    dist: loguniform
+    low: 0.574
+    high: 2.0
+    units: x source
+    source_value: 1.0
+    meaning: GPi->thalamus synaptic gain
+    justification: 'The source itself draws per-cell conductances between 0 and 2x their mean (e.g. CTX->STN U(0,0.3), GPe->GPe
+      U(0,1), sparse STN->GPe). Holgado et al. 2010 (Table 1) report healthy-to-PD changes in STN-GPe loop strengths of 1.05x
+      to 9.6x. A per-patient range of 0.5-2x is therefore conservative. Revised in step 2.1b (prior v2): trimmed from [0.5,
+      2] to [0.574, 2], removing a region where stage-1 bank draws gave non-physiological firing rates (results/phase2/metrics/prior_revision.json).'
+    reference: Kumaravelu et al. 2016 [34]; Nevado Holgado et al. 2010 [29]
   I_stn_bias:
     dist: uniform
     low: -0.25
-    high: 0.45
-    units: "uA/cm2"
+    high: 0.415
+    units: uA/cm2
     source_value: 0.0
-    meaning: "background current to STN"
-    justification: "The source applies no bias current. Range set so the isolated STN rate stays within +/-50% of its source value (19.5 spikes/s -> 9.75-29.25), the same +/-50% rule used for physiological rates in step 2.2. From the locked step 1.1 reference cell: -0.25 uA/cm2 -> 10.5, +0.45 -> about 29 spikes/s (+/-2 spanned 0-51.5 spikes/s, too wide)."
-    reference: "Kumaravelu et al. 2016 [34]; Phase 1 step 1.1 (configs/phase1_reference_fI.csv)"
+    meaning: background current to STN
+    justification: 'The source applies no bias current. Range set so the isolated STN rate stays within +/-50% of its source
+      value (19.5 spikes/s -> 9.75-29.25), the same +/-50% rule used for physiological rates in step 2.2. From the locked
+      step 1.1 reference cell: -0.25 uA/cm2 -> 10.5, +0.45 -> about 29 spikes/s (+/-2 spanned 0-51.5 spikes/s, too wide).
+      Revised in step 2.1b (prior v2): trimmed from [-0.25, 0.45] to [-0.25, 0.415], removing a region where stage-1 bank
+      draws gave non-physiological firing rates (results/phase2/metrics/prior_revision.json).'
+    reference: Kumaravelu et al. 2016 [34]; Phase 1 step 1.1 (configs/phase1_reference_fI.csv)
   I_gpe_app:
     dist: uniform
-    low: 1.0
+    low: 1.4
     high: 5.0
-    units: "uA/cm2"
+    units: uA/cm2
     source_value: 3.0
-    meaning: "background current to GPe"
-    justification: "The source sets Iappgpe = 3 - 2*corstim*(1-pd), so it uses both 3 and 1 uA/cm2. The prior is centred on 3 and covers the source's lower value."
-    reference: "Kumaravelu et al. 2016 [34]; ModelDB 206232"
+    meaning: background current to GPe
+    justification: 'The source sets Iappgpe = 3 - 2*corstim*(1-pd), so it uses both 3 and 1 uA/cm2. The prior is centred on
+      3 and covers the source''s lower value. Revised in step 2.1b (prior v2): trimmed from [1, 5] to [1.4, 5], removing a
+      region where stage-1 bank draws gave non-physiological firing rates (results/phase2/metrics/prior_revision.json).'
+    reference: Kumaravelu et al. 2016 [34]; ModelDB 206232
   noise_sd:
     dist: uniform
     low: 0.0
     high: 2.0
-    units: "uA/cm2 (Euler-Maruyama SD scale)"
+    units: uA/cm2 (Euler-Maruyama SD scale)
     source_value: 0.0
-    meaning: "intrinsic current noise (aperiodic background)"
-    justification: "Project addition (the source has no noise). The same range passed Phase 1 forward check F1: 100/100 draft-prior runs stayed finite and bounded."
-    reference: "Phase 1 forward check F1 (results/phase1/metrics/forward_checks.json)"
-
+    meaning: intrinsic current noise (aperiodic background)
+    justification: 'Project addition (the source has no noise). The same range passed Phase 1 forward check F1: 100/100 draft-prior
+      runs stayed finite and bounded.'
+    reference: Phase 1 forward check F1 (results/phase1/metrics/forward_checks.json)
 nuisance:
-  network_seed: "random connectivity, initial voltages and per-cell conductances, drawn as in the source (structure.make_instance); not inferred"
-
-# Patient population (step 2.3): lies inside the prior. Gains, I_stn_bias, I_gpe_app are truncated to the prior.
+  network_seed: random connectivity, initial voltages and per-cell conductances, drawn as in the source (structure.make_instance);
+    not inferred
 population:
-  pd_off: {dist: uniform, low: 0.6, high: 1.0}
-  gains_log_sd: 0.25                       # log-normal around 1 for every g_* parameter
-  I_stn_bias: {dist: normal, mean: 0.0, sd: 0.15}
-  I_gpe_app: {dist: normal, mean: 3.0, sd: 0.7}
-  noise_sd: {dist: uniform, low: 0.3, high: 1.5}
-  on_pd_factor: {dist: uniform, low: 0.3, high: 0.6}   # ON analogue: pd_on = pd_off * factor; all else equal
+  pd_off:
+    dist: uniform
+    low: 0.6
+    high: 1.0
+  gains_log_sd: 0.25
+  I_stn_bias:
+    dist: normal
+    mean: 0.0
+    sd: 0.15
+  I_gpe_app:
+    dist: normal
+    mean: 3.0
+    sd: 0.7
+  noise_sd:
+    dist: uniform
+    low: 0.3
+    high: 1.5
+  on_pd_factor:
+    dist: uniform
+    low: 0.3
+    high: 0.6
