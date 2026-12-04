@@ -1,0 +1,5 @@
+F1 frozen estimator on 10 dev patients: PASS
+ Neural network successfully converged after 70 epochs.F2 band-power-only estimator: 70 epochs, held-out mean log q 1.551; on 10 dev patients PASS
+   posterior-mean rho (band power only): pd 0.09, g_stn_gpe 0.05, g_gpe_stn 0.89, g_gpe_gpe 0.13, g_str_gpe 0.33, g_ctx_stn -0.02, g_gpi_th 0.05, I_stn_bias -0.01, I_gpe_app 0.10, noise_sd 0.16
+F3 test patient P003 posterior from recording only: ok; sealed truth checksums unchanged: True
+PHASE 3 FORWARD CHECKS PASS

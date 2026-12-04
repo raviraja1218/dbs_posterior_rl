@@ -1,0 +1,72 @@
+{
+ "F1_dev_patients": {
+  "patients": [
+   "P000",
+   "P001",
+   "P002",
+   "P004",
+   "P007",
+   "P020",
+   "P021",
+   "P023",
+   "P025",
+   "P029"
+  ],
+  "samples_each": 1000,
+  "estimator": "B_cnn_ensemble5",
+  "all_inside_prior": true,
+  "error": null,
+  "posterior_sd_unit_median": {
+   "pd": 0.21699999272823334,
+   "g_stn_gpe": 0.2799000144004822,
+   "g_gpe_stn": 0.06419999897480011,
+   "g_gpe_gpe": 0.24860000610351562,
+   "g_str_gpe": 0.1949000060558319,
+   "g_ctx_stn": 0.23100000619888306,
+   "g_gpi_th": 0.23899999260902405,
+   "I_stn_bias": 0.2842000126838684,
+   "I_gpe_app": 0.09709999710321426,
+   "noise_sd": 0.13979999721050262
+  },
+  "PASS": true
+ },
+ "F2_band_power_variant": {
+  "epochs": 70,
+  "train_min": 25.1,
+  "heldout_mean_log_q": 1.5508121252059937,
+  "posterior_mean_rho": {
+   "pd": 0.08869592820724302,
+   "g_stn_gpe": 0.052477529639061486,
+   "g_gpe_stn": 0.8883904170976042,
+   "g_gpe_gpe": 0.13326927031731756,
+   "g_str_gpe": 0.3321093575273394,
+   "g_ctx_stn": -0.021304494826123704,
+   "g_gpi_th": 0.046188196047049004,
+   "I_stn_bias": -0.0051277580434769664,
+   "I_gpe_app": 0.10009672981171874,
+   "noise_sd": 0.16272630168157542
+  },
+  "all_inside_prior": true,
+  "error": null,
+  "PASS": true
+ },
+ "F3_test_patient_seal": {
+  "patient": "P003",
+  "posterior_ok": true,
+  "error": null,
+  "seal_unchanged": true,
+  "PASS": true
+ },
+ "PASS": true,
+ "provenance": {
+  "simulator_version": "1.1.0+654cdf569120",
+  "git_hash": "654cdf5691206bd112a5aedfc7f19536b900881a",
+  "config_path": "configs/phase2_prior.yaml",
+  "config_sha256": "bb23b80b3836fa1a54759dbdf8d81d40b027703b4ae5f1125b31e537551b9db4",
+  "seed": 71,
+  "params": {},
+  "created_utc": "2026-12-04T18:00:22Z",
+  "python": "3.10.22",
+  "jax": "0.6.2"
+ }
+}
