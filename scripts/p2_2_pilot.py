@@ -56,6 +56,16 @@ finite = V_ok & np.isfinite(lfp).all(1)
 rates = counts.sum(1) / 10 / ((T - BURN) / 1000)                              # (N, 8)
 print(f"simulated {N} x {T / 1000:.0f} s in {wall:.1f} s; finite {finite.sum()}/{N}")
 
+# ---------------- amended-C4 population simulation (CHANGE_LOG 2026-12-04). ALL JAX work happens here,
+# before FOOOF is imported: fooof -> pandas -> pyarrow, and pyarrow's bundled C++ libraries crash
+# jaxlib on the GPU (segfault in Network.run) when JAX runs after they are loaded.
+pop_off, pop_on = prior.sample_population(len(POP_SEEDS), np.random.default_rng(POP_DRAW_SEED))
+x_both = np.concatenate([pop_off, pop_on]).astype(np.float32)
+s2, i2 = net.init(ss.stack_instances(np.concatenate([POP_SEEDS, POP_SEEDS])), x_both)
+_, _, l2, _ = net.run(s2, i2, x_both, T, jax.random.PRNGKey(POP_DRAW_SEED), noise=True)
+l2 = np.asarray(l2)
+print(f"population runs: {l2.shape[0]} networks, finite {int(np.isfinite(l2).all(1).sum())}", flush=True)
+
 # ---------------- C2 physiological rates
 REF = json.loads((pv.ROOT / "configs/phase1_reference_rates.json").read_text())["states"]
 lo, hi = np.zeros(len(POPS)), np.zeros(len(POPS))
@@ -91,15 +101,9 @@ for state in ("healthy", "pd"):
     cover[state] = float(np.mean((ref_spec[state] >= env_lo) & (ref_spec[state] <= env_hi)))
 
 # amended C4 (CHANGE_LOG deviation, 2026-12-04): population draws, OFF and ON, separate seeds
-pop_off, pop_on = prior.sample_population(len(POP_SEEDS), np.random.default_rng(POP_DRAW_SEED))
 # OFF and ON run as ONE batch of 2 x 50 = 100 networks: same batch shape as the main pilot run,
 # so the already-compiled XLA executable is reused (a second compile for batch 50 segfaulted on GPU).
 pop_spec, n_pop = {}, len(POP_SEEDS)
-x_both = np.concatenate([pop_off, pop_on]).astype(np.float32)
-s2, i2 = net.init(ss.stack_instances(np.concatenate([POP_SEEDS, POP_SEEDS])), x_both)
-_, _, l2, _ = net.run(s2, i2, x_both, T, jax.random.PRNGKey(POP_DRAW_SEED), noise=True)
-l2 = np.asarray(l2)
-print(f"population runs: {l2.shape[0]} networks, finite {int(np.isfinite(l2).all(1).sum())}", flush=True)
 for name, sl in (("population_off", slice(0, n_pop)), ("population_on", slice(n_pop, 2 * n_pop))):
     f2, P2 = q.welch_psd(l2[sl, BURN:])
     pop_spec[name] = np.log10(P2.mean(0)[(f2 >= 1) & (f2 <= 100)])

@@ -336,3 +336,10 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   and ON now get separate noise streams instead of a shared one. The same version was dry-run on my side
   (CPU, stand-in Phase 1 references): C1–C4 pass, with physiological 98%, beta 79%, PD/OFF/ON coverage 1.00 and
   healthy coverage 0.75 (descriptive). The matplotlib backend is set to Agg (headless) for all runs.
+- Step 2.2 fix, correction of the previous entry: the segfault was not caused by compiling for a second batch size,
+  because it recurred at batch 100. The real cause: fooof imports pandas, which loads pyarrow, and pyarrow's bundled
+  C++ libraries crash jaxlib on the GPU when any JAX simulation runs after they are loaded. The population
+  simulation now runs right after the main pilot run, before FOOOF is imported. Order of operations only:
+  draws, seeds, checks and thresholds are unchanged. Dry run on my side: C1–C4 PASS (98% / 79% / 1.00 / 1.00 /
+  1.00; healthy 0.75 descriptive).
+  Rule for all later scripts: finish all JAX simulation before importing fooof, pandas or pyarrow, or run them in separate processes.
