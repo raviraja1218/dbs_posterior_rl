@@ -1,0 +1,8 @@
+  job 1/2 done, 7.9 min
+  job 2/2 done, 14.3 min
+limit (50% of between-patient median): 0.1184 log10 units
+O2 true parameters, patient's own network, new noise: median LSD 0.0778
+O1 true parameters, new network instance:             median LSD 0.0947
+posterior predictive (step 4.3):                      median LSD 0.1199  (median ratio to O1: 1.217)
+fix rule outcome: (b) excess is inference-related; diagnose further
+PPC FLOOR DIAGNOSIS DONE
