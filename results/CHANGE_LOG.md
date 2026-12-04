@@ -548,3 +548,10 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   dev_L_off/dev_L_on; npe_final.pt (ensemble of 5); 1,000 samples per patient and state (seed 100), mapped to
   physical units. Target: all posteriors finite and every sample inside prior v2. Fig 3A example patient =
   the first development patient by ID (fixed before any posterior is seen).
+- Step 4.1 PASS: 50/50 dev posteriors valid, OFF and ON; every sample inside the prior. Median posterior SD
+  (unit, OFF; flat prior 0.289): g_gpe_stn 0.072, I_gpe_app 0.107, noise_sd 0.141 ... g_stn_gpe 0.284,
+  I_stn_bias 0.281.
+- Step 4.2 definitions (written before the run; docstring of scripts/p4_2_recovery.py): unit-scale shrinkage
+  = 1 - posterior var / (1/12); z = (posterior mean - truth) / posterior SD; absolute error (unit and
+  physical); central 50/90% coverage; across patients: median shrinkage, mean/SD of z, median error,
+  Spearman rho. Outputs written before any interpretation.
