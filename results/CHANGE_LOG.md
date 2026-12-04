@@ -329,3 +329,10 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   re-run seeds (24; 20,200–20,299; 25; 20,300–20,349) and stand-in Phase 1 reference files. It passed
   every check: physiological 98%, beta share 79%, PD and population coverage 1.00, healthy coverage
   0.75 (descriptive).
+- Step 2.2 fix (implementation only, no change to checks or thresholds): the amended pilot crashed with a
+  segmentation fault inside JAX/XLA on the GPU when compiling the simulator for a second batch size (50 population
+  networks after the 100-network pilot). OFF and ON population draws now run as one batch of 100 networks
+  (POP_SEEDS used twice), so the compiled kernel is reused. The draws, seeds and C4 criterion are unchanged; OFF
+  and ON now get separate noise streams instead of a shared one. The same version was dry-run on my side
+  (CPU, stand-in Phase 1 references): C1–C4 pass, with physiological 98%, beta 79%, PD/OFF/ON coverage 1.00 and
+  healthy coverage 0.75 (descriptive). The matplotlib backend is set to Agg (headless) for all runs.

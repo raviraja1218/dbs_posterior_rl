@@ -92,11 +92,16 @@ for state in ("healthy", "pd"):
 
 # amended C4 (CHANGE_LOG deviation, 2026-12-04): population draws, OFF and ON, separate seeds
 pop_off, pop_on = prior.sample_population(len(POP_SEEDS), np.random.default_rng(POP_DRAW_SEED))
-pop_spec = {}
-for name, x in (("population_off", pop_off), ("population_on", pop_on)):
-    s2, i2 = net.init(ss.stack_instances(POP_SEEDS), x.astype(np.float32))
-    _, _, l2, _ = net.run(s2, i2, x.astype(np.float32), T, jax.random.PRNGKey(POP_DRAW_SEED), noise=True)
-    f2, P2 = q.welch_psd(np.asarray(l2)[:, BURN:])
+# OFF and ON run as ONE batch of 2 x 50 = 100 networks: same batch shape as the main pilot run,
+# so the already-compiled XLA executable is reused (a second compile for batch 50 segfaulted on GPU).
+pop_spec, n_pop = {}, len(POP_SEEDS)
+x_both = np.concatenate([pop_off, pop_on]).astype(np.float32)
+s2, i2 = net.init(ss.stack_instances(np.concatenate([POP_SEEDS, POP_SEEDS])), x_both)
+_, _, l2, _ = net.run(s2, i2, x_both, T, jax.random.PRNGKey(POP_DRAW_SEED), noise=True)
+l2 = np.asarray(l2)
+print(f"population runs: {l2.shape[0]} networks, finite {int(np.isfinite(l2).all(1).sum())}", flush=True)
+for name, sl in (("population_off", slice(0, n_pop)), ("population_on", slice(n_pop, 2 * n_pop))):
+    f2, P2 = q.welch_psd(l2[sl, BURN:])
     pop_spec[name] = np.log10(P2.mean(0)[(f2 >= 1) & (f2 <= 100)])
     cover[name] = float(np.mean((pop_spec[name] >= env_lo) & (pop_spec[name] <= env_hi)))
 
