@@ -1,0 +1,16 @@
+PASS  3.1 unit tests pass; features recover known peak frequency and exponent  [======================== 32 passed, 1 warning in 6.09s =========================]
+PASS  3.2 T1 0 missing values (bank and cohort)  [bank 0, cohort 0]
+FAIL  3.2 T2 FOOOF R2 >= 0.90 for >= 95% of items  [0.087 (median 0.855); DEVIATION: descriptive]
+PASS  3.2 T3 every feature |Spearman| >= 0.10 with a parameter  [beta_peak_power 0.40, beta_peak_freq 0.30, aperiodic_exponent 0.27, aperiodic_offset 0.62, burst_rate_hz 0.19, burst_mean_dur_ms 0.19]
+FAIL  3.3 pilot NPE: converges; loop gains correlate with truth  [g_stn_gpe rho 0.066; ensemble also failed; DEVIATION: carried to H1]
+PASS  3.4 full NPE converged; chosen on held-out log-probability  [B_cnn: higher mean held-out log-probability: B - A = 3.199 (95% CI 3.158 to 3.238) on 10000 held-out bank items]
+FAIL  3.5 calibration, single model (PREREGISTERED criteria)  [joint coverage 50% 0.436 / 90% 0.877]
+PASS  3.5 calibration, ensemble of 5 (PREREGISTERED criteria; plan remedy)  [SBC bins out max 1; joint 50% 0.503 / 90% 0.904; marginal min 50% 0.470 / 90% 0.885]
+PASS  Forward F1: frozen estimator on 10 dev patients, samples inside prior  [B_cnn_ensemble5]
+PASS  Forward F2: band-power-only estimator runs on 10 dev patients  [held-out mean log q 1.551]
+PASS  Forward F3: test patient posterior from recording only; seal unchanged  [seal unchanged True]
+GATE PASS  features fixed (3.1 tests, 3.2 T1 and T3)
+GATE PASS  one estimator chosen and frozen (3.4; npe_final.pt)
+GATE PASS  calibration passed (3.5, preregistered criteria)
+GATE PASS  forward checks
+PHASE 3 GATE PASS
