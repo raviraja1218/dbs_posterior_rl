@@ -1,0 +1,7 @@
+simulated 100 x 5 s in 37.4 s; finite 100/100
+C1_no_nan              PASS  n_finite=100
+C2_physiological       PASS  fraction=0.97
+C3_beta_share          PASS  fraction=0.82
+C4_prior_predictive    FAIL  coverage_healthy=0.61, coverage_pd=1.0
+per-population fraction in range: {'th': 1.0, 'stn': 0.99, 'gpe': 1.0, 'gpi': 1.0, 'd2': 1.0, 'd1': 1.0, 'rs': 0.98, 'fsi': 0.98}
+STEP 2.2 FAIL
