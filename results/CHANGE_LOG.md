@@ -488,3 +488,13 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   torch seeds 53/54. Targets: (a) converged by early stopping with validation loss improving; (b) posterior
   means of g_stn_gpe and g_gpe_stn correlate with truth (the number in the PREREGISTRATION 3.3 row if one is
   given, else Spearman rho > 0 with one-sided p < 0.001).
+- Step 3.3: FAIL, kept on record (results/phase3/logs/p3_3_FAIL.log). The pilot converged (52 epochs;
+  validation loss 1.311 -> -1.788). g_gpe_stn recovered (rho 0.913), but g_stn_gpe rho 0.066 has one-sided
+  p ~0.0016 > 0.001. Criterion unchanged. Follow-up in the plan's prescribed order
+  (scripts/p3_3b_npe_pilot_fix.py, written before it runs):
+  (1) data checks D1-D4 (NaN, outliers [reported, never removed], duplicates, leakage); a data problem is
+      fixed first and 3.3 re-run;
+  (2) only if the data are clean: an ensemble of 5 identical NPEs (seeds 55-59; equal-weight mixture),
+      judged by the same 3.3 criteria on the same held-out items;
+  (3) if the ensemble also fails: the plan's remaining remedy (fewer parameters), decided and logged
+      before it runs.
