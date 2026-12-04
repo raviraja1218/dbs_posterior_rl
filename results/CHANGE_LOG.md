@@ -555,3 +555,15 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   = 1 - posterior var / (1/12); z = (posterior mean - truth) / posterior SD; absolute error (unit and
   physical); central 50/90% coverage; across patients: median shrinkage, mean/SD of z, median error,
   Spearman rho. Outputs written before any interpretation.
+- Step 4.2 PASS (all metrics, both states). Recorded, not interpreted: median shrinkage OFF g_gpe_stn 0.94,
+  I_gpe_app 0.86, noise_sd 0.76, g_str_gpe 0.47, pd 0.45, g_ctx_stn 0.34, g_gpe_gpe 0.27, g_gpi_th 0.26,
+  I_stn_bias 0.05, g_stn_gpe 0.03. SD of z ~0.44-0.69 and 50% coverage ~0.58-0.92 on patients: posteriors
+  are underconfident, as expected from the conservative 60 s -> 4 s window reduction (Phase 3 carry-forward 3).
+- Step 4.3 definitions (written before the run; docstring of scripts/p4_3_ppc.py):
+  * Draws: 50 random posterior draws per dev patient (seed 101), plus 50 prior draws (seed 102) as a
+    descriptive reference.
+  * Simulation: 61 s, noise on; new network seeds 7,000,000+, device seeds 7,100,000+, keys 7,200,000+;
+    worker jobs of <= 500 networks, resumable. Then the patient pipeline (device layer, 15-window median
+    log spectrum).
+  * LSD: RMS over 1-100 Hz in the unit of the PREREGISTRATION 4.3 row, which is read before any simulation.
+  * Target: median of the per-patient median LSD < limit; patients above the limit are listed.
