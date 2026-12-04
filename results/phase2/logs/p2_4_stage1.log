@@ -1,0 +1,23 @@
+created /home/raviraja/projects/dbs_posterior_rl/data/p2_sim_bank/bank_v1.zarr (200000 items)
+  worker (gpu): 1000 networks x 5 s, finite 1000
+  batch 1/1 items 0-999: valid 978/1000, 43 s; ~0 min left
+/home/raviraja/projects/dbs_posterior_rl/scripts/p2_4_bank.py:164: DeprecationWarning: 
+  stage                  1
+  first_item             0
+  last_item              999
+  n_items                1000
+  valid_rate             0.978
+  finite_rate            1.0
+  physiological_rate     0.978
+  spectral_ok_rate       1.0
+  pilot_valid_rate       0.99
+  abs_diff_vs_pilot      0.012
+  beta_share_subsample   0.816
+  beta_subsample_n       1000
+  cpu_items              0
+  bank_size_GB           0.02
+  free_disk_GB           828.8
+  sim_wall_min           1.0
+  git_hash               28f935d334c246bc9012f7f8a10450aacfb048bf
+  PASS                   True
+STEP 2.4 STAGE 1 PASS

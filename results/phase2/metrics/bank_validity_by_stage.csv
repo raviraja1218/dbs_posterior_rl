@@ -1,0 +1,2 @@
+stage,first_item,last_item,n_items,valid_rate,finite_rate,physiological_rate,spectral_ok_rate,pilot_valid_rate,abs_diff_vs_pilot,beta_share_subsample,beta_subsample_n,cpu_items,bank_size_GB,free_disk_GB,sim_wall_min,git_hash,PASS
+1,0,999,1000,0.978,1.0,0.978,1.0,0.99,0.012,0.816,1000,0,0.02,828.8,1.0,28f935d334c246bc9012f7f8a10450aacfb048bf,True
