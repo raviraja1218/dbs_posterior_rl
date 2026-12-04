@@ -1,0 +1,40 @@
+A1 provenance of every live Phase 2 data file
+  ok  data/p2_pilot_100/pilot.json  (seed 34, 1.1.0+2bc21bf99417)
+  ok  data/p2_pilot_100/pilot.npz  (seed 34, 1.1.0+2bc21bf99417)
+  NO PROVENANCE -> deleted (not data)  data/p2_pilot_100/population_lfp.npz
+  ok  data/p2_cohort/dev/cohort_dev.json  (seed 36, 1.1.0+f86a8e381786)
+  ok  data/p2_cohort/dev/cohort_dev.npz  (seed 36, 1.1.0+f86a8e381786)
+  SEALED (not opened; see A2)  data/p2_cohort/test_SEALED/clean_SEALED.npz
+  SEALED (not opened; see A2)  data/p2_cohort/test_SEALED/truth_SEALED.json
+  ok  data/p2_cohort/test_SEALED/recordings/recordings_test.json  (seed 36, 1.1.0+f86a8e381786)
+  ok  data/p2_cohort/test_SEALED/recordings/recordings_test.npz  (seed 36, 1.1.0+f86a8e381786)
+  ok  data/p2_sim_bank/bank_v1.zarr  (group provenance + stages ['1', '2', '3']; 200000/200000 items done)
+  files deleted for missing provenance: 1
+A2 sealed test files
+  ok  mode 0o400  data/p2_cohort/test_SEALED/truth_SEALED.json
+  ok  mode 0o400  data/p2_cohort/test_SEALED/clean_SEALED.npz
+A3 seeds
+  network seeds pilot                      20400-20499  (n 100)
+  network seeds population (OFF+ON share)  20500-20549  (n 50)
+  network seeds cohort (OFF+ON share)      32000-32199  (n 200)
+  network seeds bank                       4000000-4199999  (n 200000)
+  device-noise seeds: cohort 41000-41399, bank 5000000-5199999
+  JAX key seeds: 102 (pilot, population, cohort rounds, bank batches)
+  duplicates: network 0, device 0, JAX keys 0; overlap with Phase 1: network 0, JAX keys 0
+  note: numpy parameter-draw seeds (21, 34-43) and JAX keys 34/35 are below 20,000; they do not overlap any Phase 1 seed and use separate generators from the network seeds
+A4 sizes and disk
+  data/p2_pilot_100                   0.001 GB
+  data/p2_cohort                      0.175 GB
+  data/p2_sim_bank                    2.657 GB
+  data/superseded_prior_v1            0.199 GB
+  data partition free 826.1 GB
+  df -h /mnt/c:
+    Filesystem      Size  Used Avail Use% Mounted on
+    C:\             450G  391G   60G  87% /mnt/c
+  data checksums: 1396 files -> results/phase2/data_checksums.sha256
+
+A1_provenance              PASS
+A2_sealed_unchanged        PASS
+A3_seeds_unique            PASS
+A4_storage_within_40GB     PASS
+STEP 2.5 PASS

@@ -1,0 +1,12 @@
+{
+ "checks": {
+  "A1_provenance": true,
+  "A2_sealed_unchanged": true,
+  "A3_seeds_unique": true,
+  "A4_storage_within_40GB": true
+ },
+ "PASS": true,
+ "deleted_no_provenance": [
+  "data/p2_pilot_100/population_lfp.npz"
+ ]
+}
