@@ -1,0 +1,4 @@
+unit tests: ======================== 32 passed, 1 warning in 6.09s =========================
+smoke run: 20 bank items 37 ms/item, 2 dev patients 0.26 s/patient, finite True
+estimated step 3.2 CPU time (single core): bank 2.1 h, cohort 1.7 min
+STEP 3.1 PASS
