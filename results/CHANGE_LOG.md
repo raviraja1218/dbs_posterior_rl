@@ -369,3 +369,19 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
     SHA-256 in results/phase2/logs/sealing.txt.
   * cohort_summary.csv: development patients individually; test as mean/sd/quartiles only (no min/max,
     which would expose individual test values).
+- Step 2.3 observation (descriptive, not a gate; nothing changed): within patient, the ON analogue does not
+  reduce LFP beta. The median ON/OFF beta-power ratio is 1.001, and beta is lower ON in 49% of patients
+  (beta-peak share: 0.96 OFF, 0.895 ON). This is consistent with the pilot, where the prior-wide correlation
+  of pd with 6-43 Hz LFP power is only +0.04 and that of g_gpe_stn is +0.90. Carry forward to Phase 3/4
+  (H1): pd is expected to be poorly identifiable; OFF-vs-ON contrasts (Phase 8) should be interpreted through
+  the loop gains.
+- sim_worker.py now also returns the per-network noise keys (additive; used by the bank).
+- Step 2.4 definitions (written before the run; full text in the docstring of scripts/p2_4_bank.py):
+  * Items: 200,000 prior draws, seed 28; network seed 1,000,000+i; device seed 2,000,000+i; batch key seed
+    3,000,000 + first item index, per-item noise key stored.
+  * Stages: items 0-999 / 1,000-9,999 / 10,000-199,999; a stage runs only after the previous one passes.
+  * Batches: 2048 per batch, one worker process per batch; GPU tried twice, then CPU.
+  * Item validity: C1 finite, C2 physiological (step 2.2 ranges), spectral_ok (PSD finite and > 0 at
+    1-100 Hz, SD > 0). Invalid items are kept and flagged.
+  * FOOOF beta share on min(5000, stage size) items, seed 29 + stage (descriptive).
+  * Target per stage: |valid rate - pilot 0.98| <= 0.02 and bank <= 40 GB.
