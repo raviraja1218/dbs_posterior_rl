@@ -1,0 +1,27 @@
+created /home/raviraja/projects/dbs_posterior_rl/data/p2_sim_bank/bank_v1.zarr (200000 items)
+  worker (gpu): 1000 networks x 5 s, finite 1000
+  batch 1/1 items 0-999: valid 935/1000, 42 s; ~0 min left
+/home/raviraja/projects/dbs_posterior_rl/scripts/p2_4_bank.py:164: DeprecationWarning: 
+The `fooof` package is being deprecated and replaced by the `specparam` (spectral parameterization) package.
+This version of `fooof` (1.1) is fully functional, but will not be further updated.
+New projects are recommended to update to using `specparam` (see Changelog for details).
+  from fooof import FOOOF
+  stage                  1
+  first_item             0
+  last_item              999
+  n_items                1000
+  valid_rate             0.935
+  finite_rate            1.0
+  physiological_rate     0.935
+  spectral_ok_rate       1.0
+  pilot_valid_rate       0.98
+  abs_diff_vs_pilot      0.045
+  beta_share_subsample   0.824
+  beta_subsample_n       1000
+  cpu_items              0
+  bank_size_GB           0.02
+  free_disk_GB           829.1
+  sim_wall_min           1.0
+  git_hash               053acc0e27cd3c94d453448b0cbaeedd4fec5eb6
+  PASS                   False
+STEP 2.4 STAGE 1 FAIL

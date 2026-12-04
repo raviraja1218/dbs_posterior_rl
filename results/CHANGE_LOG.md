@@ -385,3 +385,8 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
     1-100 Hz, SD > 0). Invalid items are kept and flagged.
   * FOOOF beta share on min(5000, stage size) items, seed 29 + stage (descriptive).
   * Target per stage: |valid rate - pilot 0.98| <= 0.02 and bank <= 40 GB.
+- Step 2.4 stage 1: FAIL, kept on record. Valid rate 0.935 (935/1000) vs pilot 0.98 (98/100); |diff| 0.045 >
+  0.02. All items finite and spectral_ok; every failure is C2 (physiological rates). Statistical note: the
+  pilot's 95% CI (Clopper-Pearson) is 0.930-0.998 and stage 1's is 0.918-0.949; Fisher exact p = 0.079. The
+  2-point tolerance is narrower than the pilot's own sampling error. Stages 2-3 are blocked. Next, per plan:
+  diagnose where in the prior the invalid draws lie (scripts/p2_4_diagnose.py) before any change.
