@@ -533,3 +533,14 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   2-5 seeds 66-69, identical settings; equal-weight mixture, src/dbsrl/inference/ensemble.py), calibrated on
   the same 1,000 items (1,000 samples, seed 70) under the PREREGISTERED criteria. If it passes, the ensemble
   becomes npe_final.pt (single model kept as npe_final_single.pt) and its figures become Fig 3C.
+- Step 3.5 PASS (ensemble, PREREGISTERED criteria): data checks clean; 4 new members converged (82-116 epochs).
+  SBC: at most 1 bin outside the 99% band (pd); marginal coverage min 0.470 (50%) / 0.885 (90%); joint
+  0.503 / 0.904. Held-out mean log q 5.800 (single model B 5.637). npe_final.pt = ensemble of 5;
+  single model kept as npe_final_single.pt; Fig 3C = ensemble figures.
+- Phase 3 forward-check definitions (written before the run; docstring of scripts/p3_fwd_checks.py):
+  * F1: 1,000 samples for each of 10 dev patients, all inside the prior.
+  * F2: band-power-only NPE (nsf on the 2 band-power features, step 3.4 training items, seed 71, saved as
+    npe_bp.pt for the Phase 7 ablation); valid posteriors for the same 10 patients. Accuracy is descriptive.
+  * F3: a test patient's posterior from its recording only; sealed checksums unchanged.
+  * Gate = the plan's items (features fixed; estimator chosen and frozen; calibration passed) + forward
+    checks. Step-level failures and deviations are listed in GATE_REPORT.md.
