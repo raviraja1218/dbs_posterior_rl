@@ -567,3 +567,10 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
     log spectrum).
   * LSD: RMS over 1-100 Hz in the unit of the PREREGISTRATION 4.3 row, which is read before any simulation.
   * Target: median of the per-patient median LSD < limit; patients above the limit are listed.
+- Step 4.3: the first verdict ("PASS") is WITHDRAWN. The PREREGISTRATION row sets a RELATIVE limit ("< 50% of
+  the median distance between different dev patients"); the script misread "50" as an absolute limit of 50
+  log10 units. The log is kept as results/phase4/logs/p4_3_PARSE_ERROR.log. The simulations are unaffected
+  (2,550/2,550 finite; median posterior-predictive LSD 0.120 log10 units; prior reference 0.339). Fix: the
+  limit = 50% of the median LSD over all 1,225 pairs of different dev patients' OFF spectra (same LSD
+  definition), computed from the locked patient spectra. Re-evaluated from the saved simulations (no
+  re-simulation); the verdict stands as it comes out.

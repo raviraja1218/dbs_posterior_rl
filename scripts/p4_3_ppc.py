@@ -44,12 +44,26 @@ R = pv.ROOT
 # ---------------- pre-registered limit (read before any simulation)
 row = [l.strip() for l in (R / "PREREGISTRATION.md").read_text().splitlines() if re.match(r"\|\s*4\.3\s*\|", l.strip())]
 print("PREREGISTRATION row 4.3:", row[0] if row else "(none found)")
-lims = re.findall(r"(?:<=|≤|<|below)\s*([0-9]*\.?[0-9]+)\s*(dB)?", row[0]) if row else []
-if len(lims) != 1:
+# The 4.3 row may state an absolute limit ("< 2 dB") or a RELATIVE one ("< 50% of the median distance between
+# different dev patients"). A relative limit is computed from the dev patients' own OFF spectra (all pairs of
+# different patients, same LSD definition), before any simulated spectrum is compared.
+REL = re.search(r"(?:<=|≤|<)\s*([0-9]*\.?[0-9]+)\s*%\s*of the median distance between different dev patients", row[0]) if row else None
+lims = [] if REL else (re.findall(r"(?:<=|≤|<|below)\s*([0-9]*\.?[0-9]+)\s*(dB)?", row[0]) if row else [])
+if not REL and len(lims) != 1:
     sys.exit("STEP 4.3 STOPPED before any simulation: could not read ONE distance limit from the 4.3 row")
-LIMIT = float(lims[0][0]); DB = bool(lims[0][1]) or ("dB" in row[0])
+DB = ("dB" in row[0])
 UNIT = "dB" if DB else "log10 units"
-print(f"pre-registered limit: median LSD < {LIMIT} {UNIT}")
+_scale = 10.0 if DB else 1.0
+if REL:
+    _L = np.load(R / "data/p3_features/cohort_features.npz")["dev_L_off"]
+    _iu = np.triu_indices(len(_L), 1)
+    _pair = _scale * np.sqrt(((_L[:, None, :] - _L[None, :, :]) ** 2).mean(-1))[_iu]
+    BETWEEN = float(np.median(_pair)); LIMIT = float(REL.group(1)) / 100 * BETWEEN
+    print(f"pre-registered limit (relative): {REL.group(1)}% of the median between-patient LSD {BETWEEN:.4f} "
+          f"({len(_pair)} pairs of dev patients, OFF) = {LIMIT:.4f} {UNIT}")
+else:
+    BETWEEN = None; LIMIT = float(lims[0][0])
+    print(f"pre-registered limit: median LSD < {LIMIT} {UNIT}")
 
 N_PAT_USE, N_DRAW, N_PRIOR, T, BURN, JOB = (2, 3, 3, 9000, 1000, 4) if DEV else (50, 50, 50, 61000, 1000, 500)
 prior = Prior(); names = list(prior.names)
@@ -122,7 +136,7 @@ T_ = R / "results/phase4/tables"; T_.mkdir(parents=True, exist_ok=True)
 with open(T_ / "ppc_per_patient.csv", "w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
 pv.write_json(R / "results/phase4/metrics/ppc.json", {
-    "limit": LIMIT, "unit": UNIT, "prereg_row": row[0], "median_lsd_posterior": overall,
+    "limit": LIMIT, "unit": UNIT, "prereg_row": row[0], "between_patient_median_lsd": BETWEEN, "median_lsd_posterior": overall,
     "median_lsd_prior_reference": float(np.median(med_prior)), "patients_above_limit": fails,
     "n_simulations": int(K), "n_nonfinite": int((~oks).sum()), "PASS": bool(PASS), "provenance": meta})
 
@@ -151,11 +165,13 @@ hb = np.linspace(0, max(max(med_post), max(med_prior), LIMIT) * 1.05, 25)
 axh.hist(med_post, bins=hb, color="#0072b2", alpha=0.85, label="posterior")
 axh.hist(med_prior, bins=hb, histtype="step", color="#777777", label="prior")
 axh.axvline(LIMIT, color="#d55e00", ls="--", lw=1, label="limit")
+if BETWEEN is not None:
+    axh.axvline(BETWEEN, color="#555555", ls=":", lw=1, label="between patients")
 axh.set_xlabel(f"Median LSD per patient ({UNIT})"); axh.set_ylabel("Patients"); axh.legend(loc="upper right")
 h, l = axes[0, 0].get_legend_handles_labels()
 fig.tight_layout()
 fig.legend(h, l, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.99))
-fig.suptitle(f"Posterior predictive checks, development patients (OFF): median LSD {overall:.2f} vs limit {LIMIT} {UNIT}",
+fig.suptitle(f"Posterior predictive checks, development patients (OFF): median LSD {overall:.2f} vs limit {LIMIT:.3g} {UNIT}",
              x=0.01, y=1.10, ha="left", fontsize=9)
 F = R / "results/phase4/figures"; F.mkdir(parents=True, exist_ok=True)
 for ext in ("pdf", "png"):
