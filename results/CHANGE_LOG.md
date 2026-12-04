@@ -584,3 +584,13 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   (a) if the O1 median LSD >= the limit, the criterion lies below the simulator's own floor; 4.3 stays
       FAILED and the PPC is reported relative to the floor (posterior / O1 ratio);
   (b) otherwise the excess is inference-related and is diagnosed further before any change.
+- Step 4.3 floor diagnosis result (results/phase4/logs/p4_3b_floor.log): O2 (own network, new noise) 0.0778,
+  O1 (true parameters, new network) 0.0947, posterior draws 0.1199, limit 0.1184; median posterior/O1 ratio 1.217.
+  Outcome (b): the criterion is achievable by the true parameters; the excess is inference-related. 4.3 stays FAILED.
+- Step 4.3 diagnosis part 2 (scripts/p4_3c_ppc_location.py, written before it runs): location vs width.
+  P1 = each dev patient's posterior median re-simulated 10x on new networks (seeds 7,600,000+ / device
+  7,700,000+ / keys 7,800,000+). Rule, fixed now:
+  (c1) P1 median <= 1.10 x O1 median -> centre as good as truth, excess = posterior width (Phase 3 documented
+       underconfidence, 60 s -> 4 s reduction); 4.3 stays FAILED; locked Phase 3 estimator NOT changed;
+       reported as a limitation;
+  (c2) otherwise centre is biased -> per-parameter diagnosis before any change.
