@@ -6,8 +6,10 @@ Targets (PREREGISTRATION §4 step 2.2; operational definitions in CHANGE_LOG ste
      step 1.2 ranges (reference mean +/- 50%); populations whose larger reference mean is < 1 spike/s: <= 5
   C3 >= 30% of runs show a beta peak: FOOOF (2-100 Hz, width 1-8 Hz, min height 0.2, <= 4 peaks, fixed
      aperiodic) on the clean LFP proxy finds a peak centred in 13-30 Hz
-  C4 prior predictive coverage: the 5-95% envelope of the pilot log-spectra (1-100 Hz) contains the mean
-     healthy and the mean PD spectra of step 1.2 in >= 95% of frequency bins
+  C4 (amended, CHANGE_LOG deviation 2026-12-04) prior predictive coverage: the 5-95% envelope of the pilot
+     log-spectra (1-100 Hz) contains, in >= 95% of frequency bins, the mean PD spectrum of step 1.2 and the mean
+     OFF and ON spectra of 50 draws from the patient population (seeds 20300-20349). Coverage of the
+     noise-free healthy spectrum of step 1.2 is reported descriptively.
 Outputs: data/p2_pilot_100/pilot.npz (+ .json), results/phase2/figures/prior_predictive.{pdf,png},
          results/phase2/metrics/pilot_validity.json
 """
@@ -33,8 +35,9 @@ DEV = "--dev" in sys.argv
 pv.verify_locked(0); pv.verify_locked(1)
 pv.git_hash(require_clean=not DEV)   # freeze provenance at start, before any output
 N, T, BURN = 100, 5000, 1000
-DRAW_SEED = 23
-SEEDS = np.arange(20100, 20100 + N)
+DRAW_SEED = 24
+SEEDS = np.arange(20200, 20200 + N)
+POP_DRAW_SEED, POP_SEEDS = 25, np.arange(20300, 20350)
 POPS = nw.POPS
 C1c, C2c, INK, GRID = "#257de0", "#f47230", "#222222", "#dddddd"
 
@@ -87,13 +90,25 @@ for state in ("healthy", "pd"):
     ref_spec[state] = np.log10(Pr.mean(0)[(fr >= 1) & (fr <= 100)])
     cover[state] = float(np.mean((ref_spec[state] >= env_lo) & (ref_spec[state] <= env_hi)))
 
+# amended C4 (CHANGE_LOG deviation, 2026-12-04): population draws, OFF and ON, separate seeds
+pop_off, pop_on = prior.sample_population(len(POP_SEEDS), np.random.default_rng(POP_DRAW_SEED))
+pop_spec = {}
+for name, x in (("population_off", pop_off), ("population_on", pop_on)):
+    s2, i2 = net.init(ss.stack_instances(POP_SEEDS), x.astype(np.float32))
+    _, _, l2, _ = net.run(s2, i2, x.astype(np.float32), T, jax.random.PRNGKey(POP_DRAW_SEED), noise=True)
+    f2, P2 = q.welch_psd(np.asarray(l2)[:, BURN:])
+    pop_spec[name] = np.log10(P2.mean(0)[(f2 >= 1) & (f2 <= 100)])
+    cover[name] = float(np.mean((pop_spec[name] >= env_lo) & (pop_spec[name] <= env_hi)))
+
 checks = {
     "C1_no_nan": {"n_finite": int(finite.sum()), "PASS": bool(finite.all())},
     "C2_physiological": {"fraction": float(physio.mean()), "per_population_in_range": dict(zip(POPS, in_range.mean(0).round(3).tolist())),
                          "ranges": {p: [float(lo[i]), float(hi[i])] for i, p in enumerate(POPS)}, "PASS": bool(physio.mean() >= 0.90)},
     "C3_beta_share": {"fraction": float(beta.mean()), "PASS": bool(beta.mean() >= 0.30)},
-    "C4_prior_predictive": {"coverage_healthy": cover["healthy"], "coverage_pd": cover["pd"],
-                            "PASS": bool(min(cover.values()) >= 0.95)},
+    "C4_prior_predictive": {"coverage_pd": cover["pd"], "coverage_population_off": cover["population_off"],
+                            "coverage_population_on": cover["population_on"],
+                            "coverage_healthy (descriptive, deviation)": cover["healthy"],
+                            "PASS": bool(min(cover["pd"], cover["population_off"], cover["population_on"]) >= 0.95)},
 }
 summary = {"checks": checks, "PASS": all(c["PASS"] for c in checks.values()), "wall_s": wall,
            "validity_rate": float((finite & physio).mean())}
@@ -118,6 +133,8 @@ ax.fill_between(f[m], 10 ** env_lo, 10 ** env_hi, color="#999999", alpha=0.3, lw
 ax.semilogy(f[m], 10 ** np.median(logP, 0), color="#555555", lw=1.2, label="Pilot median")
 ax.semilogy(f[m], 10 ** ref_spec["healthy"], color=C1c, lw=2, label="Step 1.2 healthy (mean)")
 ax.semilogy(f[m], 10 ** ref_spec["pd"], color=C2c, lw=2, label="Step 1.2 PD (mean)")
+ax.semilogy(f[m], 10 ** pop_spec["population_off"], color=C2c, lw=1.2, ls="--", label="Patient population OFF (mean)")
+ax.semilogy(f[m], 10 ** pop_spec["population_on"], color=C1c, lw=1.2, ls="--", label="Patient population ON (mean)")
 ax.set_xlabel("Frequency (Hz)"); ax.set_ylabel("LFP proxy power"); ax.set_title("Prior predictive spectra", fontsize=10, color=INK)
 ax.legend(frameon=False, fontsize=8)
 ax = axes[1]
@@ -135,6 +152,6 @@ plt.close(fig)
 
 pv.write_json(pv.ROOT / "results/phase2/metrics/pilot_validity.json", summary)
 for k, c in checks.items():
-    print(f"{k:22s} {'PASS' if c['PASS'] else 'FAIL'}  " + ", ".join(f"{kk}={vv}" for kk, vv in c.items() if kk in ("fraction", "n_finite", "coverage_healthy", "coverage_pd")))
+    print(f"{k:22s} {'PASS' if c['PASS'] else 'FAIL'}  " + ", ".join(f"{kk}={round(vv, 3)}" for kk, vv in c.items() if kk.startswith(("fraction", "n_finite", "coverage"))))
 print("per-population fraction in range:", checks["C2_physiological"]["per_population_in_range"])
 print("STEP 2.2", "PASS" if summary["PASS"] else "FAIL")

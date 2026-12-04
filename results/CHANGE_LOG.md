@@ -296,3 +296,32 @@ noise path on; dt 0.01 ms. Signal: the clean LFP proxy.
 - C4: the 5–95% envelope of the pilot log-spectra (1–100 Hz) contains the mean healthy and the mean PD
   spectra of step 1.2 in ≥ 95% of frequency bins.
 If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered out silently.
+
+## 2026-12-04 — DEVIATION from PREREGISTRATION §4 (step 2.2, C4), approved by the author; disclose in Methods
+- **Pre-registered C4:** "the 5–95% envelope of prior predictive spectra contains the healthy and PD
+  reference spectra of 1.2".
+- **Official pilot** (draw seed 23, network seeds 20,100–20,199): C1–C3 passed (100/100 finite; 97%
+  physiological; 82% with a beta peak). C4 FAILED: PD coverage 1.00, healthy 0.61. Recorded in Git
+  history at "Step 2.2: pilot of 100 prior samples".
+- **Diagnosis** (reproduced on my side):
+  - The healthy reference is a single noise-free point at the edge of the prior: pd = 0, all gains 1,
+    noise_sd = 0.
+  - Intrinsic noise lifts 6–43 Hz power steeply. In the healthy network the mean log₁₀ power is −0.66 at
+    noise 0, −0.37 at 0.1 and +0.11 at 0.3.
+  - The GPe→STN gain scales the LFP proxy amplitude: its correlation with 6–43 Hz power is +0.90.
+  - A central 5–95% band excludes such an edge point by construction. On development seeds,
+    re-parameterising the noise prior (log-uniform) raised healthy coverage only to 0.76.
+  - Forcing coverage would mean concentrating the prior at that corner, which would distort the training
+    distribution away from the patient population.
+- **Amended C4:** the 5–95% envelope must contain, in ≥ 95% of frequency bins:
+  - the mean PD spectrum of step 1.2; and
+  - the mean OFF and mean ON spectra of 50 draws from the patient population. These use population draw
+    seed 25 and network seeds 20,300–20,349, not the step 2.3 cohort.
+
+  Healthy coverage is reported descriptively. The prior is unchanged (noise_sd stays U(0, 2)).
+- **Development check** of the amended C4 (pilot seeds 29,100–29,199; population seeds 29,300–29,349):
+  OFF 1.00, ON 1.00.
+- **Re-run:** draw seed 24, network seeds 20,200–20,299 (fresh).
+- **Observation recorded for H1, not acted on.** Across the prior, pd barely correlates with 6–43 Hz
+  LFP-proxy power (+0.04), while the GPe→STN gain dominates it (+0.90). Phase 4 tests identifiability
+  formally.
