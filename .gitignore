@@ -4,3 +4,4 @@ __pycache__/
 .ipynb_checkpoints/
 *.zarr
 *.h5
+sbi-logs/
