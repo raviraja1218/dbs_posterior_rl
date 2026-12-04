@@ -407,3 +407,20 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
     split 37, networks 32000+ (redraws 32200+), sim keys 33000+, device seeds 41000+/41200+; bank draw
     38, networks 4,000,000+i, device seeds 5,000,000+i, key seeds 6,000,000+, beta subsample seed 39+stage.
   * Runner: scripts/run_p2_redo.sh (stops at the first FAIL, which is committed and kept on record).
+- Phase 2 redo (prior v2) passed steps 2.1-2.4. Prior v2 trims: g_gpi_th >= 0.574, I_gpe_app >= 1.4,
+  I_stn_bias <= 0.415, pd >= 0.05 (binomial p 3e-4 to 5e-12; 73% of the unit volume kept; population
+  entirely inside). Pilot valid 0.99; cohort 200/200 valid, 0 redraws; bank valid 0.978 / 0.9774 / 0.977
+  (|diff| 0.012-0.013 <= 0.02); 2.5 GB. ON/OFF beta-power ratio median 0.993 (H1 observation stands).
+- Definitions for step 2.5 and the forward checks (written before they run; docstrings of scripts/p2_5_audit.py
+  and scripts/p2_fwd_checks.py):
+  * Audit: live data files without provenance are deleted and listed (expected: the pilot intermediate
+    population_lfp.npz). Sealed files are checked by SHA-256 and mode only, never opened. Bank chunk checksums
+    go in results/phase2/data_checksums.sha256; verify_locked(2) covers results, configs, code and the
+    pilot/cohort/bank-metadata files.
+  * F1 no-peak rule (carried into Phase 3): if FOOOF finds no peak in 13-30 Hz, beta peak power and frequency
+    = the maximum of the aperiodic-removed log spectrum in 13-30 Hz and its frequency.
+  * F2: parameters dev vs test by Welch t-test against the test aggregates only (seal kept); six OFF features
+    by KS (test recordings are readable); Holm over 16 tests; pass if no corrected p < 0.01.
+  * Bank use in Phase 3 (Execution Plan 2.4: the flag decides): NPE trains on items with valid = True; invalid
+    items stay in the bank, flagged. The cohort patients are all valid (rejection-sampled), so training and
+    test share the same effective prior.
