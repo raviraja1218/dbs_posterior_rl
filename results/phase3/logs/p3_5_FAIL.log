@@ -1,0 +1,16 @@
+PREREGISTRATION row 3.5: | 3.5 | SBC: 1,000 held-out items, 20 rank bins per parameter, <= 1 bin outside the 99% binomial band [D]; coverage at nominal 50% and 90% >= nominal - 0.05 [D] |
+model B_cnn, 1000 items x 999 samples, 0.3 min
+parameter   SBC p(Holm)  coverage at 0.5 / 0.9 / 0.95   marginal ok
+pd                1.000  0.509 / 0.898 / 0.943          True
+g_stn_gpe         1.000  0.501 / 0.914 / 0.965          True
+g_gpe_stn         0.617  0.464 / 0.901 / 0.948          False
+g_gpe_gpe         1.000  0.493 / 0.881 / 0.936          True
+g_str_gpe         1.000  0.508 / 0.907 / 0.950          True
+g_ctx_stn         1.000  0.494 / 0.889 / 0.938          True
+g_gpi_th          1.000  0.480 / 0.898 / 0.948          True
+I_stn_bias        0.808  0.515 / 0.891 / 0.942          True
+I_gpe_app         1.000  0.518 / 0.889 / 0.931          False
+noise_sd          1.000  0.482 / 0.883 / 0.932          False
+joint (HPD) coverage at 0.5 / 0.9 / 0.95: 0.436 / 0.877 / 0.937   ok False
+SBC no systematic bias: PASS;  coverage not overconfident: FAIL
+STEP 3.5 FAIL

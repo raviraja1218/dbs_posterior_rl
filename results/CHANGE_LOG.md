@@ -522,3 +522,14 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   parameter, Holm over 10, PASS if no corrected p < 0.01. Coverage: marginal central intervals and joint HPD
   expected coverage at levels 0.1-0.95, PASS if empirical >= nominal - 2.576*sqrt(a(1-a)/1000) at every
   level. Ranks and coverage arrays are saved so the verdict can be recomputed.
+- Step 3.5 first run: the script used definitions I wrote without checking the PREREGISTRATION 3.5 row, which
+  exists and governs: "SBC: 20 rank bins per parameter, <= 1 bin outside the 99% binomial band; coverage at
+  50% and 90% >= nominal - 0.05". Re-judged from the saved arrays (no resampling; scripts/p3_5b, Part 0),
+  applying coverage to every marginal AND to the joint HPD coverage, as declared for the first run.
+  Single model B: marginal coverage passes (lowest 0.464 / 0.881); joint 50% coverage 0.436 < 0.45 (90%:
+  0.877). Step 3.5 FAILED (slightly overconfident), kept on record (p3_5_FAIL.log).
+- Step 3.5 remedy in the plan's order (written before it runs; scripts/p3_5b_calibration_fix.py): data checks
+  D1-D4 on the 3.4 split, then an ensemble of 5 model-B NPEs (member 1 = the 3.4 model, seed 63; members
+  2-5 seeds 66-69, identical settings; equal-weight mixture, src/dbsrl/inference/ensemble.py), calibrated on
+  the same 1,000 items (1,000 samples, seed 70) under the PREREGISTERED criteria. If it passes, the ensemble
+  becomes npe_final.pt (single model kept as npe_final_single.pt) and its figures become Fig 3C.
