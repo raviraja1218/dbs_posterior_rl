@@ -4,9 +4,9 @@ usage: python scripts/p2_4_bank.py --stage {1,2,3}      (re-running a stage resu
 
 Pre-declared design (CHANGE_LOG step 2.4, written before the run):
   items        200,000 prior draws (configs/phase2_prior.yaml, NOT the population distribution), all drawn at
-               bank creation from rng seed 28; item i: network seed 1,000,000 + i, device-noise seed
-               2,000,000 + i (Phase 3 applies the device layer at feature time), simulator noise key derived
-               from batch key seed 3,000,000 + first item index (per-item key stored)
+               bank creation from rng seed 38; item i: network seed 4,000,000 + i, device-noise seed
+               5,000,000 + i (Phase 3 applies the device layer at feature time), simulator noise key derived
+               from batch key seed 6,000,000 + first item index (per-item key stored)
   stages       1: items 0-999; 2: items 1,000-9,999; 3: items 10,000-199,999. Stage k runs only if stage k-1
                passed
   simulation   5 s, first 1 s discarded, noise on; batches of up to 2048, each in its own worker process
@@ -18,7 +18,7 @@ Pre-declared design (CHANGE_LOG step 2.4, written before the run):
   validity     finite = C1 of step 2.2; physiological = C2 of step 2.2 (same ranges); spectral_ok = Welch PSD
                (1 s Hann) finite and > 0 at every 1-100 Hz bin and LFP SD > 0. valid = all three
   beta share   FOOOF beta peak (step 2.2 settings) on a random subsample of min(5000, stage size) items per
-               stage, rng seed 29 + stage; descriptive
+               stage, rng seed 39 + stage; descriptive
   target       per stage: |valid rate - pilot validity rate (pilot_validity.json)| <= 0.02, and bank size on
                disk <= 40 GB. Invalid items stay in the bank, flagged
 outputs        results/phase2/metrics/bank_validity_by_stage.csv (one row per stage)
@@ -55,7 +55,7 @@ if DEV:
 else:
     N_TOTAL, BATCH, STAGES, BETA_SUB = 200_000, 2048, {1: (0, 1000), 2: (1000, 10_000), 3: (10_000, 200_000)}, 5000
     BANK = pv.ROOT / "data/p2_sim_bank/bank_v1.zarr"; RES = pv.ROOT / "results/phase2"
-DRAW_SEED, NET0, DEVSEED0, KEY0, SUB_SEED0 = 28, 1_000_000, 2_000_000, 3_000_000, 29
+DRAW_SEED, NET0, DEVSEED0, KEY0, SUB_SEED0 = 38, 4_000_000, 5_000_000, 6_000_000, 39
 CSV = RES / "metrics/bank_validity_by_stage.csv"
 JOBS = pathlib.Path("/tmp/p2_4_jobs"); JOBS.mkdir(exist_ok=True)
 PILOT_VALID = json.loads((pv.ROOT / "results/phase2/metrics/pilot_validity.json").read_text())["validity_rate"]
@@ -105,7 +105,7 @@ if not BANK.exists():
     print(f"created {BANK} ({N_TOTAL} items)", flush=True)
 g = zarr.open_group(str(BANK), mode="r+")
 if not np.array_equal(g["theta"][:], theta_all):
-    sys.exit("stored theta differs from the seed-28 draw: bank is not this design")
+    sys.exit("stored theta differs from the seed-38 draw: bank is not this design")
 sp = dict(g.attrs["stage_provenance"]); sp[str(STAGE)] = meta; g.attrs["stage_provenance"] = sp
 
 

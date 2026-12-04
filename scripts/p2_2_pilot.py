@@ -35,9 +35,9 @@ DEV = "--dev" in sys.argv
 pv.verify_locked(0); pv.verify_locked(1)
 pv.git_hash(require_clean=not DEV)   # freeze provenance at start, before any output
 N, T, BURN = 100, 5000, 1000
-DRAW_SEED = 24
-SEEDS = np.arange(20200, 20200 + N)
-POP_DRAW_SEED, POP_SEEDS = 25, np.arange(20300, 20350)
+DRAW_SEED = 34
+SEEDS = np.arange(20400, 20400 + N)
+POP_DRAW_SEED, POP_SEEDS = 35, np.arange(20500, 20550)
 POPS = nw.POPS
 C1c, C2c, INK, GRID = "#257de0", "#f47230", "#222222", "#dddddd"
 

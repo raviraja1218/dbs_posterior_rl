@@ -1,7 +1,7 @@
 """Step 2.2 helper: amended-C4 population simulation, run as its own process by p2_2_pilot.py.
 
-50 population draws (seed 25) on network seeds 20300-20349, OFF and ON stacked into one batch of 100,
-5 s, noise on (key 25). Writes the LFP to the path in argv[1]. One init + one run per process: a second
+50 population draws (seed 35) on network seeds 20500-20549, OFF and ON stacked into one batch of 100,
+5 s, noise on (key 35). Writes the LFP to the path in argv[1]. One init + one run per process: a second
 simulation inside the pilot process segfaulted in jaxlib on the GPU (CHANGE_LOG step 2.2).
 """
 import pathlib
@@ -15,7 +15,7 @@ from dbsrl.cohort.prior import Prior  # noqa: E402
 from dbsrl.simulator import network as nw  # noqa: E402
 from dbsrl.simulator import structure as ss  # noqa: E402
 
-T, POP_DRAW_SEED, POP_SEEDS = 5000, 25, np.arange(20300, 20350)
+T, POP_DRAW_SEED, POP_SEEDS = 5000, 35, np.arange(20500, 20550)
 pop_off, pop_on = Prior().sample_population(len(POP_SEEDS), np.random.default_rng(POP_DRAW_SEED))
 x = np.concatenate([pop_off, pop_on]).astype(np.float32)
 seeds = np.concatenate([POP_SEEDS, POP_SEEDS])

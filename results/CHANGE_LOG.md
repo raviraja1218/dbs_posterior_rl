@@ -390,3 +390,20 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   pilot's 95% CI (Clopper-Pearson) is 0.930-0.998 and stage 1's is 0.918-0.949; Fisher exact p = 0.079. The
   2-point tolerance is narrower than the pilot's own sampling error. Stages 2-3 are blocked. Next, per plan:
   diagnose where in the prior the invalid draws lie (scripts/p2_4_diagnose.py) before any change.
+- Step 2.4 stage-1 FAIL -> Execution Plan route "go back to 2.1" (author instruction: follow the plan;
+  no threshold changes). Diagnosis (scripts/p2_4_diagnose.py): every failure is C2. Out-of-range counts:
+  STN high 31, RS low 24, FSI low 28, GPe low 7, GPi low 5. Invalid rate is highest at low I_gpe_app (Q1
+  0.17), low g_gpi_th (Q1 0.16), high I_stn_bias (Q5 0.135) and both ends of noise_sd.
+  * Revision rule (written before it runs; scripts/p2_1b_prior_revision.py): greedy one-sided cuts in the
+    unit cube of prior v1, in multiples of 0.05. Each cut must pass a one-sided binomial test (removed
+    items invalid more often than the current rate, p < 0.01). Caps: <= 0.30 of range per side; source
+    values stay inside; population supports stay inside (pd [0.18, 1], noise_sd [0.3, 1.5]). Stop at an
+    estimated invalid rate <= 1% or when no cut qualifies. Output: prior v2 (configs/phase2_prior.yaml);
+    v1 kept in configs/phase2_prior_v1.yaml; results/phase2/metrics/prior_revision.json.
+  * All prior-v1 Phase 2 data and results are archived as superseded (data/superseded_prior_v1/,
+    results/superseded_prior_v1_phase2/). The v1 sealed test truths were never opened and are not used.
+  * Steps 2.1, 2.2, 2.3 and 2.4 are re-run with prior v2 under identical checks and thresholds, on new
+    seeds: pilot draw 34, networks 20400-20499, population draw 35, networks 20500-20549; cohort draw 36,
+    split 37, networks 32000+ (redraws 32200+), sim keys 33000+, device seeds 41000+/41200+; bank draw
+    38, networks 4,000,000+i, device seeds 5,000,000+i, key seeds 6,000,000+, beta subsample seed 39+stage.
+  * Runner: scripts/run_p2_redo.sh (stops at the first FAIL, which is committed and kept on record).

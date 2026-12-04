@@ -1,10 +1,10 @@
 """Step 2.3: virtual cohort of 200 patients x (OFF, ON-analogue), device layer, 50/150 split, sealed test truths.
 
 Pre-declared design (CHANGE_LOG step 2.3, written before this run):
-  draws        population distribution (configs/phase2_prior.yaml), rng seed 26; ON = same patient,
+  draws        population distribution (configs/phase2_prior.yaml), rng seed 36; ON = same patient,
                pd_on = pd_off * U(0.3, 0.6) (Prior.sample_population)
-  networks     patient slot i gets network seed 30000 + i; redraws take the next unused seed from 30200 up
-  simulation   61 s per state, first 1 s discarded, noise on, sim key 31000 + round; OFF and ON of a patient
+  networks     patient slot i gets network seed 32000 + i; redraws take the next unused seed from 32200 up
+  simulation   61 s per state, first 1 s discarded, noise on, sim key 33000 + round; OFF and ON of a patient
                share network and parameters except pd; each round runs in its own process (sim_worker.py)
   validity     a patient is valid when OFF and ON both pass the step 2.2 per-run checks: C1 (finite LFP,
                |V| < 200 mV) and C2 (every population rate in the step 2.2 physiological range). An invalid
@@ -13,9 +13,9 @@ Pre-declared design (CHANGE_LOG step 2.3, written before this run):
   cohort       K1 all 200 valid within 10 rounds; K2 >= 30% of OFF recordings show a FOOOF beta peak (13-30 Hz,
   checks       step 2.2 settings); K3 mean OFF and mean ON log-spectra (1-100 Hz) inside the step 2.2 pilot
                5-95% envelope in >= 95% of bins
-  device       recording.device_recording on the 60 s clean LFP, rng seed 40000 + i (OFF) and 40200 + i (ON);
+  device       recording.device_recording on the 60 s clean LFP, rng seed 41000 + i (OFF) and 41200 + i (ON);
                band-power stream (13-30 Hz, 1 s window, 2 Hz) stored
-  split        rng seed 27 permutation: first 50 = development, remaining 150 = test
+  split        rng seed 37 permutation: first 50 = development, remaining 150 = test
   sealing      test truths -> data/p2_cohort/test_SEALED/truth_SEALED.json (+ clean LFP clean_SEALED.npz),
                chmod 400, SHA-256 in results/phase2/logs/sealing.txt; never printed, never re-opened before 7.1
 """
@@ -42,8 +42,8 @@ pv.git_hash(require_clean=not DEV)   # freeze provenance at start
 
 POPS = ("th", "stn", "gpe", "gpi", "d2", "d1", "rs", "fsi")
 N_PAT, N_DEV, T, BURN = (8, 2, 3000, 1000) if DEV else (200, 50, 61000, 1000)
-DRAW_SEED, SPLIT_SEED, NET_SEED0, REDRAW_SEED0, KEY_BASE = 26, 27, 30000, 30200, 31000
-DEVNOISE_OFF0, DEVNOISE_ON0, MAX_ROUNDS = 40000, 40200, 10
+DRAW_SEED, SPLIT_SEED, NET_SEED0, REDRAW_SEED0, KEY_BASE = 36, 37, 32000, 32200, 33000
+DEVNOISE_OFF0, DEVNOISE_ON0, MAX_ROUNDS = 41000, 41200, 10
 DATA = pathlib.Path("/tmp/p2_3_dev/data") if DEV else pv.ROOT / "data/p2_cohort"
 RES = pathlib.Path("/tmp/p2_3_dev/results") if DEV else pv.ROOT / "results/phase2"
 TRUTH = DATA / "test_SEALED/truth_SEALED.json"
