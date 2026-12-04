@@ -284,3 +284,15 @@ The CPU throughput of 3.5 network-seconds per second at batch 8 is indicative on
   - Prior: I_stn_bias ~ U(−0.25, 0.45). Population: N(0, 0.15²), truncated.
 - **The official pilot uses fresh seeds:** draw seed 23 and network seeds 20,100–20,199, not the seeds
   used in the dry run.
+
+## 2026-12-04 — Phase 2, step 2.2 pilot definitions (written before the official pilot)
+Setup: 100 prior draws (draw seed 23); network seeds 20,100–20,199; 5 s runs with 1 s discarded;
+noise path on; dt 0.01 ms. Signal: the clean LFP proxy.
+- C1: LFP finite and |V| < 200 mV in every population at the end of every run (0 NaN/inf).
+- C2: ≥ 90% of runs have every population's rate inside the union of the healthy and PD step 1.2 ranges
+  (reference mean ± 50%). Populations whose larger reference mean is below 1 spike/s may reach 5 spikes/s.
+- C3: in ≥ 30% of runs, FOOOF finds a peak centred in 13–30 Hz. Settings: 2–100 Hz, peak width 1–8 Hz,
+  minimum height 0.2, at most 4 peaks, fixed aperiodic.
+- C4: the 5–95% envelope of the pilot log-spectra (1–100 Hz) contains the mean healthy and the mean PD
+  spectra of step 1.2 in ≥ 95% of frequency bins.
+If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered out silently.
