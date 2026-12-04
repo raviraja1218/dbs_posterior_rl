@@ -424,3 +424,20 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   * Bank use in Phase 3 (Execution Plan 2.4: the flag decides): NPE trains on items with valid = True; invalid
     items stay in the bank, flagged. The cohort patients are all valid (rejection-sampled), so training and
     test share the same effective prior.
+- Step 3.1 definitions (written before any feature is computed on simulator data; src/dbsrl/features/):
+  * Unit of analysis is a 4 s window (the bank item length). Six features in this order: beta peak power
+    (log10 above aperiodic), beta peak frequency, aperiodic exponent, aperiodic offset, beta-burst rate,
+    mean beta-burst duration.
+  * Spectral: Welch 1 s Hann, 50% overlap; FOOOF 1-100 Hz, fixed aperiodic mode, <= 4 peaks, other settings
+    default (Phase 1 settings). No-peak rule from Phase 2 F1.
+  * Bursts: 13-30 Hz 4th-order Butterworth (zero phase), Hilbert envelope, 75th percentile of the same
+    window; no bursts -> 0, never NaN.
+  * CNN input: log10 Welch PSD, 1-100 Hz (100 values).
+  * Patient recordings (60 s): 15 non-overlapping 4 s windows, reduced by the per-feature median (log
+    spectrum: per-bin median). The NPE is trained on single windows, so this is conservative (the posterior
+    is never narrower than 4 s of data supports).
+  * Band-power-only variant: mean and SD of log10 of the device's 2 Hz beta-power stream.
+  * Unit-test tolerances were set while writing the tests, on hand-made signals only: peak frequency
+    +/- 1 Hz; exponent unbiased within 0.05 over 20 windows of 4 s (a single 4 s window has SD ~0.1) and
+    within 0.15 on 60 s; bursts within 10% (rate) and 15% (duration) of a planted envelope. With a
+    percentile threshold, mean burst duration = 0.25 x length / number of bursts; noted for Methods.
