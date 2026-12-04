@@ -1,0 +1,20 @@
+round 0: simulating 200 patients (OFF + ON = 400 networks, 61 s)
+  worker (gpu): 400 networks x 61 s, finite 400
+  valid 200/200, redraws needed 0
+/home/raviraja/projects/dbs_posterior_rl/scripts/p2_3_cohort.py:135: DeprecationWarning: 
+The `fooof` package is being deprecated and replaced by the `specparam` (spectral parameterization) package.
+This version of `fooof` (1.1) is fully functional, but will not be further updated.
+New projects are recommended to update to using `specparam` (see Changelog for details).
+  from fooof import FOOOF
+simulation 8.1 min; redraws 0 over 1 round(s)
+K1_all_valid           PASS  n_valid=200, redraws=0
+K2_beta_share_off      PASS  fraction=0.96
+K3_prior_predictive    PASS  coverage_off=1.0, coverage_on=1.0
+descriptive: {'beta_share_on': 0.895, 'beta_power_ratio_on_over_off_median': 1.001, 'fraction_patients_beta_lower_on': 0.49}
+split: 50 development, 150 test (sealed; truths not shown)
+Step 2.3 sealed test set. Do not open before step 7.1.
+sealed_utc 2026-12-04T04:47:46Z
+n_test 150
+73dbf052f1fb3ba2e5d8cf165c81e96a4d40aaeec42bd455e753933fd44f88f6  data/p2_cohort/test_SEALED/truth_SEALED.json
+3b43f267206d53858c31f739dd7748659c086f24ac8b4fc12c400f89358c54d3  data/p2_cohort/test_SEALED/clean_SEALED.npz
+STEP 2.3 PASS
