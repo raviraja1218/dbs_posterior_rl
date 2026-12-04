@@ -325,3 +325,7 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
 - **Observation recorded for H1, not acted on.** Across the prior, pd barely correlates with 6–43 Hz
   LFP-proxy power (+0.04), while the GPe→STN gain dominates it (+0.90). Phase 4 tests identifiability
   formally.
+- Disclosure (step 2.2 re-run): the amended pilot script was dry-run on my side with the official
+  re-run seeds (24; 20,200–20,299; 25; 20,300–20,349) and stand-in Phase 1 reference files. It passed
+  every check: physiological 98%, beta share 79%, PD and population coverage 1.00, healthy coverage
+  0.75 (descriptive).
