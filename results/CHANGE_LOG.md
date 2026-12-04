@@ -512,3 +512,13 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   the six features; model B = NSF + 1D-CNN on the 100-bin log spectrum (src/dbsrl/inference/embedding.py).
   Batch 512, lr 5e-4, stop after 20 epochs, max 500; seeds 62/63. Choice = higher mean held-out log q(theta|x)
   (paired bootstrap CI, seed 64). Per-parameter posterior-mean rho reported for both.
+- Step 3.4 PASS: both NPEs converged (A 106 epochs, B 119). Model B (NSF + 1D-CNN on the log spectrum) has
+  the higher held-out mean log q: B - A = 3.199 (95% CI 3.158-3.238, 10,000 items). B is npe_final.pt and
+  recovers every parameter better (posterior-mean rho B vs A: pd 0.68 vs 0.41, g_gpe_stn 0.97 vs 0.92,
+  I_gpe_app 0.93 vs 0.58; g_stn_gpe 0.17 vs 0.08; I_stn_bias 0.15 vs 0.00). g_stn_gpe and I_stn_bias are
+  the weakest (H1 carry-forward).
+- Step 3.5 definitions (written before the run; docstring of scripts/p3_5_calibration.py): the 1,000
+  step-3.4 calibration items; 999 posterior samples each (seed 65). SBC: chi-square on 20 rank bins per
+  parameter, Holm over 10, PASS if no corrected p < 0.01. Coverage: marginal central intervals and joint HPD
+  expected coverage at levels 0.1-0.95, PASS if empirical >= nominal - 2.576*sqrt(a(1-a)/1000) at every
+  level. Ranks and coverage arrays are saved so the verdict can be recomputed.
