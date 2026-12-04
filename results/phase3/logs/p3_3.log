@@ -1,0 +1,15 @@
+PREREGISTRATION row 3.3: (none found)
+loop-gain criterion: Spearman rho > 0 with one-sided p < 0.001
+ Neural network successfully converged after 52 epochs.training: 52 epochs on cuda, 2.2 min; validation loss 1.311 -> -1.788; converged True
+   pd          rho  0.305
+   g_stn_gpe   rho  0.066   <- loop gain
+   g_gpe_stn   rho  0.913   <- loop gain
+   g_gpe_gpe   rho  0.366
+   g_str_gpe   rho  0.422
+   g_ctx_stn   rho  0.343
+   g_gpi_th    rho  0.208
+   I_stn_bias  rho  0.043
+   I_gpe_app   rho  0.507
+   noise_sd    rho  0.436
+loop gains correlate with truth: FAIL
+STEP 3.3 FAIL

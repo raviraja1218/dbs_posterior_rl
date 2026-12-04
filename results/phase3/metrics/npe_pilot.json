@@ -1,0 +1,72 @@
+{
+ "n_train": 10000,
+ "n_test": 2000,
+ "device": "cuda",
+ "epochs": 52,
+ "best_validation_loss": -1.7880914608637493,
+ "first_validation_loss": 1.310658574104309,
+ "converged": true,
+ "wall_min": 2.21,
+ "spearman_posterior_mean_vs_truth": {
+  "pd": {
+   "rho": 0.30470270517567627,
+   "p": 3.0905494117324106e-44
+  },
+  "g_stn_gpe": {
+   "rho": 0.06594703648675912,
+   "p": 0.003171475065675391
+  },
+  "g_gpe_stn": {
+   "rho": 0.9130921517730379,
+   "p": 0.0
+  },
+  "g_gpe_gpe": {
+   "rho": 0.3659255174813793,
+   "p": 2.072663991555962e-64
+  },
+  "g_str_gpe": {
+   "rho": 0.4216458688195845,
+   "p": 4.965074698494521e-87
+  },
+  "g_ctx_stn": {
+   "rho": 0.34322413980603494,
+   "p": 2.16024642892757e-56
+  },
+  "g_gpi_th": {
+   "rho": 0.2076250899062725,
+   "p": 6.480297572582325e-21
+  },
+  "I_stn_bias": {
+   "rho": 0.04324165832663021,
+   "p": 0.053172031898240636
+  },
+  "I_gpe_app": {
+   "rho": 0.5066503146625787,
+   "p": 6.956775266793393e-131
+  },
+  "noise_sd": {
+   "rho": 0.43552244788061195,
+   "p": 2.2890850164399936e-93
+  }
+ },
+ "loop_gain_target": {
+  "params": [
+   "g_stn_gpe",
+   "g_gpe_stn"
+  ],
+  "rho_min": 0.0,
+  "PASS": false
+ },
+ "PASS": false,
+ "provenance": {
+  "simulator_version": "1.1.0+2db79f24d16d",
+  "git_hash": "2db79f24d16d17c6402916018776d62b380d9941",
+  "config_path": "configs/phase2_prior.yaml",
+  "config_sha256": "bb23b80b3836fa1a54759dbdf8d81d40b027703b4ae5f1125b31e537551b9db4",
+  "seed": 52,
+  "params": {},
+  "created_utc": "2026-12-04T11:22:31Z",
+  "python": "3.10.22",
+  "jax": "0.6.2"
+ }
+}
