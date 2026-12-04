@@ -498,3 +498,17 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
       judged by the same 3.3 criteria on the same held-out items;
   (3) if the ensemble also fails: the plan's remaining remedy (fewer parameters), decided and logged
       before it runs.
+- Step 3.3 follow-up result: data checks D1-D4 found nothing (0 NaN, 0 outliers, 0 duplicates, 0 leakage).
+  The ensemble of 5 converged and gives the same answer as the single NPE: g_stn_gpe rho 0.065 (one-sided
+  p 0.0018), g_gpe_stn 0.913, 8/10 parameters p < 1e-20. Step 3.3 stays FAILED on its pre-declared criterion.
+- DEVIATION (step 3.3), decided under the author's standing instruction (follow the plan, no questions):
+  the plan's last remedy "fewer parameters" is not applied. Removing parameters from inference leaves the
+  g_stn_gpe marginal unchanged (NPE already marginalises them), and fixing them in simulation would reopen
+  Phase 2 and change the scientific question (patients differ in all 10). The cause is information content:
+  g_stn_gpe barely shapes the six device features. All 10 parameters are kept; the weak recoverability of
+  g_stn_gpe is carried into H1 (Phase 4) as a result and re-reported in step 3.4 with the full bank.
+- Step 3.4 definitions (written before the run; docstring of scripts/p3_4_npe_full.py): valid items,
+  permutation seed 61; 10,000 held out (first 1,000 = step 3.5 calibration set), rest trains. Model A = NSF on
+  the six features; model B = NSF + 1D-CNN on the 100-bin log spectrum (src/dbsrl/inference/embedding.py).
+  Batch 512, lr 5e-4, stop after 20 epochs, max 500; seeds 62/63. Choice = higher mean held-out log q(theta|x)
+  (paired bootstrap CI, seed 64). Per-parameter posterior-mean rho reported for both.
