@@ -466,3 +466,11 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
         here, re-simulate the bank with L-second items on new seeds, redo the Phase 2 gate, tag
         phase2-locked-v2). The feature window becomes L s; patient features = median over 60/L windows.
     (3) if no length qualifies: T2 stays failed and the threshold question goes to the author.
+- Step 3.2 fix rule applied to the real-data diagnosis (results/phase3/logs/r2_diagnosis.txt):
+  (1) not met: multitaper NW 12 reaches 95.2% at R2 >= 0.90 but fails the step 3.1 accuracy tolerances
+      (20 Hz peak found at 22.47 Hz; exponent bias up to +0.094).
+  (2) not met: the R2 >= 0.90 share on dev windows is 4 s 5.7%, 8 s 50.0%, 12 s 75.8%, 16 s 85.3%,
+      20 s 88.3%, 30 s 90.0%. No length reaches 97%, so re-simulating the bank cannot meet T2.
+  (3) applies: T2 stays FAILED. Evidence that the cause is the variance of short spectra, not model
+      misfit: R2 rises steadily with length, the clean LFP is no better (0.830), knee vs fixed 0.880 vs
+      0.856. Amending the threshold is the author's decision (pre-registration deviation).
