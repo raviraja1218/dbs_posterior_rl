@@ -1,0 +1,9 @@
+locks verified: phase0 12 files, phase1 75 files
+isolated STN rate (spikes/s) at I_stn_bias -2 / 0 / +2: 0.0 19.5 51.5
+order_matches_simulator    PASS
+all_justified              PASS
+prior_in_support           PASS
+population_in_prior        PASS
+on_less_dopamine_loss      PASS
+log_prob_finite            PASS
+STEP 2.1 PASS
