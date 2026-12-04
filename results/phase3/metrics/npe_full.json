@@ -1,0 +1,67 @@
+{
+ "n_train": 185401,
+ "n_test": 10000,
+ "split_seed": 61,
+ "chosen": "B_cnn",
+ "reason": "higher mean held-out log-probability: B - A = 3.199 (95% CI 3.158 to 3.238) on 10000 held-out bank items",
+ "diff_B_minus_A": 3.1988184452056885,
+ "diff_ci95": [
+  3.157507395744324,
+  3.2384009778499605
+ ],
+ "both_converged": true,
+ "models": {
+  "A_features": {
+   "epochs": 106,
+   "converged": true,
+   "best_val_loss": -2.436095270845625,
+   "train_min": 55.5,
+   "rho": {
+    "pd": 0.40699700974925235,
+    "g_stn_gpe": 0.0838755997503533,
+    "g_gpe_stn": 0.9145532571383143,
+    "g_gpe_gpe": 0.331736215934054,
+    "g_str_gpe": 0.4861184970296243,
+    "g_ctx_stn": 0.36874912268728066,
+    "g_gpi_th": 0.1889835083167459,
+    "I_stn_bias": 0.00152159588039897,
+    "I_gpe_app": 0.583318860329715,
+    "noise_sd": 0.526394596098649
+   },
+   "n_weights": 95025,
+   "mean_log_q": 2.438077926635742
+  },
+  "B_cnn": {
+   "epochs": 119,
+   "converged": true,
+   "best_val_loss": -5.627939118279351,
+   "train_min": 48.8,
+   "rho": {
+    "pd": 0.6774296413574104,
+    "g_stn_gpe": 0.1669426332356583,
+    "g_gpe_stn": 0.9742504400626101,
+    "g_gpe_gpe": 0.556061131973806,
+    "g_str_gpe": 0.7286841456710365,
+    "g_ctx_stn": 0.5994820693705173,
+    "g_gpi_th": 0.5332975333243832,
+    "I_stn_bias": 0.15094868660038316,
+    "I_gpe_app": 0.9271494787873696,
+    "noise_sd": 0.8875671418917854
+   },
+   "n_weights": 157517,
+   "mean_log_q": 5.63689661026001
+  }
+ },
+ "PASS": true,
+ "provenance": {
+  "simulator_version": "1.1.0+cb888567719e",
+  "git_hash": "cb888567719e93e7cd09f9f08cc9109b68c9cf6b",
+  "config_path": "configs/phase2_prior.yaml",
+  "config_sha256": "bb23b80b3836fa1a54759dbdf8d81d40b027703b4ae5f1125b31e537551b9db4",
+  "seed": 61,
+  "params": {},
+  "created_utc": "2026-12-04T14:07:44Z",
+  "python": "3.10.22",
+  "jax": "0.6.2"
+ }
+}

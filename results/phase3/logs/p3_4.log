@@ -1,0 +1,16 @@
+ Neural network successfully converged after 106 epochs.model A_features: 106 epochs, 55.5 min, held-out mean log q 2.438, weights 95025
+ Neural network successfully converged after 119 epochs.model B_cnn: 119 epochs, 48.8 min, held-out mean log q 5.637, weights 157517
+parameter     rho A   rho B
+pd            0.407   0.677
+g_stn_gpe     0.084   0.167
+g_gpe_stn     0.915   0.974
+g_gpe_gpe     0.332   0.556
+g_str_gpe     0.486   0.729
+g_ctx_stn     0.369   0.599
+g_gpi_th      0.189   0.533
+I_stn_bias    0.002   0.151
+I_gpe_app     0.583   0.927
+noise_sd      0.526   0.888
+chosen: B_cnn (higher mean held-out log-probability: B - A = 3.199 (95% CI 3.158 to 3.238) on 10000 held-out bank items)
+both models converged: True
+STEP 3.4 PASS
