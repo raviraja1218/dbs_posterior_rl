@@ -1,0 +1,17 @@
+FOOOF R2 diagnosis (pre-registered minimum 0.90; target: >= 95% of items at or above)
+
+variant                                                    median R2 share >= 0.90 failed fits
+A  4 s, device layer, 1-100 Hz, fixed (as run)                 0.856         0.087           0
+B  4 s, clean LFP (no device layer), 1-100 Hz, fixed           0.830         0.042           0
+C  4 s, device layer, 2-45 Hz, fixed                           0.704         0.009           0
+D  4 s, device layer, 1-100 Hz, knee                           0.880         0.293           0
+E  4 s, device layer, multitaper NW 12, 1-100 Hz, fixed        0.953         0.952           0
+dev recordings, A settings, windows of  4 s (n = 1500)         0.854         0.057           0
+dev recordings, A settings, windows of  8 s (n = 700)          0.900         0.500           0
+dev recordings, A settings, windows of 12 s (n = 500)          0.916         0.758           0
+dev recordings, A settings, windows of 16 s (n = 300)          0.923         0.853           0
+dev recordings, A settings, windows of 20 s (n = 300)          0.928         0.883           0
+dev recordings, A settings, windows of 30 s (n = 200)          0.935         0.900           0
+
+items: 2000 valid bank items (seed 51); dev recordings: 100 (50 OFF + 50 ON, 60 s)
+E accuracy on hand-made signals (step 3.1 tolerances: peak +/- 1 Hz, exponent bias < 0.05): 20 Hz peak found at 22.47 Hz; exponent bias chi 1.0: +0.043, chi 1.5: +0.055, chi 2.0: +0.094
