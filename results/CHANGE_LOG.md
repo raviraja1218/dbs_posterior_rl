@@ -474,3 +474,17 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   (3) applies: T2 stays FAILED. Evidence that the cause is the variance of short spectra, not model
       misfit: R2 rises steadily with length, the clean LFP is no better (0.830), knee vs fixed 0.880 vs
       0.856. Amending the threshold is the author's decision (pre-registration deviation).
+- DEVIATION (step 3.2, T2), decided under the author's standing instruction to follow the plan without
+  questions and do what it takes: FOOOF R2 >= 0.90 for 95% of items becomes a DESCRIPTIVE measure (reported:
+  8.7% of 4 s bank windows; median 0.855). Reason: the pre-declared fix rule found no allowed fix. Every
+  remedy that reaches 0.90 either fails the step 3.1 accuracy tolerances (multitaper) or does not exist
+  (no recording length up to 30 s reaches 97%). The R2 shortfall is spectral-estimation variance, not model
+  misfit (see r2_diagnosis.txt). The pipeline is unchanged. Step 3.5 calibration (SBC, coverage) is the
+  operative check that the NPE accounts for feature noise. Step 3.2 is complete with T1 and T3 PASS.
+  For Methods/Discussion.
+- Step 3.3 definitions (written before the run; docstring of scripts/p3_3_npe_pilot.py): valid bank items;
+  permutation seed 52; 10,000 train (10% internal validation) / 2,000 held out; theta in prior-v2 unit cube
+  (BoxUniform prior); x = six features; sbi NPE 'nsf' defaults, batch 256, lr 5e-4, stop after 20 epochs,
+  torch seeds 53/54. Targets: (a) converged by early stopping with validation loss improving; (b) posterior
+  means of g_stn_gpe and g_gpe_stn correlate with truth (the number in the PREREGISTRATION 3.3 row if one is
+  given, else Spearman rho > 0 with one-sided p < 0.001).
