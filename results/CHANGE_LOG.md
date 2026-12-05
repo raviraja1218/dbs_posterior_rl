@@ -641,3 +641,21 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   from all 50 dev posteriors (61 s each) with 0 non-finite results (ppc.json n_nonfinite). It is repeated
   formally as Phase 5 forward check 2 (spiking environment driven by 5 dev patients' posterior samples).
   Locked Phase 4 files are not edited.
+- Step 5.1 definitions (src/dbsrl/control/, scripts/p5_1_env_meanfield.py; written before the run):
+  action a in [0,1] = fraction of A_max 300 uA/cm2 (locked D4), 130 Hz, 0.3 ms; frequency action OFF in the main
+  analysis; out-of-range actions clipped and counted (safety-limit hits). Control step 100 ms; training episode
+  100 steps (10 s), evaluation 300 (30 s). Reward (Phase 0 decision 7): r = -Pb - 0.5*(a)^2 - 0.1*|a - a_prev|;
+  Pb = mean square of the causal 4th-order Butterworth 13-30 Hz band-passed device signal over the step, divided
+  by the patient's no-stimulation baseline of the same quantity. Baseline: reset runs 1 s burn-in (not recorded)
+  + 2 s no-stimulation calibration through the device layer (mean of the 20 step powers). This refines the
+  Phase 5 plan's "10 s on a separate seed": same clinic-calibration idea, usable when parameters change every
+  episode (prior/posterior-randomized RL). Observation (13): log10 Pb of the last 10 steps (clipped +-3),
+  aperiodic exponent and offset (offset minus calibration offset) from a Hann periodogram of the last 1 s,
+  least-squares log-log fit over 1-100 Hz excluding 13-30 and 45-55 Hz (fixed-mode aperiodic model of Phase 3
+  without the FOOOF peak fit, which is too slow at 10 Hz x 512 envs), previous action; optional 20-number
+  posterior summary appended (Phase 6). Device layer: the locked components streamed per step (pink + white
+  noise drawn per episode with recording.pink_noise; line noise with random phase; artifact = artifact_amp x
+  sigma_ref x a after each pulse, pulses on the simulator grid). sigma_ref: spiking = locked 12.0; mean-field =
+  same definition (median SD of clean PD proxy), measured in 5.1 with JAX keys 9,000,000+. Seeds: episodes
+  9,000,100+ / 9,001,000+ / 9,002,000; numpy 1000-1003. Tests T1-T4 as in the script docstring.
+  Pavlides DBS-gain calibration (pre-specified in Phase 1) follows as step 5.1b, before any controller is trained.
