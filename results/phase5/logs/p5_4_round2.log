@@ -1,0 +1,15 @@
+PREREGISTRATION row 5.4: | 5.4 | Continuous DBS suppresses beta; threshold aDBS uses less energy with beta reduction within 10 points of continuous DBS [D] |
+controllers: {"none": {"controller": "continuous", "A": 0.0}, "continuous": {"controller": "continuous", "A": 0.15}, "single": {"controller": "single", "p_hi": 10, "A": 0.15}, "dual": {"controller": "dual", "p_lo": 5, "p_hi": 15, "rho": 0.05, "cap": 0.25}, "pi": {"controller": "pi", "p_hi": 10, "kp": 1.0, "ki": 2.0, "cap": 0.25}}
+  batch 1/3 done, 4.0 min
+  batch 2/3 done, 8.0 min
+  batch 3/3 done, 12.1 min
+5 conditions x 50 dev patients x 5 episodes x 30 s; failed 0
+  none        beta reduction    0.0%  energy 0.0000 (x0.00 of continuous)  return   -304.4  bursts>400ms 0.01  |da| 0.000
+  continuous  beta reduction   50.9%  energy 0.0225 (x1.00 of continuous)  return   -155.3  bursts>400ms 0.00  |da| 0.000
+  single      beta reduction   30.4%  energy 0.0101 (x0.45 of continuous)  return   -217.9  bursts>400ms 0.00  |da| 0.034
+  dual        beta reduction   31.4%  energy 0.0196 (x0.87 of continuous)  return   -214.4  bursts>400ms 0.00  |da| 0.030
+  pi          beta reduction   31.0%  energy 0.0239 (x1.06 of continuous)  return   -219.7  bursts>400ms 0.00  |da| 0.048
+C1 continuous suppresses beta: median 50.9%, p 8.9e-16 -> PASS
+C2 single: median energy 0.0101 vs continuous 0.0225 (less: True; Wilcoxon p 3.8e-10); reduction 30.4%, 20.5 points below continuous (<= 10: False) -> FAIL
+C2 dual: median energy 0.0196 vs continuous 0.0225 (less: True; Wilcoxon p 0.0012); reduction 31.4%, 19.6 points below continuous (<= 10: False) -> FAIL
+STEP 5.4 (round 2, PREREGISTRATION row) FAIL
