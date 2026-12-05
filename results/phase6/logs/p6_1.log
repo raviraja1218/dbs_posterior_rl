@@ -1,0 +1,69 @@
+PREREGISTRATION Sec. 6:
+## 6. RL
+Algorithm: TD3 implemented in PyTorch, 2-3 layer MLP, 256 units. SAC only if TD3 fails the
+step 6.1 pilot; the choice is made on the mean-field environment and recorded [D].
+3 seeds per policy. Checkpoint every 15-30 min; final checkpoint = highest mean return over the
+50 dev patients x 5 episodes [D] (step 6.5). Hyperparameters tuned only on the mean-field environment.
+  run 1/48 (setting 0, seed 2000): final eval -51.8, 7.4 min; total 8 min
+PREREGISTRATION Sec. 6:
+## 6. RL
+Algorithm: TD3 implemented in PyTorch, 2-3 layer MLP, 256 units. SAC only if TD3 fails the
+step 6.1 pilot; the choice is made on the mean-field environment and recorded [D].
+3 seeds per policy. Checkpoint every 15-30 min; final checkpoint = highest mean return over the
+50 dev patients x 5 episodes [D] (step 6.5). Hyperparameters tuned only on the mean-field environment.
+  run 1/48 (setting 0, seed 2000): final eval -51.8, 7.4 min; total 0 min
+  run 2/48 (setting 0, seed 2001): final eval -51.8, 5.0 min; total 5 min
+  run 3/48 (setting 0, seed 2002): final eval -52.1, 5.0 min; total 10 min
+  run 4/48 (setting 1, seed 2000): final eval -52.1, 7.9 min; total 18 min
+  run 5/48 (setting 1, seed 2001): final eval -52.1, 8.0 min; total 26 min
+  run 6/48 (setting 1, seed 2002): final eval -51.7, 8.0 min; total 35 min
+  run 7/48 (setting 2, seed 2000): final eval -52.1, 5.6 min; total 40 min
+  run 8/48 (setting 2, seed 2001): final eval -51.9, 7.0 min; total 47 min
+  run 9/48 (setting 2, seed 2002): final eval -52.2, 8.3 min; total 56 min
+  run 10/48 (setting 3, seed 2000): final eval -52.4, 13.9 min; total 70 min
+  run 11/48 (setting 3, seed 2001): final eval -52.0, 14.0 min; total 84 min
+  run 12/48 (setting 3, seed 2002): final eval -52.3, 12.3 min; total 97 min
+  run 13/48 (setting 4, seed 2000): final eval -52.2, 5.1 min; total 102 min
+  run 14/48 (setting 4, seed 2001): final eval -52.5, 5.2 min; total 107 min
+  run 15/48 (setting 4, seed 2002): final eval -51.9, 5.1 min; total 112 min
+  run 16/48 (setting 5, seed 2000): final eval -52.4, 8.0 min; total 121 min
+  run 17/48 (setting 5, seed 2001): final eval -52.0, 8.0 min; total 129 min
+  run 18/48 (setting 5, seed 2002): final eval -51.6, 8.1 min; total 137 min
+  run 19/48 (setting 6, seed 2000): final eval -52.1, 5.7 min; total 143 min
+  run 20/48 (setting 6, seed 2001): final eval -52.2, 5.7 min; total 149 min
+  run 21/48 (setting 6, seed 2002): final eval -51.5, 5.6 min; total 154 min
+  run 22/48 (setting 7, seed 2000): final eval -51.6, 9.1 min; total 163 min
+  run 23/48 (setting 7, seed 2001): final eval -52.0, 9.1 min; total 173 min
+  run 24/48 (setting 7, seed 2002): final eval -52.1, 9.9 min; total 183 min
+  run 25/48 (setting 8, seed 2000): final eval -51.7, 5.5 min; total 188 min
+  run 26/48 (setting 8, seed 2001): final eval -51.9, 5.1 min; total 194 min
+  run 27/48 (setting 8, seed 2002): final eval -52.3, 5.0 min; total 199 min
+  run 28/48 (setting 9, seed 2000): final eval -52.1, 8.0 min; total 207 min
+  run 29/48 (setting 9, seed 2001): final eval -51.8, 7.9 min; total 215 min
+  run 30/48 (setting 9, seed 2002): final eval -51.4, 8.0 min; total 223 min
+  run 31/48 (setting 10, seed 2000): final eval -51.8, 5.7 min; total 229 min
+  run 32/48 (setting 10, seed 2001): final eval -51.8, 5.7 min; total 235 min
+  run 33/48 (setting 10, seed 2002): final eval -51.8, 5.7 min; total 241 min
+  run 34/48 (setting 11, seed 2000): final eval -52.0, 9.1 min; total 250 min
+  run 35/48 (setting 11, seed 2001): final eval -51.9, 9.1 min; total 259 min
+  run 36/48 (setting 11, seed 2002): final eval -52.2, 9.0 min; total 268 min
+  run 37/48 (setting 12, seed 2000): final eval -51.8, 5.1 min; total 273 min
+  run 38/48 (setting 12, seed 2001): final eval -51.8, 5.0 min; total 278 min
+  run 39/48 (setting 12, seed 2002): final eval -52.0, 5.0 min; total 284 min
+  run 40/48 (setting 13, seed 2000): final eval -51.8, 8.0 min; total 292 min
+  run 41/48 (setting 13, seed 2001): final eval -51.5, 8.0 min; total 300 min
+  run 42/48 (setting 13, seed 2002): final eval -51.8, 7.9 min; total 308 min
+  run 43/48 (setting 14, seed 2000): final eval -51.6, 5.6 min; total 314 min
+  run 44/48 (setting 14, seed 2001): final eval -52.0, 5.7 min; total 319 min
+  run 45/48 (setting 14, seed 2002): final eval -52.0, 5.7 min; total 325 min
+  run 46/48 (setting 15, seed 2000): final eval -52.0, 9.0 min; total 334 min
+  run 47/48 (setting 15, seed 2001): final eval -52.0, 9.1 min; total 344 min
+  run 48/48 (setting 15, seed 2002): final eval -51.7, 9.1 min; total 353 min
+references on the evaluation episodes: random -79.0, continuous 0.15 -102.5
+  setting 8 {'lr': 0.001, 'expl': 0.1, 'hidden': (256, 256), 'utd': 0.125}: mean plateau return -51.8; plateaus [True, True, True]
+  setting 13 {'lr': 0.001, 'expl': 0.2, 'hidden': (256, 256), 'utd': 0.25}: mean plateau return -51.8; plateaus [True, True, True]
+  setting 15 {'lr': 0.001, 'expl': 0.2, 'hidden': (256, 256, 256), 'utd': 0.25}: mean plateau return -51.9; plateaus [True, True, True]
+  setting 14 {'lr': 0.001, 'expl': 0.2, 'hidden': (256, 256, 256), 'utd': 0.125}: mean plateau return -51.9; plateaus [True, True, True]
+  setting 0 {'lr': 0.0003, 'expl': 0.1, 'hidden': (256, 256), 'utd': 0.125}: mean plateau return -51.9; plateaus [True, True, True]
+chosen setting 8: {'lr': 0.001, 'expl': 0.1, 'hidden': (256, 256), 'utd': 0.125}; seeds plateau [True, True, True], plateau returns [-51.7, -51.8, -51.9], rises True; plateau point 20,224 transitions -> spiking budget 250,000
+STEP 6.1 PASS
