@@ -749,3 +749,18 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   unit test added). Same patients, network seeds (9,700,000 + 3*patient + episode), 3 x 30 s; episode seeds
   9,810,000 + batch; batches of 512 per subprocess. Selection rule unchanged, over rounds 1 + 2 together. No further
   round: a continuous optimum at 0.05 is recorded as "optimum at the lowest tested amplitude".
+- Step 5.3 round 2 result (results/phase5/logs/p5_3_round2.log): PASS. Rounds 1+2: 114 settings x 50 dev patients
+  x 3 x 30 s, 0 failed, no retries. Continuous amplitude curve (A: mean Pb, energy): 0.05 0.982/0.002; 0.10 0.730/
+  0.010; 0.15 0.515/0.022; 0.20 0.510/0.040; 0.25 0.505/0.062; 0.50 0.503/0.250; 0.75 0.518/0.562; 1.00 0.510/1.000
+  -> beta suppression saturates at ~15 % amplitude. Chosen (configs/phase5_baselines.yaml): continuous A 0.15 (round
+  2; interior); single p_hi 50, A 0.25 (round 2; Pb 0.822, energy 0.016); dual (25,50), rho 0.1 (round 1; Pb 0.770,
+  energy 0.031); PI p_hi 50, Kp 1, Ki 2, cap 0.25 (round 2; Pb 0.829, energy 0.013).
+- Step 5.4 definitions (scripts/p5_4_sanity.py, written before the run): no stimulation + the 4 tuned controllers on
+  all 50 dev patients, 5 episodes x 30 s, NEW seeds (networks 9,900,000 + 5*patient + episode, same for all
+  controllers -> paired; episode seeds 9,910,000 + batch); batches of 512 per subprocess. Per patient (mean over 5
+  episodes): beta reduction = 1 - mean Pb(controller)/mean Pb(none); energy (a/A_max)^2 and relative to continuous;
+  return; |delta a|; safety-limit hits; fraction of bursts > 400 ms (runs of steps with Pb above the patient's
+  75th percentile of its no-stimulation episodes). B1: continuous median reduction > 0 and paired Wilcoxon
+  (Pb continuous < none) one-sided p < 0.05. B2 for EACH of single and dual: energy < continuous (paired Wilcoxon
+  one-sided p < 0.05) AND median reduction >= 0.8 x continuous median reduction. PASS = B1 and B2 for both; PI
+  reported, not judged. Fig 4 = traces of the first dev patient, episode 1.
