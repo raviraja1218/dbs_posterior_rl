@@ -6,8 +6,9 @@ relative to the patient's own no-stimulation calibration (percentiles of the smo
 thresholds are set in the clinic. Actions are fractions of A_max (300 uA/cm2), 130 Hz fixed.
   0 continuous     a = A_c                                                   (continuous 130 Hz DBS)
   1 single         a = A_on if s > theta(p_hi) else 0                        (Little et al. 2013)
-  2 dual           a += rho if s > theta(p_hi); a -= rho if s < theta(p_lo); a in [0, 1]   (Velisar et al. 2019)
-  3 PI             e = s - theta(p_hi); I += e * 0.1 s (anti-windup: Ki*I in [0, 1]); a = clip(Kp e + Ki I, 0, 1)
+  2 dual           a += rho if s > theta(p_hi); a -= rho if s < theta(p_lo); a in [0, cap]   (Velisar et al. 2019)
+  3 PI             e = s - theta(p_hi); I += e * 0.1 s (anti-windup: Ki*I in [0, cap]); a = clip(Kp e + Ki I, 0, cap)
+  cap (amplitude ceiling for dual and PI) defaults to 1 (= A_max).
 """
 from __future__ import annotations
 
@@ -28,6 +29,7 @@ class BaselineBank:
         self.kind = np.array([KIND[s["controller"]] for s in settings])
         self.A, self.p_lo, self.p_hi = g("A", 1.0), g("p_lo", 50), g("p_hi", 75)
         self.rho, self.kp, self.ki = g("rho", 0.1), g("kp", 1.0), g("ki", 1.0)
+        self.cap = g("cap", 1.0)
 
     def reset(self, env):
         cs = _smooth_series(env.cal_pb)
@@ -39,10 +41,10 @@ class BaselineBank:
         s = env.pb_hist[:, -SMOOTH:].mean(1); k = self.kind
         a = np.where(k == 0, self.A, 0.0)
         a = np.where(k == 1, np.where(s > self.th_hi, self.A, 0.0), a)
-        dual = np.clip(self.a + self.rho * ((s > self.th_hi).astype(float) - (s < self.th_lo).astype(float)), 0, 1)
+        dual = np.clip(self.a + self.rho * ((s > self.th_hi).astype(float) - (s < self.th_lo).astype(float)), 0, self.cap)
         a = np.where(k == 2, dual, a)
         e = s - self.th_hi
-        self.I = np.where(k == 3, np.clip(self.I + e * 0.1, 0.0, 1.0 / np.maximum(self.ki, 1e-9)), self.I)
-        a = np.where(k == 3, np.clip(self.kp * e + self.ki * self.I, 0, 1), a)
+        self.I = np.where(k == 3, np.clip(self.I + e * 0.1, 0.0, self.cap / np.maximum(self.ki, 1e-9)), self.I)
+        a = np.where(k == 3, np.clip(self.kp * e + self.ki * self.I, 0, self.cap), a)
         self.a = a
         return a
