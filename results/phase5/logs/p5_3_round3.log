@@ -1,0 +1,33 @@
+  batch 1/22 done, 3.9 min
+  batch 2/22 done, 7.9 min
+  batch 3/22 done, 11.9 min
+  batch 4/22 done, 15.8 min
+  batch 5/22 done, 19.8 min
+  batch 6/22 done, 23.8 min
+  batch 7/22 done, 27.8 min
+  batch 8/22 done, 31.7 min
+  batch 9/22 done, 35.6 min
+  batch 10/22 done, 39.6 min
+  batch 11/22 done, 43.5 min
+  batch 12/22 done, 47.4 min
+  batch 13/22 done, 51.4 min
+  batch 14/22 done, 55.4 min
+  batch 15/22 done, 59.4 min
+  batch 16/22 done, 63.4 min
+  batch 17/22 done, 67.4 min
+  batch 18/22 done, 71.4 min
+  batch 19/22 done, 75.4 min
+  batch 20/22 done, 79.4 min
+  batch 21/22 done, 83.4 min
+  batch 22/22 done, 87.4 min
+rounds 1 + 2 + 3: 186 settings x 50 dev patients x 3 episodes; failed episodes 0; retries none
+continuous amplitude curve (A fraction: mean return, mean Pb, energy): 0.05: -295.1, 0.982, 0.002; 0.10: -220.6, 0.730, 0.010; 0.15: -157.9, 0.515, 0.022; 0.20: -158.9, 0.510, 0.040; 0.25: -160.8, 0.505, 0.062; 0.50: -188.5, 0.503, 0.250; 0.75: -239.8, 0.518, 0.562; 1.00: -303.2, 0.510, 1.000
+  continuous  chosen (round 2) {"A": 0.15}: mean return -157.94, mean Pb 0.515, energy 0.022
+  single      chosen (round 3) {"p_hi": 10, "A": 0.15}: mean return -216.30, mean Pb 0.712, energy 0.011
+  dual        chosen (round 3) {"p_lo": 5, "p_hi": 15, "rho": 0.05, "cap": 0.25}: mean return -215.55, mean Pb 0.706, energy 0.020
+  pi          chosen (round 3) {"p_hi": 10, "kp": 1.0, "ki": 2.0, "cap": 0.25}: mean return -216.12, mean Pb 0.704, energy 0.024
+continuous optimum at the lowest tested amplitude: False
+  single: chosen threshold p_hi 10 (lowest tested 10; at edge: True)
+  dual: chosen threshold p_hi 15 (lowest tested 15; at edge: True)
+  pi: chosen threshold p_hi 10 (lowest tested 10; at edge: True)
+STEP 5.3 PASS

@@ -1,12 +1,13 @@
 {
- "n_settings": 114,
+ "n_settings": 186,
  "round1": 46,
  "round2": 68,
+ "round3": 72,
  "n_patients": 50,
  "episodes_per_patient": 3,
  "episode_steps": 300,
  "failed_episodes": 0,
- "batch_retries_round2": {},
+ "batch_retries_round3": {},
  "chosen": {
   "continuous": {
    "setting": 48,
@@ -18,37 +19,38 @@
    "mean_pb": 0.5151654252521793
   },
   "single": {
-   "setting": 51,
-   "round": 2,
+   "setting": 114,
+   "round": 3,
    "controller": "single",
-   "p_hi": 50,
-   "A": 0.25,
-   "score_mean_return": -250.45317197068968,
-   "mean_energy": 0.016491666666666665,
-   "mean_pb": 0.8219380732356321
+   "p_hi": 10,
+   "A": 0.15,
+   "score_mean_return": -216.29889590446365,
+   "mean_energy": 0.01057049999999999,
+   "mean_pb": 0.7122550696815455
   },
   "dual": {
-   "setting": 20,
-   "round": 1,
+   "setting": 127,
+   "round": 3,
    "controller": "dual",
-   "p_lo": 25,
-   "p_hi": 50,
-   "rho": 0.1,
-   "score_mean_return": -237.0065540772973,
-   "mean_energy": 0.030585333333333294,
-   "mean_pb": 0.7704951802576577
+   "p_lo": 5,
+   "p_hi": 15,
+   "rho": 0.05,
+   "cap": 0.25,
+   "score_mean_return": -215.55470363408534,
+   "mean_energy": 0.019656944444444432,
+   "mean_pb": 0.7057064287802846
   },
   "pi": {
-   "setting": 97,
-   "round": 2,
+   "setting": 157,
+   "round": 3,
    "controller": "pi",
-   "p_hi": 50,
+   "p_hi": 10,
    "kp": 1.0,
    "ki": 2.0,
    "cap": 0.25,
-   "score_mean_return": -251.8860039514034,
-   "mean_energy": 0.01272560499836713,
-   "mean_pb": 0.8294867930204216
+   "score_mean_return": -216.1160343550981,
+   "mean_energy": 0.023588522804878553,
+   "mean_pb": 0.7038473485666056
   }
  },
  "continuous_amplitude_curve": [
@@ -104,15 +106,15 @@
  "continuous_optimum_at_lowest_tested_amplitude": false,
  "PASS": true,
  "provenance": {
-  "simulator_version": "1.1.0+988c25e5a7a5",
-  "git_hash": "988c25e5a7a545fdf7b050699e3f104619cd84b4",
+  "simulator_version": "1.1.0+76c81feb6e44",
+  "git_hash": "76c81feb6e44f4cedb41c063d6aecf156de9065d",
   "config_path": "configs/phase1_sim.yaml",
   "config_sha256": "c99c197226eeb9d81195acf97d58cb4053c1c03f9972b60126ac469e1c2f3e67",
   "seed": 9700000,
   "params": {},
-  "created_utc": "2026-12-05T12:04:28Z",
+  "created_utc": "2026-12-05T14:13:56Z",
   "python": "3.10.22",
   "jax": "0.6.2",
-  "step": "5.3 round 2"
+  "step": "5.3 round 3"
  }
 }
