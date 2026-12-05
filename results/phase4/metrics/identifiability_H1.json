@@ -1,0 +1,38 @@
+{
+ "threshold": 0.5,
+ "posterior": "raw",
+ "n_identifiable": 3,
+ "identifiable": [
+  "g_gpe_stn",
+  "I_gpe_app",
+  "noise_sd"
+ ],
+ "not_identifiable": [
+  "pd",
+  "g_stn_gpe",
+  "g_gpe_gpe",
+  "g_str_gpe",
+  "g_ctx_stn",
+  "g_gpi_th",
+  "I_stn_bias"
+ ],
+ "provenance": {
+  "simulator_version": "1.1.0+292948301451",
+  "git_hash": "2929483014510204a17f31846929f7a9d23f47b2",
+  "config_path": "configs/phase2_prior.yaml",
+  "config_sha256": "bb23b80b3836fa1a54759dbdf8d81d40b027703b4ae5f1125b31e537551b9db4",
+  "seed": 104,
+  "params": {},
+  "created_utc": "2026-12-05T03:41:44Z",
+  "python": "3.10.22",
+  "jax": "0.6.2",
+  "step": "4.4",
+  "threshold": 0.5,
+  "posterior": "raw",
+  "prereg_rows": [
+   "## 1. Features (decision for H1, steps 1.5, 3.1, 8.3)",
+   "- H1 Identifiability: from the six features, NPE gives calibrated posteriors (Sec. 4, step 3.5).",
+   "| 4.4 | Identifiable = shrinkage > 0.5 |"
+  ]
+ }
+}

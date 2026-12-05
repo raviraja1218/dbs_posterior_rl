@@ -1,0 +1,19 @@
+PREREGISTRATION rows for 4.4 / H1:
+    ## 1. Features (decision for H1, steps 1.5, 3.1, 8.3)
+    - H1 Identifiability: from the six features, NPE gives calibrated posteriors (Sec. 4, step 3.5).
+    | 4.4 | Identifiable = shrinkage > 0.5 |
+
+posterior used for the verdict: raw (plan, locked estimator); recalibrated = supplementary
+parameter        shrinkage [95% CI]      recal   mean z   H1     Phase 3 expectation
+g_gpe_stn       0.938 [0.933, 0.944]   0.965   -0.35   PASS   strong
+I_gpe_app       0.863 [0.843, 0.881]   0.929   -0.32   PASS   strong
+noise_sd        0.761 [0.736, 0.800]   0.940   +0.27   PASS   strong
+g_str_gpe       0.471 [0.424, 0.502]   0.810   -0.23   FAIL   -
+pd              0.446 [0.364, 0.545]   0.713   -0.62   FAIL   -
+g_ctx_stn       0.338 [0.301, 0.369]   0.762   -0.18   FAIL   -
+g_gpe_gpe       0.272 [0.236, 0.315]   0.796   +0.04   FAIL   -
+g_gpi_th        0.257 [0.208, 0.365]   0.767   +0.39   FAIL   -
+I_stn_bias      0.050 [0.036, 0.068]   0.392   +0.43   FAIL   weak
+g_stn_gpe       0.032 [0.015, 0.042]   0.696   +0.06   FAIL   weak
+identifiable: 3/10
+STEP 4.4 DONE (H1 recorded per parameter)
