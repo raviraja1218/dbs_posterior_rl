@@ -635,3 +635,9 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   F2 value ranges (means in [0,1], log-SD <= log 0.5, float32 torch batch builds); F3 seal hashes = sealing.txt.
 - Phase 4 gate (scripts/p4_gate_report.py): plan gate = all posteriors computed, H1 recorded, sealed checksum
   unchanged (+ forward checks). 4.3 recorded as FAIL; diagnosis and recalibration listed as descriptive/supplementary.
+- Phase 4 post-lock audit against the Execution Plan: the plan's second Phase 4 forward check ("sample parameter
+  sets from 5 dev posteriors and run the simulator; must run without errors") has no separate entry in
+  results/phase4/metrics/forward_checks.json. It is satisfied by step 4.3, which simulated 2,500 posterior draws
+  from all 50 dev posteriors (61 s each) with 0 non-finite results (ppc.json n_nonfinite). It is repeated
+  formally as Phase 5 forward check 2 (spiking environment driven by 5 dev patients' posterior samples).
+  Locked Phase 4 files are not edited.
