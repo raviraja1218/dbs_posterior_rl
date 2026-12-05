@@ -764,3 +764,18 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   (Pb continuous < none) one-sided p < 0.05. B2 for EACH of single and dual: energy < continuous (paired Wilcoxon
   one-sided p < 0.05) AND median reduction >= 0.8 x continuous median reduction. PASS = B1 and B2 for both; PI
   reported, not judged. Fig 4 = traces of the first dev patient, episode 1.
+- Step 5.4 result (results/phase5/logs/p5_4_FAIL.log): FAIL, kept on record. Continuous (A 0.15) median beta
+  reduction 50.9% (p 8.9e-16); single 19.6% (energy x0.70); dual 24.4% (energy x1.27); PI 17.9% (x0.54).
+  CRITERION ERROR (as in step 3.5): the script judged "comparable" by its own rule (>= 0.8 x continuous). The
+  PREREGISTRATION row 5.4 reads "Continuous DBS suppresses beta; threshold aDBS uses less energy with beta
+  reduction within 10 points of continuous DBS [D]". Re-judged under the row from the saved runs (no rerun) by
+  scripts/p5_4b_diagnose.py Part A: single 31.3 points below -> FAIL; dual more energy and 26.5 points below ->
+  FAIL. Verdict unchanged: 5.4 FAIL. Lesson: print every PREREGISTRATION row of a phase before writing its scripts.
+- Step 5.4 diagnosis (scripts/p5_4b_diagnose.py Part B, written before it runs; plan order: thresholds, beta
+  normalization, amplitude mapping, grid range; reward and controllers unchanged): 50 dev patients x 3 episodes x
+  3 protocols (none; 2 s on / 2 s off at A 0.15; continuous A 0.15), 30 s, networks 9,950,000 + 3*patient + ep,
+  episode seed 9,960,000. Measures: duty cycles; clean-LFP vs device beta reduction; device noise floor (device
+  layer alone / device baseline); event-related Pb around switch-off / switch-on. Rules: M1 memoryless if Pb
+  recovers 63 % within <= 2 steps (200 ms) after switch-off; M2 floor-limited if noise floor >= 0.3. If M1: the
+  5.4 FAIL is a property of the locked simulator, reported as a model finding; no locked phase is changed (plan,
+  Phase 4 rule on model-mismatch findings). If not M1: controllers inspected further before anything else.
