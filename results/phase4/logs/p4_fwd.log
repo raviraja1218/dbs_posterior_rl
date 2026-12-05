@@ -1,0 +1,4 @@
+F1 RL input format (400 x 20, order, finite, csv = npz, complete): PASS  {'length_20': True, 'finite': True, 'csv_equals_npz': True, 'keys_complete_in_cohort_order': True, 'n_dev': 50, 'n_test': 150, 'disjoint': True, 'PASS': True}
+F2 value ranges (means in [0,1], log-SD <= log 0.5, torch batch): PASS  log-SD range [-3.14, -1.20]
+F3 seal unchanged (2 files): PASS
+PHASE 4 FORWARD CHECKS PASS
