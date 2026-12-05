@@ -1,0 +1,21 @@
+PREREGISTRATION row 5.3: (none found)
+  batch 1/14 done, 3.9 min
+  batch 2/14 done, 7.9 min
+  batch 3/14 done, 11.9 min
+  batch 4/14 done, 15.9 min
+  batch 5/14 done, 19.9 min
+  batch 6/14 done, 23.9 min
+  batch 7/14 done, 27.8 min
+  batch 8/14 done, 31.8 min
+  batch 9/14 done, 35.7 min
+  batch 10/14 done, 39.7 min
+  batch 11/14 done, 43.6 min
+  batch 12/14 done, 47.5 min
+  batch 13/14 done, 51.5 min
+  batch 14/14 done, 55.4 min
+46 settings x 50 dev patients x 3 episodes x 30 s; failed episodes 0; batches needing a retry: none
+  continuous  chosen {"A": 0.25}: mean return -160.80, mean Pb 0.505, energy 0.062
+  single      chosen {"p_hi": 50, "A": 0.5}: mean return -256.01, mean Pb 0.814, energy 0.061
+  dual        chosen {"p_lo": 25, "p_hi": 50, "rho": 0.1}: mean return -237.01, mean Pb 0.770, energy 0.031
+  pi          chosen {"p_hi": 50, "kp": 1.0, "ki": 2.0}: mean return -256.13, mean Pb 0.828, energy 0.039
+STEP 5.3 PASS
