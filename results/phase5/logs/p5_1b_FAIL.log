@@ -1,0 +1,78 @@
+PREREGISTRATION rows mentioning Pavlides/H4:
+    - H4 Robustness: drop = return in spiking world - return in fitted mean-field world, per test patient.
+    H4 holds if posterior-conditioned RL has a smaller drop than nominal RL (paired Wilcoxon, alpha 0.05).
+  stage fits ...
+The `fooof` package is being deprecated and replaced by the `specparam` (spectral parameterization) package.
+This version of `fooof` (1.1) is fully functional, but will not be further updated.
+New projects are recommended to update to using `specparam` (see Changelog for details).
+  from fooof import FOOOF
+PREREGISTRATION rows mentioning Pavlides/H4:
+    - H4 Robustness: drop = return in spiking world - return in fitted mean-field world, per test patient.
+    H4 holds if posterior-conditioned RL has a smaller drop than nominal RL (paired Wilcoxon, alpha 0.05).
+  stage fits ...
+The `fooof` package is being deprecated and replaced by the `specparam` (spectral parameterization) package.
+This version of `fooof` (1.1) is fully functional, but will not be further updated.
+New projects are recommended to update to using `specparam` (see Changelog for details).
+  from fooof import FOOOF
+    fit 1/50 P000: max normalised error inf (within tolerance False), 273 s
+    fit 2/50 P001: max normalised error 1.82 (within tolerance False), 306 s
+    fit 3/50 P002: max normalised error 0.78 (within tolerance True), 303 s
+    fit 4/50 P004: max normalised error 0.67 (within tolerance True), 298 s
+    fit 5/50 P007: max normalised error 0.82 (within tolerance True), 293 s
+    fit 6/50 P020: max normalised error 0.55 (within tolerance True), 306 s
+    fit 7/50 P021: max normalised error 0.64 (within tolerance True), 291 s
+    fit 8/50 P023: max normalised error 1.45 (within tolerance False), 291 s
+    fit 9/50 P025: max normalised error 0.85 (within tolerance True), 302 s
+    fit 10/50 P029: max normalised error 0.44 (within tolerance True), 313 s
+    fit 11/50 P030: max normalised error 0.86 (within tolerance True), 293 s
+    fit 12/50 P038: max normalised error inf (within tolerance False), 287 s
+    fit 13/50 P045: max normalised error 0.71 (within tolerance True), 306 s
+    fit 14/50 P047: max normalised error 4.16 (within tolerance False), 306 s
+    fit 15/50 P051: max normalised error 1.66 (within tolerance False), 305 s
+    fit 16/50 P054: max normalised error 1.25 (within tolerance False), 295 s
+    fit 17/50 P057: max normalised error 4.45 (within tolerance False), 282 s
+    fit 18/50 P061: max normalised error 0.48 (within tolerance True), 305 s
+    fit 19/50 P064: max normalised error 2.79 (within tolerance False), 323 s
+    fit 20/50 P072: max normalised error 0.89 (within tolerance True), 290 s
+    fit 21/50 P075: max normalised error 2.09 (within tolerance False), 314 s
+    fit 22/50 P080: max normalised error 1.03 (within tolerance False), 299 s
+    fit 23/50 P081: max normalised error 0.36 (within tolerance True), 309 s
+    fit 24/50 P098: max normalised error 0.76 (within tolerance True), 286 s
+    fit 25/50 P102: max normalised error 0.74 (within tolerance True), 292 s
+    fit 26/50 P107: max normalised error 1.03 (within tolerance False), 288 s
+    fit 27/50 P113: max normalised error 0.71 (within tolerance True), 292 s
+    fit 28/50 P114: max normalised error 0.89 (within tolerance True), 285 s
+    fit 29/50 P116: max normalised error 1.82 (within tolerance False), 303 s
+    fit 30/50 P120: max normalised error 0.84 (within tolerance True), 292 s
+    fit 31/50 P126: max normalised error 1.57 (within tolerance False), 301 s
+    fit 32/50 P127: max normalised error 0.85 (within tolerance True), 283 s
+    fit 33/50 P129: max normalised error 1.60 (within tolerance False), 304 s
+    fit 34/50 P131: max normalised error 0.40 (within tolerance True), 294 s
+    fit 35/50 P133: max normalised error 2.13 (within tolerance False), 291 s
+    fit 36/50 P134: max normalised error 0.81 (within tolerance True), 300 s
+    fit 37/50 P138: max normalised error 7.43 (within tolerance False), 273 s
+    fit 38/50 P141: max normalised error 0.98 (within tolerance True), 290 s
+    fit 39/50 P146: max normalised error 1.57 (within tolerance False), 280 s
+    fit 40/50 P153: max normalised error 2.84 (within tolerance False), 286 s
+    fit 41/50 P159: max normalised error 1.27 (within tolerance False), 306 s
+    fit 42/50 P160: max normalised error 0.42 (within tolerance True), 295 s
+    fit 43/50 P165: max normalised error 0.64 (within tolerance True), 301 s
+    fit 44/50 P167: max normalised error 0.62 (within tolerance True), 320 s
+    fit 45/50 P169: max normalised error 1.11 (within tolerance False), 288 s
+    fit 46/50 P173: max normalised error 0.83 (within tolerance True), 284 s
+    fit 47/50 P175: max normalised error 1.05 (within tolerance False), 325 s
+    fit 48/50 P184: max normalised error 0.84 (within tolerance True), 294 s
+    fit 49/50 P187: max normalised error 5.65 (within tolerance False), 277 s
+    fit 50/50 P197: max normalised error 4.07 (within tolerance False), 281 s
+  stage fits done, 246.8 min
+  stage spiking_none ...
+  stage spiking_none done, 248.8 min
+  stage spiking_dbs ...
+  stage spiking_dbs done, 250.8 min
+  stage pavlides ...
+  stage pavlides done, 251.1 min
+fits: 50/50 complete, finite on all fresh draws False; within tolerance (max error <= 1): 26/50
+spiking 130 Hz beta reduction, median over dev patients: 58.0% (IQR 51.5-64.1%)
+Pavlides gain g* = 0.792 (grid index 2/20): median reduction 63.6% (difference 5.7 points)
+C1 fits complete False; C2 interior True; C3 within 5 points False
+STEP 5.1b FAIL

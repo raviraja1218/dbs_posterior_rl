@@ -690,3 +690,14 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   |median Pavlides reduction - median spiking reduction| (ties -> smaller gain). Criteria: C1 all fits complete
   with finite fresh errors; C2 g* not at a grid edge; C3 |median difference| <= 0.05. Descriptive: fits within
   tolerance (max normalised error <= 1). Output: configs/phase5_pavlides_dbs.yaml (frozen at the Phase 5 lock).
+- Step 5.1b result (results/phase5/logs/p5_1b_FAIL.log): FAIL, kept on record. Fits 50/50 ran; 2 with non-finite
+  fresh error (P000, P038) -> C1 False; 26/50 within tolerance (descriptive). Spiking 130 Hz median beta reduction
+  58.0% (IQR 51.5-64.1%). Coarse g* = 0.792 (index 2): Pavlides median 63.6%, difference 5.7 points -> C3 False
+  (limit 5); C2 True. The config written by that run is superseded by the remedy below (or stays FAIL).
+- Step 5.1b remedy (scripts/p5_1b2_pavlides_refine.py, written before it runs; criteria unchanged):
+  R1 a fit with any non-finite fresh error is a fit failure, listed with its cause (target without a beta peak ->
+  norm_err undefined by construction; else a model candidate failing on a fresh draw) and excluded from the
+  calibration set for both the spiking and the Pavlides medians (Phase 1 pre-spec: "fit failures are listed").
+  R2 the coarse grid (12 % steps) is too coarse where the curve is steep: on the R1 set, recompute the coarse best
+  index k, then search 41 log-spaced gains between GRID[k-1] and GRID[k+1] (21 s, same measure, JAX key 9,600,001,
+  no-DBS powers reused); g* = argmin |median difference|; C2/C3 judged as before. The original C1 FAIL stays.
