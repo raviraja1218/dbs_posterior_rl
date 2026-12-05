@@ -626,3 +626,12 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   compared with sealing.txt before and after (sha256 + file mode). Summary = 10 unit-space posterior means then
   10 log-SDs in PARAM_NAMES order (length 20) for 200 patients x OFF/ON; dev from step 4.1 unchanged.
   Recalibrated summaries written separately as supplementary. Forward check: length 20, finite, order, complete.
+- Step 4.5 result (results/phase4/logs/p4_5_test.log): PASS. 150 test patients x OFF/ON x 1,000 samples, 0 invalid;
+  400 summary vectors (length 20, finite, PARAM_NAMES order, complete); sealed files unchanged (sha256 + mode).
+  Median test OFF posterior SD (unit): narrowest g_gpe_stn 0.070, I_gpe_app 0.107, noise_sd 0.140; widest
+  g_stn_gpe 0.284, I_stn_bias 0.281 (consistent with H1).
+- Phase 4 forward checks (scripts/p4_fwd_checks.py, written before they run): F1 RL input format (400 x 20, cols =
+  means then log-SDs in PARAM_NAMES order, finite, CSV = NPZ, complete keys in cohort order, dev/test disjoint);
+  F2 value ranges (means in [0,1], log-SD <= log 0.5, float32 torch batch builds); F3 seal hashes = sealing.txt.
+- Phase 4 gate (scripts/p4_gate_report.py): plan gate = all posteriors computed, H1 recorded, sealed checksum
+  unchanged (+ forward checks). 4.3 recorded as FAIL; diagnosis and recalibration listed as descriptive/supplementary.
