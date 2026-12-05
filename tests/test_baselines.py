@@ -43,3 +43,12 @@ def test_pi_increases_with_error_and_is_clipped():
     assert a[1] > a[0] and max(a) <= 1.0 and a[-1] == 1.0
     env.pb_hist[:] = 0.0
     assert bank.act(env)[0] < a[-1]
+
+
+def test_cap_limits_dual_and_pi():
+    env = Stub(2)
+    bank = BaselineBank([{"controller": "dual", "p_lo": 25, "p_hi": 75, "rho": 0.3, "cap": 0.25},
+                         {"controller": "pi", "p_hi": 50, "kp": 2.0, "ki": 2.0, "cap": 0.1}])
+    bank.reset(env); env.pb_hist[:] = 5.0
+    a = np.array([bank.act(env) for _ in range(10)])
+    assert np.isclose(a[:, 0].max(), 0.25) and np.isclose(a[:, 1].max(), 0.1)

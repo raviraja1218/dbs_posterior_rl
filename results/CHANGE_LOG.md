@@ -737,3 +737,15 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   rule), batch size 512 (verified in 5.2; last batch padded with repeated jobs, results discarded, so one shape
   compiles), up to 3 attempts per batch, faulthandler on, results saved per batch (data/p5_baselines/), resumable.
   Retries are recorded in baseline_tuning.json.
+- Step 5.3 round 1 result (results/phase5/logs/p5_3.log): PASS (46 settings x 50 dev patients x 3 x 30 s, 0 failed,
+  no retries). Chosen: continuous A 0.25 (Pb 0.505, energy 0.062); single p_hi 50, A 0.5 (Pb 0.814, energy 0.061);
+  dual (25,50), rho 0.1 (Pb 0.770, energy 0.031); PI p_hi 50, Kp 1, Ki 2 (Pb 0.828, energy 0.039).
+  The continuous optimum lies at the LOWEST edge of its grid (beta suppression already saturated at 25 % amplitude),
+  so the search did not bracket the optimum; adaptive controllers could not use amplitudes below 0.5.
+- Step 5.3 round 2 (scripts/p5_3b_baselines_ext.py; decided AFTER seeing round 1, before it runs; direction is
+  conservative for H2 because it can only strengthen the baselines): amplitude ranges extended to the same low
+  values for all four controllers: continuous A {0.05,0.1,0.15,0.2}; single p_hi {50,60,70,75,80} x A_on {0.1,0.25};
+  dual and PI: every round-1 setting x amplitude ceiling cap {0.1,0.25} (new 'cap' parameter, default 1 = A_max;
+  unit test added). Same patients, network seeds (9,700,000 + 3*patient + episode), 3 x 30 s; episode seeds
+  9,810,000 + batch; batches of 512 per subprocess. Selection rule unchanged, over rounds 1 + 2 together. No further
+  round: a continuous optimum at 0.05 is recorded as "optimum at the lowest tested amplitude".
