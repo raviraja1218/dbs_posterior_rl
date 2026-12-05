@@ -713,3 +713,9 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   patients of the per-patient mean return (sum of rewards, lambda 0.5, mu 0.1); choice per controller = highest
   score, ties -> lower energy. env_core.reset now also stores cal_pb (calibration Pb series; additive, no
   behaviour change; tests rerun).
+- Step 5.1b remedy result (results/phase5/logs/p5_1b_remedy.log): PASS. R1: 2 fit failures (P000, P038; target
+  without a beta peak, norm_err undefined) listed and excluded -> calibration set 48 dev patients; spiking median
+  130 Hz beta reduction 58.0%. R2: coarse best 0.792 (difference 7.0 points on the R1 set); refined search 41 gains
+  in [0.629, 0.998] -> g* = 0.7396, Pavlides median 57.2% (difference 0.7 points <= 5); C2 interior. Pavlides DBS
+  gain frozen in configs/phase5_pavlides_dbs.yaml. Original C1 FAIL stays on record. Phase 7 H4: the same fit
+  procedure applies to test patients; patients whose target has no beta peak are listed as fit failures.
