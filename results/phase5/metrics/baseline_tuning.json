@@ -1,31 +1,35 @@
 {
- "n_settings": 46,
+ "n_settings": 114,
+ "round1": 46,
+ "round2": 68,
  "n_patients": 50,
- "batch_size": 512,
- "batch_retries": {},
  "episodes_per_patient": 3,
  "episode_steps": 300,
  "failed_episodes": 0,
+ "batch_retries_round2": {},
  "chosen": {
   "continuous": {
-   "setting": 0,
+   "setting": 48,
+   "round": 2,
    "controller": "continuous",
-   "A": 0.25,
-   "score_mean_return": -160.80367130151245,
-   "mean_energy": 0.0625,
-   "mean_pb": 0.5046789043383748
+   "A": 0.15,
+   "score_mean_return": -157.93962757565382,
+   "mean_energy": 0.022499999999999968,
+   "mean_pb": 0.5151654252521793
   },
   "single": {
-   "setting": 4,
+   "setting": 51,
+   "round": 2,
    "controller": "single",
    "p_hi": 50,
-   "A": 0.5,
-   "score_mean_return": -256.00959760494214,
-   "mean_energy": 0.06130555555555555,
-   "mean_pb": 0.813780325349807
+   "A": 0.25,
+   "score_mean_return": -250.45317197068968,
+   "mean_energy": 0.016491666666666665,
+   "mean_pb": 0.8219380732356321
   },
   "dual": {
    "setting": 20,
+   "round": 1,
    "controller": "dual",
    "p_lo": 25,
    "p_hi": 50,
@@ -35,27 +39,80 @@
    "mean_pb": 0.7704951802576577
   },
   "pi": {
-   "setting": 37,
+   "setting": 97,
+   "round": 2,
    "controller": "pi",
    "p_hi": 50,
    "kp": 1.0,
    "ki": 2.0,
-   "score_mean_return": -256.12557183055975,
-   "mean_energy": 0.03914605130291841,
-   "mean_pb": 0.8280830580492569
+   "cap": 0.25,
+   "score_mean_return": -251.8860039514034,
+   "mean_energy": 0.01272560499836713,
+   "mean_pb": 0.8294867930204216
   }
  },
+ "continuous_amplitude_curve": [
+  [
+   0.05,
+   -295.0581136675572,
+   0.982260378891857,
+   0.0024999999999999827
+  ],
+  [
+   0.1,
+   -220.6483179922659,
+   0.7304610599742198,
+   0.00999999999999993
+  ],
+  [
+   0.15,
+   -157.93962757565382,
+   0.5151654252521793,
+   0.022499999999999968
+  ],
+  [
+   0.2,
+   -158.88300069013917,
+   0.5095433356337973,
+   0.03999999999999972
+  ],
+  [
+   0.25,
+   -160.80367130151245,
+   0.5046789043383748,
+   0.0625
+  ],
+  [
+   0.5,
+   -188.46397130197133,
+   0.5030465710065711,
+   0.25
+  ],
+  [
+   0.75,
+   -239.7596745859815,
+   0.5176989152866049,
+   0.5625
+  ],
+  [
+   1.0,
+   -303.23299476782,
+   0.5104433158927333,
+   1.0
+  ]
+ ],
+ "continuous_optimum_at_lowest_tested_amplitude": false,
  "PASS": true,
  "provenance": {
-  "simulator_version": "1.1.0+3b3f776d988a",
-  "git_hash": "3b3f776d988a2bd9527618404774b147563634b3",
+  "simulator_version": "1.1.0+988c25e5a7a5",
+  "git_hash": "988c25e5a7a545fdf7b050699e3f104619cd84b4",
   "config_path": "configs/phase1_sim.yaml",
   "config_sha256": "c99c197226eeb9d81195acf97d58cb4053c1c03f9972b60126ac469e1c2f3e67",
   "seed": 9700000,
   "params": {},
-  "created_utc": "2026-12-05T10:30:35Z",
+  "created_utc": "2026-12-05T12:04:28Z",
   "python": "3.10.22",
   "jax": "0.6.2",
-  "step": "5.3"
+  "step": "5.3 round 2"
  }
 }

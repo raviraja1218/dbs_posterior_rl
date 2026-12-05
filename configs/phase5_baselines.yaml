@@ -1,26 +1,29 @@
 signal: s = mean of last 4 normalized beta values (400 ms); thresholds = percentiles
   of the patient's smoothed no-stimulation calibration series
 action_units: fraction of A_max = 300 uA/cm2, 130 Hz
-selection: highest mean dev return (lambda 0.5, mu 0.1; 50 dev patients x 3 x 30 s);
-  ties -> lower energy
+selection: highest mean dev return (lambda 0.5, mu 0.1; 50 dev patients x 3 x 30 s)
+  over rounds 1 + 2; ties -> lower energy
 controllers:
   continuous:
-    setting: 0
+    setting: 48
+    round: 2
     controller: continuous
-    A: 0.25
-    score_mean_return: -160.80367130151245
-    mean_energy: 0.0625
-    mean_pb: 0.5046789043383748
+    A: 0.15
+    score_mean_return: -157.93962757565382
+    mean_energy: 0.022499999999999968
+    mean_pb: 0.5151654252521793
   single:
-    setting: 4
+    setting: 51
+    round: 2
     controller: single
     p_hi: 50
-    A: 0.5
-    score_mean_return: -256.00959760494214
-    mean_energy: 0.06130555555555555
-    mean_pb: 0.813780325349807
+    A: 0.25
+    score_mean_return: -250.45317197068968
+    mean_energy: 0.016491666666666665
+    mean_pb: 0.8219380732356321
   dual:
     setting: 20
+    round: 1
     controller: dual
     p_lo: 25
     p_hi: 50
@@ -29,12 +32,16 @@ controllers:
     mean_energy: 0.030585333333333294
     mean_pb: 0.7704951802576577
   pi:
-    setting: 37
+    setting: 97
+    round: 2
     controller: pi
     p_hi: 50
     kp: 1.0
     ki: 2.0
-    score_mean_return: -256.12557183055975
-    mean_energy: 0.03914605130291841
-    mean_pb: 0.8280830580492569
-created_by: scripts/p5_3_baselines.py
+    cap: 0.25
+    score_mean_return: -251.8860039514034
+    mean_energy: 0.01272560499836713
+    mean_pb: 0.8294867930204216
+continuous_optimum_at_lowest_tested_amplitude: false
+created_by: scripts/p5_3_baselines.py (round 1), scripts/p5_3b_baselines_ext.py (round
+  2)
