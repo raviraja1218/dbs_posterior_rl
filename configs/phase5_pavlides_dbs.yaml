@@ -1,0 +1,9 @@
+model: pavlides2015 (src/dbsrl/simulator/meanfield_pavlides.py)
+dbs_gain: 0.7924465962305568
+rule: grid value of geomspace(0.5, 50, 21) minimizing |median Pavlides - median spiking
+  130 Hz beta reduction| over the 50 dev patients (CHANGE_LOG step 5.1b)
+median_beta_reduction_spiking: 0.579699462947628
+median_beta_reduction_pavlides_at_gain: 0.6363134590787775
+fit_procedure: meanfield_fit.fit_spec(pavlides_spec(PavlidesModel()), quicklook.six_features(clean
+  LFP), seed)
+created_by: scripts/p5_1b_pavlides_dbs.py
