@@ -678,3 +678,15 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   different OK; T2 terms exact; T3 1,024 episodes, 0 failed, 0 non-finite; T3b 0/128 prior-draw episodes failed.
   T4 (descriptive) median Pb ratio continuous/none 0.513 (p 1.8e-12): smaller than Phase 1's clean-LFP -71% because
   Pb is measured on the device signal (artifact, noise floor) across 64 dev patients; noted for Methods.
+- Step 5.1b definitions (scripts/p5_1b_pavlides_dbs.py, written before the run): Pavlides DBS-gain calibration
+  on dev patients before any controller is trained (pre-specified in Phase 1). Fit = meanfield_fit.fit_spec(
+  pavlides_spec(PavlidesModel()), target, seed) with locked defaults (NC 256, R 10, K 3, 20 s, 5 finals x 5 fresh):
+  exactly the F3 procedure, reused unchanged for test patients in Phase 7 (H4). Target = quicklook.six_features of
+  the patient's clean OFF LFP (cohort_dev lfp_off), same feature function and signal type as F3; fit seed 1100+i.
+  Spiking 130 Hz effect: true OFF parameters, 3 new networks each (seeds 9,400,000+), 21 s with/without continuous
+  DBS at 300 uA/cm2 (common key 9,500,000), first 1 s dropped; reduction = 1 - mean beta(DBS)/mean beta(none),
+  beta = Welch 1 s Hann 13-30 Hz power of the clean LFP. Pavlides: each fitted model, 21 s, no DBS and 130 Hz DBS
+  at 300 uA/cm2 with gain on geomspace(0.5, 50, 21), common key 9,600,000, same measure. Rule: g* minimizes
+  |median Pavlides reduction - median spiking reduction| (ties -> smaller gain). Criteria: C1 all fits complete
+  with finite fresh errors; C2 g* not at a grid edge; C3 |median difference| <= 0.05. Descriptive: fits within
+  tolerance (max normalised error <= 1). Output: configs/phase5_pavlides_dbs.yaml (frozen at the Phase 5 lock).
