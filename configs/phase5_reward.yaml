@@ -1,0 +1,31 @@
+frozen_at: step 5.5 (Phase 5 lock); no further changes allowed
+reward: r_t = -Pb_t - lambda * E_t - mu * |a_t - a_(t-1)|
+lambda_main: 0.5
+mu: 0.1
+lambda_ablation:
+- 0.25
+- 0.5
+- 1.0
+Pb: mean square of the causal 4th-order Butterworth 13-30 Hz band-passed device signal
+  over the 100 ms step / patient's no-stimulation baseline (mean over the 2 s calibration
+  after 1 s burn-in)
+E: (a / A_max)^2, continuous 130 Hz DBS at A_max = 1
+action: a in [0, 1] = fraction of A_max
+A_max_uA_cm2: 300.0
+frequency_hz: 130.0
+pulse_ms: 0.3
+step_ms: 100
+train_episode_steps: 100
+eval_episode_steps: 300
+burn_s: 1.0
+calib_s: 2.0
+observation: '13: log10 Pb last 10 steps (clip +-3), aperiodic exponent, aperiodic
+  offset - calibration offset, previous action; + 20-number posterior summary for
+  posterior-conditioned RL'
+sigma_ref:
+  spiking: 12.0
+  meanfield_holgado: 378.7615966796875
+pavlides_dbs_gain: 0.7395541940841037
+baselines: configs/phase5_baselines.yaml
+code: src/dbsrl/control/ (env_core, env_spiking, env_meanfield, device_stream, observation,
+  reward, baselines)

@@ -1,0 +1,57 @@
+{
+ "linearity_check_max_abs_diff": 1.1368683772161603e-13,
+ "by_lambda": {
+  "0.25": {
+   "best_setting": 49,
+   "best_controller": "continuous",
+   "best_params": {
+    "A": 0.2
+   },
+   "best_return": -155.88300069013914,
+   "no_stimulation_return": -304.37606973604005,
+   "best_continuous_A": 0.2,
+   "always_off": false,
+   "always_max": false,
+   "degenerate": false
+  },
+  "0.5": {
+   "best_setting": 48,
+   "best_controller": "continuous",
+   "best_params": {
+    "A": 0.15
+   },
+   "best_return": -157.9396275756538,
+   "no_stimulation_return": -304.37606973604005,
+   "best_continuous_A": 0.15,
+   "always_off": false,
+   "always_max": false,
+   "degenerate": false
+  },
+  "1.0": {
+   "best_setting": 48,
+   "best_controller": "continuous",
+   "best_params": {
+    "A": 0.15
+   },
+   "best_return": -161.3146275756538,
+   "no_stimulation_return": -304.37606973604005,
+   "best_continuous_A": 0.15,
+   "always_off": false,
+   "always_max": false,
+   "degenerate": false
+  }
+ },
+ "PASS": true,
+ "provenance": {
+  "simulator_version": "1.1.0+633a5f1b1cb0",
+  "git_hash": "633a5f1b1cb0a1e44bc84b52d69c7cefc607b8c0",
+  "config_path": "configs/phase5_baselines.yaml",
+  "config_sha256": "1625a2bdc6436d2e2f4e046a58d3ea03e4e08392a0e75d6574ad16aa6656b221",
+  "seed": 0,
+  "params": {},
+  "created_utc": "2026-12-05T14:29:18Z",
+  "python": "3.10.22",
+  "jax": "0.6.2",
+  "step": "5.5"
+ }
+}

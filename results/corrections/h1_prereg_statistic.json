@@ -1,0 +1,134 @@
+{
+ "statistic": "mean over 50 dev patients (OFF), shrinkage > 0.5",
+ "rows": [
+  {
+   "parameter": "pd",
+   "mean_shrinkage": 0.4675954195397203,
+   "ci95": [
+    0.41720318939309564,
+    0.5170724270168949
+   ],
+   "identifiable_prereg": false,
+   "median_shrinkage_4_4": 0.4464231344934175,
+   "H1_4_4": "FAIL"
+  },
+  {
+   "parameter": "g_stn_gpe",
+   "mean_shrinkage": 0.03017821225499294,
+   "ci95": [
+    0.02125446119034208,
+    0.039694514076784
+   ],
+   "identifiable_prereg": false,
+   "median_shrinkage_4_4": 0.03166369801846031,
+   "H1_4_4": "FAIL"
+  },
+  {
+   "parameter": "g_gpe_stn",
+   "mean_shrinkage": 0.9372811153972102,
+   "ci95": [
+    0.9319238149792337,
+    0.9422721147379319
+   ],
+   "identifiable_prereg": true,
+   "median_shrinkage_4_4": 0.9384830897943275,
+   "H1_4_4": "PASS"
+  },
+  {
+   "parameter": "g_gpe_gpe",
+   "mean_shrinkage": 0.29238179615515636,
+   "ci95": [
+    0.26075690107640065,
+    0.32384039210112464
+   ],
+   "identifiable_prereg": false,
+   "median_shrinkage_4_4": 0.2723984809151439,
+   "H1_4_4": "FAIL"
+  },
+  {
+   "parameter": "g_str_gpe",
+   "mean_shrinkage": 0.4919000457692857,
+   "ci95": [
+    0.45721398797112617,
+    0.5261492090561751
+   ],
+   "identifiable_prereg": false,
+   "median_shrinkage_4_4": 0.4710511081984002,
+   "H1_4_4": "FAIL"
+  },
+  {
+   "parameter": "g_ctx_stn",
+   "mean_shrinkage": 0.3579008516444788,
+   "ci95": [
+    0.3302424514705889,
+    0.39059099686623355
+   ],
+   "identifiable_prereg": false,
+   "median_shrinkage_4_4": 0.3380509408913855,
+   "H1_4_4": "FAIL"
+  },
+  {
+   "parameter": "g_gpi_th",
+   "mean_shrinkage": 0.29853234670395684,
+   "ci95": [
+    0.2524052369385438,
+    0.3460725181397147
+   ],
+   "identifiable_prereg": false,
+   "median_shrinkage_4_4": 0.2572233189971489,
+   "H1_4_4": "FAIL"
+  },
+  {
+   "parameter": "I_stn_bias",
+   "mean_shrinkage": 0.054933326674182555,
+   "ci95": [
+    0.04348047129744046,
+    0.06691238977598375
+   ],
+   "identifiable_prereg": false,
+   "median_shrinkage_4_4": 0.04969346735868019,
+   "H1_4_4": "FAIL"
+  },
+  {
+   "parameter": "I_gpe_app",
+   "mean_shrinkage": 0.8401164413322086,
+   "ci95": [
+    0.8172502232495854,
+    0.8614831531872061
+   ],
+   "identifiable_prereg": true,
+   "median_shrinkage_4_4": 0.8626441460502601,
+   "H1_4_4": "PASS"
+  },
+  {
+   "parameter": "noise_sd",
+   "mean_shrinkage": 0.7679552971197332,
+   "ci95": [
+    0.7450440742410874,
+    0.7904389398723608
+   ],
+   "identifiable_prereg": true,
+   "median_shrinkage_4_4": 0.7605478393562428,
+   "H1_4_4": "PASS"
+  }
+ ],
+ "n_identifiable_prereg": 3,
+ "prereg_H1_named": {
+  "g_stn_gpe": false,
+  "g_gpe_stn": true,
+  "g_ctx_stn": false,
+  "pd": false
+ },
+ "provenance": {
+  "simulator_version": "1.1.0+633a5f1b1cb0",
+  "git_hash": "633a5f1b1cb0a1e44bc84b52d69c7cefc607b8c0",
+  "config_path": "configs/phase2_prior.yaml",
+  "config_sha256": "bb23b80b3836fa1a54759dbdf8d81d40b027703b4ae5f1125b31e537551b9db4",
+  "seed": 106,
+  "params": {},
+  "created_utc": "2026-12-05T14:29:16Z",
+  "python": "3.10.22",
+  "jax": "0.6.2",
+  "step": "H1 correction"
+ }
+}

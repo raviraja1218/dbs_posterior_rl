@@ -1,0 +1,13 @@
+parameter        mean shrinkage [95% CI]   > 0.5   | 4.4 median, verdict
+g_gpe_stn       0.937 [0.932, 0.942]   True   | 0.938, PASS
+I_gpe_app       0.840 [0.817, 0.861]   True   | 0.863, PASS
+noise_sd        0.768 [0.745, 0.790]   True   | 0.761, PASS
+g_str_gpe       0.492 [0.457, 0.526]   False  | 0.471, FAIL
+pd              0.468 [0.417, 0.517]   False  | 0.446, FAIL
+g_ctx_stn       0.358 [0.330, 0.391]   False  | 0.338, FAIL
+g_gpi_th        0.299 [0.252, 0.346]   False  | 0.257, FAIL
+g_gpe_gpe       0.292 [0.261, 0.324]   False  | 0.272, FAIL
+I_stn_bias      0.055 [0.043, 0.067]   False  | 0.050, FAIL
+g_stn_gpe       0.030 [0.021, 0.040]   False  | 0.032, FAIL
+identifiable under the pre-registered statistic: 3/10
+PREREGISTRATION H1 names: STN-GPe coupling (g_stn_gpe): False; STN-GPe coupling (g_gpe_stn): True; cortical drive to STN (g_ctx_stn): False; dopamine loss (pd): False
