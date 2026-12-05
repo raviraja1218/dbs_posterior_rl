@@ -731,3 +731,9 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   patients of the per-patient mean return (sum of rewards, lambda 0.5, mu 0.1); choice per controller = highest
   score, ties -> lower energy. env_core.reset now also stores cal_pb (calibration Pb series; additive, no
   behaviour change; tests rerun).
+- Step 5.3 first attempt (results/phase5/logs/p5_3_SEGFAULT.log): process segfault during the first batch (batch
+  600, all batches in one process), before any result; unit tests 9/9 passed. Same jaxlib/WSL failure mode as step
+  2.2. Fix (no change to grid, patients, episodes, seeds rule or selection): one batch per subprocess (standing
+  rule), batch size 512 (verified in 5.2; last batch padded with repeated jobs, results discarded, so one shape
+  compiles), up to 3 attempts per batch, faulthandler on, results saved per batch (data/p5_baselines/), resumable.
+  Retries are recorded in baseline_tuning.json.
