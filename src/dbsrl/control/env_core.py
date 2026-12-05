@@ -73,6 +73,7 @@ class BatchedDBSEnv:
             p_cal.append(self.bf.power(y))
         p_cal = np.stack(p_cal, 1)
         self.baseline = p_cal.mean(1)
+        self.cal_pb = p_cal / self.baseline[:, None]                      # calibration Pb series (for baselines)
         self.pb_hist = p_cal[:, -10:] / self.baseline[:, None]
         self.off_ref = aperiodic(self.buf)[1]
         self.a_prev = zero.copy()

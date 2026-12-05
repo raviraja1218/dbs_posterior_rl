@@ -701,3 +701,15 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   R2 the coarse grid (12 % steps) is too coarse where the curve is steep: on the R1 set, recompute the coarse best
   index k, then search 41 log-spaced gains between GRID[k-1] and GRID[k+1] (21 s, same measure, JAX key 9,600,001,
   no-DBS powers reused); g* = argmin |median difference|; C2/C3 judged as before. The original C1 FAIL stays.
+- Step 5.3 definitions (src/dbsrl/control/baselines.py, scripts/p5_3_baselines.py; written before the run):
+  controllers act on s = mean of the last 4 normalized beta values (400 ms); thresholds = percentiles of the
+  patient's own smoothed no-stimulation calibration series. Continuous a = A; single-threshold (Little 2013)
+  a = A_on if s > theta(p_hi); dual-threshold (Velisar 2019) ramp +-rho above theta(p_hi) / below theta(p_lo),
+  a in [0,1]; PI e = s - theta(p_hi), I += e*0.1 s with anti-windup Ki*I in [0,1], a = clip(Kp e + Ki I).
+  Grid (46): continuous A {0.25,0.5,0.75,1}; single p_hi {50,60,70,75,80} x A {0.5,0.75,1}; dual (p_lo,p_hi)
+  {(25,50),(40,60),(50,75),(60,80),(50,90)} x rho {0.05,0.1,0.2}; PI p_hi {50,75} x Kp {0.5,1,2} x Ki {0.5,2}.
+  Each setting on all 50 dev patients (true OFF parameters) x 3 episodes x 30 s; network seeds 9,700,000 +
+  3*patient + episode (same for every setting); episode seeds 9,800,000 + batch; batches <= 600. Score = mean over
+  patients of the per-patient mean return (sum of rewards, lambda 0.5, mu 0.1); choice per controller = highest
+  score, ties -> lower energy. env_core.reset now also stores cal_pb (calibration Pb series; additive, no
+  behaviour change; tests rerun).
