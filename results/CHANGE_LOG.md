@@ -617,3 +617,12 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   patients >= 0.5 (1 - var_post / (1/12), unit space), on the official raw posterior. Recalibrated shrinkage,
   bootstrap 95% CI (seed 104) and z-scores: supplementary/descriptive. If the PREREGISTRATION 4.4/H1 row names
   any other criterion, the script stops without a verdict.
+- Step 4.4 result (results/phase4/logs/p4_4_H1.log), plan's raw posterior: identifiable 3/10 -> g_gpe_stn 0.938,
+  I_gpe_app 0.863, noise_sd 0.761 (H1 PASS); all others FAIL. Exactly the Phase 3 expectation (strong set;
+  weakest g_stn_gpe 0.032, I_stn_bias 0.050). Borderline FAILs whose bootstrap CI reaches 0.5: g_str_gpe 0.471
+  [0.424, 0.502], pd 0.446 [0.364, 0.545]. Recalibrated shrinkage (supplementary) 0.39-0.97, not used.
+- Step 4.5 definitions (scripts/p4_5_test_posteriors.py, written before it runs): plan's locked estimator on
+  test_L_off/test_L_on only, 1,000 samples, torch seed 105, batches of 50; sealed files hashed (never loaded) and
+  compared with sealing.txt before and after (sha256 + file mode). Summary = 10 unit-space posterior means then
+  10 log-SDs in PARAM_NAMES order (length 20) for 200 patients x OFF/ON; dev from step 4.1 unchanged.
+  Recalibrated summaries written separately as supplementary. Forward check: length 20, finite, order, complete.
