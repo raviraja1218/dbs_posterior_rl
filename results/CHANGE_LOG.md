@@ -835,3 +835,18 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   finite (also repeats the Phase 4 posterior-sample check). F3 seal unchanged. Gate (scripts/p5_gate_report.py):
   environment on both models, reward frozen, forward checks must pass; "baselines reproduce known behaviour" is
   recorded PARTLY (5.4 FAIL, model finding) and Phase 5 is locked with that deviation (author's instruction).
+- PHASE 6 START. PREREGISTRATION Sec. 6 governs (TD3 in PyTorch, 2-3 layer MLP 256 units; SAC only if TD3 fails
+  the 6.1 pilot, choice made on the mean-field environment; 3 seeds per policy; checkpoint every 15-30 min; final
+  checkpoint = highest mean return over 50 dev patients x 5 episodes; hyperparameters tuned only on mean-field).
+  No 6.x gate rows in PREREGISTRATION Sec. 4: Execution Plan targets apply, with definitions written here first.
+  Seeds: numpy/torch 2000+, simulation 10,000,000+.
+- Step 6.1 definitions (scripts/p6_1_pilot.py, written before the run): Holgado mean-field (pd 1), frozen reward,
+  sigma_ref 378.762, 256 envs, 100-step episodes, episode seeds 10,000,000 + 1000*run + episode. Grid (16): lr
+  {3e-4,1e-3} x exploration noise {0.1,0.2} x hidden {2x256,3x256} x updates per transition {1/8,1/4}; fixed batch
+  256, gamma 0.99, tau 0.005, policy noise 0.2, noise clip 0.5, delay 2, buffer 1 M, 10,000 warm-up. 3 seeds
+  (torch 2000-2002, numpy 2100+run), 300,000 transitions, evaluation every 10,000 on 32 fixed episodes (seed
+  10,500,000; references random and continuous 0.15 on the same episodes). Plateau = last 20 % of evaluations
+  within 5 % of their mean. Choice = best mean plateau return over 3 seeds. Target: chosen setting plateaus in all
+  seeds and each seed's plateau return > random and > continuous; rises (plateau > first evaluation). Budget rule
+  for 6.2-6.4: plateau point = first evaluation from which all later ones stay within 5 % of the final plateau
+  return (mean over seeds); spiking training length = 2 x plateau point, rounded up to 250,000, max 5,000,000.
