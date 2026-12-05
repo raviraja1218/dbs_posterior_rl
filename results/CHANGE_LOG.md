@@ -794,3 +794,28 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   controller settings differ), judged by the PREREGISTRATION row (C1 continuous suppresses; C2 each threshold aDBS:
   median energy < continuous AND reduction within 10 points). Round-1 5.4 FAIL stays on record. If round 2 fails,
   it is reported as a model finding (beta recovers within ~300 ms; long bursts rare), gate item recorded FAIL.
+- Step 5.3 round 3 result (results/phase5/logs/p5_3_round3.log): PASS (186 settings, 0 failed, no retries). Chosen:
+  continuous A 0.15; single p_hi 10, A 0.15 (Pb 0.712, energy 0.011); dual (5,15), rho 0.05, cap 0.25 (Pb 0.706,
+  energy 0.020); PI p_hi 10, Kp 1, Ki 2, cap 0.25 (Pb 0.704, energy 0.024). All three adaptive controllers again at
+  the lowest threshold tested; per the rule fixed before round 3, no further round: recorded as the result.
+- Step 5.4 round 2 result (results/phase5/logs/p5_4_round2.log): FAIL under the PREREGISTRATION row. Continuous
+  reduction 50.9% (p 8.9e-16); single 30.4% (energy x0.45, less, p 3.8e-10), 20.5 points below; dual 31.4%
+  (x0.87, less, p 0.0012), 19.6 points below (limit 10). Cause (diagnosis): controllers are tuned to the reward,
+  which prices energy, and in this model beta recovers within ~300 ms of stimulation stopping while bursts > 400 ms
+  are rare (~1 % without stimulation), so intermittent stimulation loses suppression roughly in proportion to time
+  off. This is a property of the locked simulator, reported as a model finding (Methods, Limitations). Per the plan,
+  the reward is not changed and the failure stays on record.
+- DECISION (author's standing instruction): Phase 5 proceeds with the reward-best baselines (186 settings tuned on
+  the pre-registered reward), the fair comparison for H2. Gate item "baselines reproduce known behaviour" recorded
+  as PARTLY reproduced: continuous suppresses beta (yes); threshold aDBS uses less energy (yes, both);
+  beta reduction within 10 points (no, ~20 points). Not altered to pass.
+- CRITERION MISMATCH found in locked step 4.4: PREREGISTRATION H1 defines identifiable as shrinkage > 0.5 "averaged
+  over patients" (mean) and predicts STN-GPe coupling, cortical drive to STN and dopamine loss to be identifiable;
+  step 4.4 used the median >= 0.5 (from the Phase 4 plan doc, not the row). Phase 4 stays locked; H1 is recomputed
+  on the same locked posteriors with the pre-registered statistic (scripts/p5_h1_prereg_statistic.py ->
+  results/corrections/h1_prereg_statistic.json); Phase 9 reports the pre-registered statistic, 4.4 as supplementary.
+- Step 5.5 definitions (scripts/p5_5_freeze_reward.py, written before the run; no new simulation): PREREGISTRATION
+  Sec. 5 only requires confirming that lambda 0.5, mu 0.1 do not produce degenerate policies (always off / always
+  max). Returns of the 186 tuned settings are recomputed exactly from their stored reward terms for lambda in
+  {0.25, 0.5, 1.0} (checked against stored scores); degenerate = best setting no better than no stimulation, or
+  continuous at A_max. PASS = main lambda not degenerate. Then configs/phase5_reward.yaml is frozen.
