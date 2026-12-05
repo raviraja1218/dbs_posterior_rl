@@ -1,0 +1,51 @@
+{
+ "F1": {
+  "steps": 10000,
+  "train_s": 67.42100930213928,
+  "agent_mean": -52.55652735663638,
+  "random_mean": -78.52630462925386,
+  "continuous_0.15_mean": -101.18881866575508,
+  "p": 2.3283064365386963e-10,
+  "training_curve": [
+   -78.51834749192274,
+   -58.14928090442724,
+   -55.8112836073299,
+   -56.5536388097281,
+   -55.826385846670036,
+   -57.14844880719579
+  ],
+  "PASS": true
+ },
+ "F2": {
+  "a": {
+   "envs": 40,
+   "failed": 0,
+   "finite": true
+  },
+  "b": {
+   "test_patient": "P003",
+   "obs_dim": 33,
+   "failed": 0,
+   "finite": true
+  },
+  "returncode": 0,
+  "PASS": true
+ },
+ "F3": {
+  "files": 2,
+  "PASS": true
+ },
+ "PASS": true,
+ "provenance": {
+  "simulator_version": "1.1.0+b3cb5d7e2bb9",
+  "git_hash": "b3cb5d7e2bb92f43d1faf5c53bc1e49576229f57",
+  "config_path": "configs/phase5_reward.yaml",
+  "config_sha256": "ac034b70ac27fed193f9a1c9f56c8c8689da9496507cfa13c0e22b0d43b16cde",
+  "seed": 1000,
+  "params": {},
+  "created_utc": "2026-12-05T14:38:02Z",
+  "python": "3.10.22",
+  "jax": "0.6.2",
+  "step": "5 forward"
+ }
+}

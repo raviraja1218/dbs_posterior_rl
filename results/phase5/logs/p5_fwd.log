@@ -1,0 +1,5 @@
+F1 tiny TD3, 10000 steps on the mean-field environment (67 s): mean return agent -52.56, random -78.53, continuous 0.15 -101.19; Wilcoxon agent > random p 2.3e-10 -> PASS
+   training episode returns: -78.5, -58.1, -55.8, -56.6, -55.8, -57.1
+F2 spiking environment from posterior samples {'envs': 40, 'failed': 0, 'finite': True} and from a test summary {'test_patient': 'P003', 'obs_dim': 33, 'failed': 0, 'finite': True} -> PASS
+F3 sealed files unchanged (2 files): PASS
+PHASE 5 FORWARD CHECKS PASS
