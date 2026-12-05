@@ -604,3 +604,16 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   Rule: (r1) all s_k >= 0.95 -> no remedy, 4.3 FAILED final; (r2) adopt as the official Phase 4 posterior
   (4.4, 4.5, RL) iff CV coverage error < raw, decided by coverage alone; then re-run 4.3 on it (seeds
   7,900,000+ / 8,000,000+ / 8,100,000+) with the SAME rule and limit (median < 0.1184). Original FAIL kept.
+- DECISION (supersedes the "recalibrated posterior ADOPTED as official" entries above): to follow the Execution
+  Plan exactly, the OFFICIAL Phase 4 posterior is the plan's posterior, i.e. the locked Phase 3 estimator's
+  output from step 4.1 (posteriors_dev.npz). Step 4.3 is recorded as FAIL as per plan: median LSD 0.1199 vs
+  limit 0.1184, 27/50 patients above (per-patient list: tables/ppc_per_patient.csv), with the diagnosis
+  (floor O1 0.0947; posterior median 0.1042; excess = posterior width). The 4.3 FAIL is not a Phase 4 gate item.
+  The recalibration (s_k, recalibration.json; recalibrated PPC 0.1108) is SUPPLEMENTARY only: reported beside
+  results, never used for any verdict, the test posteriors' official summaries, or the RL input.
+  Reason: avoids a post-hoc layer in the main results; the raw (underconfident) posterior is the conservative
+  choice (Hermans et al. 2022). Consequence: H1 shrinkage is evaluated on the wider raw posterior.
+- Step 4.4 definitions (scripts/p4_4_identifiability.py): identifiable iff median OFF shrinkage across 50 dev
+  patients >= 0.5 (1 - var_post / (1/12), unit space), on the official raw posterior. Recalibrated shrinkage,
+  bootstrap 95% CI (seed 104) and z-scores: supplementary/descriptive. If the PREREGISTRATION 4.4/H1 row names
+  any other criterion, the script stops without a verdict.
