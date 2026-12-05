@@ -1,0 +1,14 @@
+PASS  4.1 every dev posterior valid; no sample outside the prior  [100 posteriors x 1000 samples, 0 invalid]
+PASS  4.2 shrinkage, z-scores, recovery error computed for all parameters  [20 parameter x state rows, all finite]
+FAIL  4.3 median log-spectral distance below the pre-registered limit  [0.1199 vs 0.1184 (50% of between-patient median 0.2368); 27/50 patients above (tables/ppc_per_patient.csv)]
+PASS  4.3 diagnosis: noise floor (true parameters, new networks) [descriptive]  [O1 0.0947, O2 0.0778; outcome (b)]
+PASS  4.3 diagnosis: posterior median vs truth [descriptive]  [P1 0.1042, P1/O1 1.100; outcome (c1): excess = posterior width]
+PASS  4.3 supplementary: recalibrated posterior PPC (not used for any verdict)  [0.1108; s_k 0.50-0.80; CV coverage error 0.152 -> 0.082]
+PASS  4.4 H1 verdict recorded per parameter (threshold 0.5)  [3/10 identifiable: g_gpe_stn 0.938, I_gpe_app 0.863, noise_sd 0.761]
+PASS  4.5 test posteriors from recordings only; sealed checksum unchanged  [300 posteriors x 1000 samples, 0 invalid; seal unchanged True]
+PASS  Forward: RL input format (length 20, finite, PARAM_NAMES order)  [log-SD range [-3.14, -1.20]]
+GATE PASS  all posteriors computed (4.1 dev, 4.5 test)
+GATE PASS  H1 recorded (4.4)
+GATE PASS  sealed checksum unchanged
+GATE PASS  forward checks
+PHASE 4 GATE PASS
