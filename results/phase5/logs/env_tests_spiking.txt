@@ -1,0 +1,12 @@
+Step 5.2 environment tests, spiking backend (2026-12-05 04:10 UTC)
+
+T1 determinism: {'same_identical': True, 'different_differs': True, 'PASS': True, 'returncode': 0, 'crashed': False, 'wall_s': 115.6} -> PASS
+T2 reward terms: max diff 0.0 -> PASS
+T3 1024 random episodes x 100 steps (dev patients): failed 0, non-finite 0, clipping events 29170, process crash False -> PASS
+T3b (descriptive) prior draws: 0/128 failed episodes
+T4 (descriptive) median Pb ratio continuous/none: 0.5133024212862223 (p 1.7627490366353699e-12)
+speed (env steps/s, aggregate): batch 64: 74, batch 128: 185, batch 256: 285, batch 512: 641
+speed target >= 20 steps/s (PREREGISTRATION 5.2): best 641 -> PASS
+process crashes (segfault etc.) across all tests: 0
+
+STEP 5.2 PASS

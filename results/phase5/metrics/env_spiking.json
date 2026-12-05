@@ -1,0 +1,93 @@
+{
+ "tests": {
+  "T1": {
+   "same_identical": true,
+   "different_differs": true,
+   "PASS": true,
+   "returncode": 0,
+   "crashed": false,
+   "wall_s": 115.6
+  },
+  "T2": {
+   "maxdiff": 0.0,
+   "PASS": true,
+   "returncode": 0,
+   "crashed": false,
+   "wall_s": 92.6
+  },
+  "T3": {
+   "episodes": 1024,
+   "failed": 0,
+   "nonfinite": 0,
+   "clip_events": 29170,
+   "steps_per_s": 73.51447577992415,
+   "PASS": true,
+   "returncode": 0,
+   "crashed": false,
+   "wall_s": 1395.0
+  },
+  "T3b": {
+   "episodes": 128,
+   "failed": 0,
+   "failure_rate": 0.0,
+   "PASS": true,
+   "returncode": 0,
+   "crashed": false,
+   "wall_s": 106.5
+  },
+  "T4": {
+   "median_pb_ratio": 0.5133024212862223,
+   "wilcoxon_p": 1.7627490366353699e-12,
+   "PASS": true,
+   "returncode": 0,
+   "crashed": false,
+   "wall_s": 206.6
+  },
+  "speed64": {
+   "batch": 64,
+   "steps_per_s": 73.68481361137789,
+   "PASS": true,
+   "returncode": 0,
+   "crashed": false,
+   "wall_s": 51.5
+  },
+  "speed128": {
+   "batch": 128,
+   "steps_per_s": 184.51000848331498,
+   "PASS": true,
+   "returncode": 0,
+   "crashed": false,
+   "wall_s": 48.7
+  },
+  "speed256": {
+   "batch": 256,
+   "steps_per_s": 285.2892197781928,
+   "PASS": true,
+   "returncode": 0,
+   "crashed": false,
+   "wall_s": 53.8
+  },
+  "speed512": {
+   "batch": 512,
+   "steps_per_s": 640.7770137645173,
+   "PASS": true,
+   "returncode": 0,
+   "crashed": false,
+   "wall_s": 54.1
+  }
+ },
+ "crashes": 0,
+ "PASS": true,
+ "provenance": {
+  "simulator_version": "1.1.0+13957043953e",
+  "git_hash": "13957043953e7424fd75facba51ec9d1a1eebddd",
+  "config_path": "configs/phase1_sim.yaml",
+  "config_sha256": "c99c197226eeb9d81195acf97d58cb4053c1c03f9972b60126ac469e1c2f3e67",
+  "seed": 1010,
+  "params": {},
+  "created_utc": "2026-12-05T04:45:55Z",
+  "python": "3.10.22",
+  "jax": "0.6.2",
+  "step": "5.2"
+ }
+}
