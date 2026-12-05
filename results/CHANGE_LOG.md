@@ -659,3 +659,16 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   same definition (median SD of clean PD proxy), measured in 5.1 with JAX keys 9,000,000+. Seeds: episodes
   9,000,100+ / 9,001,000+ / 9,002,000; numpy 1000-1003. Tests T1-T4 as in the script docstring.
   Pavlides DBS-gain calibration (pre-specified in Phase 1) follows as step 5.1b, before any controller is trained.
+- Step 5.1 result (results/phase5/logs/p5_1.log): PASS. PREREGISTRATION 5.1 "Same seed -> identical episode; no
+  crash in 1,000 random episodes": T1 identical/different OK; T2 terms sum exactly; T3 1,024 episodes, 0 crashes,
+  0 failed, 0 non-finite (29,337 clipping events, by design); T4 Pb ratio continuous/none 0.323 (p 1.8e-12);
+  sigma_ref mean-field 378.762; 1,679 env steps/s at batch 64.
+- Step 5.2 definitions (src/dbsrl/control/env_spiking.py, scripts/p5_2_env_spiking.py; written before the run):
+  spiking backend = locked Network.run in 100 ms chunks, state carried, noise on, 130 Hz; a new network instance
+  per environment at each reset (seeds 9,100,000+), episode seeds 9,200,000+; ok = LFP finite and all |V| < 200
+  mV. sigma_ref = locked 12.0. Each test in its own subprocess; within a test one process runs many chunks and
+  resets (the RL pattern). Tests: T1 determinism (batch 8, 20 steps); T2 reward terms; T3 1,024 random-action
+  episodes (16 x 64 x 100 steps, dev OFF parameters cycled): 0 crashes, 0 failed, 0 non-finite; T3b descriptive
+  failure rate over 128 prior-v2 draws; T4 descriptive Pb ratio continuous/none (64 dev patients); speed at batch
+  64/128/256/512, PREREGISTRATION 5.2 floor >= 20 env steps/s aggregate. If any process crashes, the environment-
+  server fallback (Phase 5 plan) is built and the tests rerun; the crash stays on record. numpy 1010-1014.
