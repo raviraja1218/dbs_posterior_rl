@@ -672,3 +672,9 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   failure rate over 128 prior-v2 draws; T4 descriptive Pb ratio continuous/none (64 dev patients); speed at batch
   64/128/256/512, PREREGISTRATION 5.2 floor >= 20 env steps/s aggregate. If any process crashes, the environment-
   server fallback (Phase 5 plan) is built and the tests rerun; the crash stays on record. numpy 1010-1014.
+- Step 5.2 result (results/phase5/logs/p5_2.log): PASS. PREREGISTRATION 5.2 ">= 20 env-steps/s aggregate":
+  best 641 steps/s at batch 512 (74 / 185 / 285 / 641 at batch 64 / 128 / 256 / 512). 0 process crashes across all
+  tests: the in-process spiking environment is usable (no environment-server fallback needed). T1 identical/
+  different OK; T2 terms exact; T3 1,024 episodes, 0 failed, 0 non-finite; T3b 0/128 prior-draw episodes failed.
+  T4 (descriptive) median Pb ratio continuous/none 0.513 (p 1.8e-12): smaller than Phase 1's clean-LFP -71% because
+  Pb is measured on the device signal (artifact, noise floor) across 64 dev patients; noted for Methods.
