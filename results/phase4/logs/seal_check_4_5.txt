@@ -1,0 +1,4 @@
+Step 4.5 seal check (2026-12-05 03:44 UTC); files hashed, never loaded
+data/p2_cohort/test_SEALED/truth_SEALED.json: sealing.txt 68037948d4bef7402f1dad26165c8e4e8d91d3ef30ff59e18f15303aa6426b4a | before 68037948d4bef7402f1dad26165c8e4e8d91d3ef30ff59e18f15303aa6426b4a mode 0o400 | after 68037948d4bef7402f1dad26165c8e4e8d91d3ef30ff59e18f15303aa6426b4a mode 0o400
+data/p2_cohort/test_SEALED/clean_SEALED.npz: sealing.txt 1de019fe0d1bbacf7881fbbe3a53afcfb933d4dbbe39255ecc6240380eed5b7f | before 1de019fe0d1bbacf7881fbbe3a53afcfb933d4dbbe39255ecc6240380eed5b7f mode 0o400 | after 1de019fe0d1bbacf7881fbbe3a53afcfb933d4dbbe39255ecc6240380eed5b7f mode 0o400
+unchanged: True

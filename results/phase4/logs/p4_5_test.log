@@ -1,0 +1,7 @@
+PREREGISTRATION row 4.5: (none found)
+test posteriors: 150 patients x OFF/ON x 1000 samples, invalid or outside prior: 0 (8 s)
+summaries: dev 50 + test 150 patients x 2 states = 400 vectors
+forward check: length 20 True; all finite True; order = PARAM_NAMES True; rows complete True
+sealed files unchanged (sha256 + mode, = sealing.txt): True
+median posterior SD, test OFF (unit): pd 0.217, g_stn_gpe 0.284, g_gpe_stn 0.070, g_gpe_gpe 0.249, g_str_gpe 0.210, g_ctx_stn 0.231, g_gpi_th 0.247, I_stn_bias 0.281, I_gpe_app 0.107, noise_sd 0.140
+STEP 4.5 PASS
