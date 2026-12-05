@@ -1,0 +1,41 @@
+{
+ "sigma_ref_meanfield": 378.7615966796875,
+ "sigma_ref_runs": [
+  375.113037109375,
+  380.53314208984375,
+  378.7615966796875,
+  374.4683837890625,
+  384.31610107421875
+ ],
+ "T1": true,
+ "T2": true,
+ "T2_maxdiff": 0.0,
+ "T3": true,
+ "episodes": 1024,
+ "crashes": 0,
+ "failed": 0,
+ "nonfinite": 0,
+ "clip_events": 29337,
+ "T4_median_pb_ratio": 0.32258652162549994,
+ "T4_wilcoxon_p": 1.7627490366353699e-12,
+ "steps_per_s_batch": [
+  1679.13727670251,
+  64
+ ],
+ "lambda": 0.5,
+ "mu": 0.1,
+ "episode_steps": 100,
+ "PASS": true,
+ "provenance": {
+  "simulator_version": "1.1.0+b70ee7dbeb4c",
+  "git_hash": "b70ee7dbeb4c181fc9ab57546647a66c9d191950",
+  "config_path": "configs/phase1_sim.yaml",
+  "config_sha256": "c99c197226eeb9d81195acf97d58cb4053c1c03f9972b60126ac469e1c2f3e67",
+  "seed": 1000,
+  "params": {},
+  "created_utc": "2026-12-05T04:06:42Z",
+  "python": "3.10.22",
+  "jax": "0.6.2",
+  "step": "5.1"
+ }
+}

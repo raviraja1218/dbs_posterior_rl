@@ -1,0 +1,11 @@
+Step 5.1 environment tests, mean-field (Holgado 2010) backend (2026-12-05 04:05 UTC)
+
+sigma_ref (mean-field, median SD of clean PD proxy, 5 x 10 s): 378.762  (per run [375.1099853515625, 380.5299987792969, 378.760009765625, 374.4700012207031, 384.32000732421875])
+
+T1 determinism: same seed identical True; different seed differs True -> PASS
+T2 reward terms logged separately; max |beta+energy+smooth-reward| = 0.00e+00 -> PASS
+T3 random episodes: 1024 episodes x 100 steps; crashes 0; failed 0; non-finite 0; clipping events 29337 -> PASS
+T4 sanity (descriptive): median Pb ratio continuous/none 0.323 (Wilcoxon one-sided p 1.8e-12)
+speed (descriptive): 1679 environment steps per second at batch 64 (mean-field, incl. observation)
+
+STEP 5.1 PASS
