@@ -819,3 +819,19 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   max). Returns of the 186 tuned settings are recomputed exactly from their stored reward terms for lambda in
   {0.25, 0.5, 1.0} (checked against stored scores); degenerate = best setting no better than no stimulation, or
   continuous at A_max. PASS = main lambda not degenerate. Then configs/phase5_reward.yaml is frozen.
+- H1 with the pre-registered statistic (results/corrections/h1_prereg_statistic.log): mean shrinkage > 0.5 gives 3/10
+  (g_gpe_stn 0.937, I_gpe_app 0.840, noise_sd 0.768); no verdict differs from 4.4. PREREGISTRATION H1 named
+  parameters: STN-GPe coupling g_gpe_stn identifiable, g_stn_gpe not (0.030); cortical drive g_ctx_stn not (0.358);
+  dopamine loss pd not (0.468) -> H1 as pre-registered holds only partly; reported whether or not it holds.
+- Step 5.5 result (results/phase5/logs/p5_5.log): PASS. Recomputed returns match stored scores (max |diff| 1.1e-13).
+  Best policy: lambda 0.25 continuous A 0.2; 0.5 continuous A 0.15; 1.0 continuous A 0.15; none degenerate
+  (no stimulation -304.4). configs/phase5_reward.yaml frozen.
+- Phase 5 forward checks (scripts/p5_fwd_checks.py, written before they run): F1 tiny TD3 (src/dbsrl/rl/td3.py, 2x64,
+  defaults of Fujimoto 2018, exploration 0.2, 1,000 warm-up) 10,000 transitions on the mean-field environment
+  (16 envs x 100 steps; torch 1000, numpy 1001, episode seeds 9,970,000+); PASS if agent mean return > random on the
+  same 32 evaluation episodes (seed 9,980,000), paired Wilcoxon one-sided p < 0.05. F2 spiking environment from
+  5 dev patients x 8 posterior samples (networks 9,990,000+) and from the first test patient's summary (posterior
+  mean -> parameters, 20-number context, obs dim 33; network 9,992,000), 20 steps each: no failed episode, all
+  finite (also repeats the Phase 4 posterior-sample check). F3 seal unchanged. Gate (scripts/p5_gate_report.py):
+  environment on both models, reward frozen, forward checks must pass; "baselines reproduce known behaviour" is
+  recorded PARTLY (5.4 FAIL, model finding) and Phase 5 is locked with that deviation (author's instruction).
