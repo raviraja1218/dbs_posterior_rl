@@ -779,3 +779,18 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   recovers 63 % within <= 2 steps (200 ms) after switch-off; M2 floor-limited if noise floor >= 0.3. If M1: the
   5.4 FAIL is a property of the locked simulator, reported as a model finding; no locked phase is changed (plan,
   Phase 4 rule on model-mismatch findings). If not M1: controllers inspected further before anything else.
+- Step 5.4 diagnosis result (results/phase5/logs/p5_4_diagnosis.log): under the PREREGISTRATION row 5.4 FAIL (single
+  31.4 points below continuous; dual more energy and 26.5 below). Duty cycles: single 0.25, dual 0.47, PI 0.32.
+  Plan checks: (1) thresholds are patient-relative (not the cause); (2) normalization: clean 57.6% vs device 51.6%
+  reduction, device noise floor 0.09 (not the cause; M2 false); (3) amplitude mapping: suppression saturates at 15 %
+  (not the cause); dynamics: Pb recovers 63 % in 3 steps (300 ms) after switch-off, suppression in 2 steps after
+  switch-on (M1 false by the 2-step rule -> inspect controllers further); (4) GRID RANGE: all three adaptive
+  controllers chose the LOWEST threshold tested (single p_hi 50, dual (25,50), PI 50) -> optimum not bracketed.
+- Step 5.3 round 3 (scripts/p5_3c_baselines_r3.py; plan check 4, written after the 5.4 diagnosis and before it runs;
+  conservative for H2): single p_hi {10,20,30,40} x A_on {0.15,0.2,0.25}; dual (p_lo,p_hi) {(5,15),(10,25),(15,35),
+  (25,40)} x rho {0.05,0.1,0.2} x cap {0.15,0.25}; PI p_hi {10,25,40} x Kp {0.5,1,2} x Ki {0.5,2} x cap {0.15,0.25}
+  (72). Same patients, network seeds, 3 x 30 s; episode seeds 9,820,000 + batch; selection over rounds 1+2+3. No
+  further round. Then step 5.4 round 2 (scripts/p5_4c_sanity_r2.py): the same runs and seeds as the failed 5.4 (only
+  controller settings differ), judged by the PREREGISTRATION row (C1 continuous suppresses; C2 each threshold aDBS:
+  median energy < continuous AND reduction within 10 points). Round-1 5.4 FAIL stays on record. If round 2 fails,
+  it is reported as a model finding (beta recovers within ~300 ms; long bursts rare), gate item recorded FAIL.
