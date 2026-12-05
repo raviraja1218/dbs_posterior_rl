@@ -1,0 +1,10 @@
+PREREGISTRATION row 5.4: | 5.4 | Continuous DBS suppresses beta; threshold aDBS uses less energy with beta reduction within 10 points of continuous DBS [D] |
+Part A, PREREGISTRATION criteria: C1 continuous median reduction 50.9% (p 8.9e-16) -> PASS
+  C2 single: median energy 0.0158 vs continuous 0.0225 (less: True); reduction 19.6%, 31.4 points below continuous (<= 10: False) -> FAIL
+  C2 dual: median energy 0.0286 vs continuous 0.0225 (less: False); reduction 24.4%, 26.5 points below continuous (<= 10: False) -> FAIL
+  STEP 5.4 under the PREREGISTRATION row: FAIL
+  duty cycle (median fraction of time stimulating): none 0.00, continuous 1.00, single 0.25, dual 0.47, pi 0.32
+Part B: continuous 15 % beta reduction, device 51.6% vs clean LFP 57.6% (medians)
+  device noise floor: 0.09 of the device baseline (M2 floor-limited: False)
+  switch-off: Pb covers 63 % of its recovery in 3 steps; switch-on: suppression reaches 63 % in 2 steps (M1 memoryless: False)
+DIAGNOSIS DONE
