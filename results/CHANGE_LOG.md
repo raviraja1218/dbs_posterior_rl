@@ -865,3 +865,20 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   seeds and each seed's plateau return > random and > continuous; rises (plateau > first evaluation). Budget rule
   for 6.2-6.4: plateau point = first evaluation from which all later ones stay within 5 % of the final plateau
   return (mean over seeds); spiking training length = 2 x plateau point, rounded up to 250,000, max 5,000,000.
+- Step 6.1 result (results/phase6/logs/p6_1.log): PASS. References on the 32 evaluation episodes: random -79.0,
+  continuous 0.15 -102.5. All 16 settings plateau between -51.8 and -52.4 (TD3 robust on mean-field). Chosen
+  setting 8: lr 1e-3, exploration 0.1, 2x256, 1/8 update per transition; plateau returns -51.7/-51.8/-51.9, all
+  seeds plateau, rises. Plateau point 20,224 transitions -> spiking budget 250,000 (rule minimum).
+  configs/phase6_td3.yaml written. TD3 kept (no SAC).
+- Steps 6.2-6.4 trainer definitions (scripts/p6_train.py, written before the runs): worlds nominal = mean of the 50
+  dev patients' true OFF parameters in unit space (population-average estimate), prior_rand = new prior-v2 draw per
+  env and episode, post_cond = dev patient drawn uniformly then one of its posterior samples, observation + its
+  20-number summary (33). New network per env and episode (seeds 11,000,000 + 1,000,000*run + 256*episode + env;
+  episode seeds 10,000,000 + 100,000*run + episode; run = 3*policy + seed-2000). 256 envs, 100-step episodes.
+  Checkpoint every 200,000 transitions (~15-20 min; PREREGISTRATION 15-30 min, counted in transitions for
+  reproducibility); one segment per subprocess saving full state (crash -> restart from last checkpoint, logged).
+  Every checkpoint evaluated on 50 dev patients x 5 x 30 s with true OFF parameters (networks 10,600,000 +
+  5*patient + episode, episode seed 10,610,000, identical for all) vs continuous 0.15 on the same episodes.
+  Converged = last 3 checkpoint evaluations within 5 % of their mean AND that mean > continuous. Length: >= 250,000
+  (6.1 budget); continue checkpoint by checkpoint until converged or 5,000,000 (PREREGISTRATION cap). Target: all 3
+  seeds converge; an unconverged seed at 5 M is recorded and the plan's RL checks are applied first.
