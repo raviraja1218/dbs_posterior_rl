@@ -909,3 +909,14 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   shortfall = generalisation finding, runs resume unchanged; else a flag -> fix that cause (recorded) before more
   training; else -> finding (tuned continuous near-optimal for the pre-registered reward), runs resume unchanged.
   Convergence rule and thresholds of 6.2-6.4 unchanged.
+- Step 6.2b RL checks result (results/phase6/logs/p6_2b.log, metrics/rl_checks_nominal.json): NO FAULT.
+  C1 critic Q -57.1 vs implied -53.9 (ratio 1.06); C2 no non-finite/constant/clipped inputs; C3 actions mean 0.20,
+  none at 0 or 1; C4 per-step 10 s vs 30 s -0.535/-0.525 (continuous -0.521/-0.513); dev value reproduced.
+  C5 training world: policy last -155.0, best -152.4 vs continuous 0.10 -218.2, 0.15 -150.7, 0.20 -153.7.
+  Return split (dev, 30 s): beta -149.9/-150.0 (policy last/best) vs -150.5 (continuous 0.15); energy -6.5/-4.1
+  vs -3.4. FINDING: in the spiking model the beta term saturates at amplitude >= 0.15 (Phase 5 5.4 finding) and
+  falls off sharply below it, so tuned continuous 0.15 is close to optimal for the pre-registered reward; the room
+  for any controller is the energy + smoothness terms (~3.4, ~2 % of the return). The nominal policy over-stimulates
+  slightly (0.16-0.20). Per the pre-declared verdict rule: runs resume unchanged (nominal seeds 2001-2002, then
+  prior_rand, then post_cond with the same trainer and definitions); unconverged seeds at the 5 M cap are recorded.
+  Reported in Phase 9 as a model finding.
