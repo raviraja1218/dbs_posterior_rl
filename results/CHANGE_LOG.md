@@ -882,3 +882,30 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   Converged = last 3 checkpoint evaluations within 5 % of their mean AND that mean > continuous. Length: >= 250,000
   (6.1 budget); continue checkpoint by checkpoint until converged or 5,000,000 (PREREGISTRATION cap). Target: all 3
   seeds converge; an unconverged seed at 5 M is recorded and the plan's RL checks are applied first.
+- Step 6.2 nominal seed 2000 (results/phase6/logs/p6_nominal.log): NOT CONVERGED at the 5,004,800 cap. Dev return
+  -158.6 at the first checkpoint, then flat/slightly declining (-154.7 best at 1.0 M, last-3 mean -158.9) vs
+  continuous 0.15 -153.9; stability part met from ~0.6 M, "> continuous" never met. Target "all 3 seeds converge"
+  therefore FAILED (on record). Seed 2001 had started (-158.6 at 200k); run stopped to apply the plan's RL checks first.
+- Step 6.2b RL checks (scripts/p6_2b_rl_checks.py), rules fixed before the run: C1 reward scale (critic Q vs mean
+  r/(1-gamma); FLAG outside [0.5, 2]; return split into beta/energy/smooth); C2 observations (FLAG non-finite, sd
+  < 1e-6, or beta history at the +-3 clip > 50 %); C3 action limits (FLAG > 50 % of policy actions at 0 or 1);
+  C4 episode length (FLAG per-step return 10 s vs 30 s differs > 10 % for the policy but not continuous);
+  C5 training world: final and best checkpoints vs continuous 0.10/0.15/0.20 on the nominal world (250 networks,
+  seeds 12,000,000 + j, episode seed 12,100,000). Verdict: C5 policy > continuous 0.15 by > 5 % -> learning works,
+  dev shortfall = generalisation finding, runs resume unchanged; else a flag -> fix that cause (recorded) before
+  more training; else -> finding (tuned continuous near-optimal for the pre-registered reward), runs resume
+  unchanged. Convergence rule and thresholds of 6.2-6.4 are not changed.
+- Step 6.2 nominal seed 2000 (results/phase6/logs/p6_nominal.log): NOT CONVERGED at the 5,004,800 cap. Dev return
+  -158.6 at the first checkpoint, then flat/slightly declining (best -154.7 at 1.0 M, last-3 mean -158.9) vs
+  continuous 0.15 -153.9; the stability part was met from ~0.6 M, "> continuous" never. Target "all 3 seeds
+  converge" therefore FAILED (on record). Seed 2001 had started (-158.6 at 200k); run stopped to apply the plan's
+  RL checks first.
+- Step 6.2b RL checks (scripts/p6_2b_rl_checks.py), rules fixed before the run: C1 reward scale (critic Q vs mean
+  r/(1-gamma), FLAG outside [0.5, 2]; return split beta/energy/smooth); C2 observations (FLAG non-finite, sd < 1e-6,
+  or beta history at the +-3 clip > 50 %); C3 action limits (FLAG > 50 % of policy actions at 0 or 1); C4 episode
+  length (FLAG per-step return 10 s vs 30 s differs > 10 % for the policy but not for continuous); C5 training
+  world: final and best checkpoints vs continuous 0.10/0.15/0.20 on the nominal world (250 networks, seeds
+  12,000,000 + j, episode seed 12,100,000). Verdict: C5 policy > continuous 0.15 by > 5 % -> learning works, dev
+  shortfall = generalisation finding, runs resume unchanged; else a flag -> fix that cause (recorded) before more
+  training; else -> finding (tuned continuous near-optimal for the pre-registered reward), runs resume unchanged.
+  Convergence rule and thresholds of 6.2-6.4 unchanged.
