@@ -920,3 +920,8 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   slightly (0.16-0.20). Per the pre-declared verdict rule: runs resume unchanged (nominal seeds 2001-2002, then
   prior_rand, then post_cond with the same trainer and definitions); unconverged seeds at the 5 M cap are recorded.
   Reported in Phase 9 as a model finding.
+- Step 6.2 nominal RL complete (results/phase6/logs/p6_nominal.log at loop end): all 3 seeds reached the 5,004,800
+  cap unconverged; last-3 means -158.9 / -158.3 / -158.6 vs continuous 0.15 -153.9 (best checkpoints -154.7 /
+  -154.8 / -155.6). STEP nominal FAIL (on record). Consistent with 6.2b (no fault) and 6.2c (no headroom): the
+  stability part is met, "> continuous" is not. Checkpoint selection (6.5) uses the highest dev return as
+  pre-registered. Prior_rand running (seed 2000: -165.1 at 0.2 M -> -159.3 at 1.2 M).
