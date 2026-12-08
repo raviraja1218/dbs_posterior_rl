@@ -925,3 +925,20 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   -154.8 / -155.6). STEP nominal FAIL (on record). Consistent with 6.2b (no fault) and 6.2c (no headroom): the
   stability part is met, "> continuous" is not. Checkpoint selection (6.5) uses the highest dev return as
   pre-registered. Prior_rand running (seed 2000: -165.1 at 0.2 M -> -159.3 at 1.2 M).
+- Step 6.3 prior-randomised RL complete (results/phase6/logs/p6_prior_rand.log): all 3 seeds reached the 5,004,800
+  cap unconverged; last-3 means -167.0 / -160.1 / -160.0 vs continuous -153.9. STEP prior_rand FAIL (on record).
+- Step 6.4 posterior-conditioned RL (results/phase6/logs/p6_post_cond.log): converged in all 3 seeds at 2,402,304 /
+  2,001,920 / 3,603,456 transitions; last-3 means -153.7 / -153.9 / -153.5 vs continuous -153.9. STEP post_cond PASS.
+  The "> continuous" margin is 0.0-0.4 (< 0.3 %): an effective tie with continuous DBS on dev, consistent with
+  6.2b/6.2c; ~5 above nominal (~-158.6) and 6-13 above prior-randomised. Dev only; the H2 test is Phase 7.
+- Seed note (diagnostic only): the 6.2b C5 networks (12,000,000 + j, j < 250) are the same network instances as
+  nominal seed 2001's first training episode (12,000,000 + 256 x 0 + i). C5 was a diagnostic, not an official
+  result; no official evaluation shares seeds with training. New seed blocks from here: 13,000,000+ (episodes),
+  30,000,000+ (networks), 10,630,000+ / 10,640,000 (post_rand evaluation).
+- Step 6.4b posterior-randomised RL definitions (scripts/p6_4b_post_rand.py, written before the run): first 10 dev
+  patients x seeds 2000-2002; per patient its own TD3 agent and buffer trained on that patient's posterior samples
+  (OFF; new sample and network per env and episode; 13 inputs); 10 agents per seed in one 250-env batch (25 each);
+  6.1 hyperparameters; budget 250,000 transitions per patient and seed (6.1 spiking budget), checkpoint every
+  50,000 (5); each checkpoint evaluated on its own patient, 10 x 30 s, true OFF parameters (networks 10,630,000 +
+  10k + e, episode seed 10,640,000) vs continuous 0.15 on the same episodes; converged = same rule as 6.2-6.4 per
+  patient; target all converge (unconverged recorded). Wall time measured -> Phase 7 per-test-patient cost estimate.
