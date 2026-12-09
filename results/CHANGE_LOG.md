@@ -960,3 +960,18 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   return, beta reduction, energy (and / continuous), |delta a|, safety hits, bursts > 400 ms (Phase 5 definitions);
   policies also pooled over seeds (PREREGISTRATION unit). Comparisons descriptive (dev). Target: one frozen
   checkpoint per policy and seed, table complete.
+- Step 6.5 result (results/phase6/logs/p6_5.log): PASS. Selected (dev return): nominal 1.00/1.40/1.20 M (-154.7/
+  -154.8/-155.6); prior_rand 1.60/1.80/3.20 M (-157.0/-157.5/-156.0); post_cond 2.00/1.60/1.80 M (-153.2/-153.4/
+  -152.8); post_rand 30 per-patient checkpoints. Phase 7 post_rand budget (plan rule) 50,000 per patient and seed
+  in every seed (the first checkpoint; the rule cannot resolve below it); cost 150 x 3 x 50,000 = 34 h.
+  Dev scores, new seeds (return; median beta reduction; energy / continuous): none -310.1; continuous -154.4,
+  52.7 %, 1.00; single -217.7, 30.7 %, 0.46; dual -213.9, 32.1 %, 0.82; PI -219.1, 31.1 %, 1.04; nominal -156.1,
+  52.3 %, 1.35; prior_rand -156.9, 52.5 %, 1.77; post_rand (10 patients) -174.8, 46.9 %, 2.57; post_cond -155.2,
+  52.3 %, 0.91 (|delta a| 0.004). Post_cond minus each (paired median; better): continuous +0.75 (26/50), single
+  +66.5 (50/50), dual +60.9 (49/50), PI +65.9 (50/50), nominal +0.86 (27/50), prior_rand +0.28 (28/50), post_rand
+  -1.68 (4/10). Descriptive (dev). Plan 6.4 target "main policy beats nominal on dev": met (-155.2 vs -156.1).
+  No failed episodes, no safety-limit hits.
+- Phase 6 forward checks definitions (scripts/p6_fwd_checks.py, before the run): F1 every frozen policy (39) loaded in a
+  fresh process, one 30 s episode on the first test patient built from its posterior summary only (posterior mean ->
+  physical; post_cond gets the summary), networks 41,000,000 + i, episode seed 41,100,000; PASS = loads, widths
+  13/33, finite, actions in [0,1], no failed episode. F2 final.pt hashes = checkpoint_selection.csv. F3 seal unchanged.
