@@ -1,0 +1,40 @@
+{
+ "F1": {
+  "test_patient": "P003",
+  "policies": 39,
+  "widths_ok": true,
+  "finite": true,
+  "actions_in_range": true,
+  "failed": 0,
+  "mean_return_by_policy": {
+   "nominal": -211.99511565633645,
+   "prior_rand": -182.39829981459744,
+   "post_cond": -217.42289546538169,
+   "post_rand": -207.63913267517484
+  },
+  "returncode": 0,
+  "PASS": true
+ },
+ "F2": {
+  "files": 39,
+  "changed": [],
+  "PASS": true
+ },
+ "F3": {
+  "files": 2,
+  "PASS": true
+ },
+ "PASS": true,
+ "provenance": {
+  "simulator_version": "1.1.0+205d7504e9dd",
+  "git_hash": "205d7504e9dd4883e4be6809f3bc8562003ac9e1",
+  "config_path": "configs/phase6_td3.yaml",
+  "config_sha256": "e181d7bfbaaa10a861c02e7a75032dc4a5376bac41c3b03828a6d0a42dcee03b",
+  "seed": 0,
+  "params": {},
+  "created_utc": "2026-12-09T12:48:00Z",
+  "python": "3.10.22",
+  "jax": "0.6.2",
+  "step": "6 forward"
+ }
+}

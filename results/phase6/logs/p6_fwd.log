@@ -1,0 +1,5 @@
+F1 all 39 frozen policies, fresh process, one episode on test patient P003 (summary only): widths True, finite True, actions in [0,1] True, failed 0 -> PASS
+   mean return by policy: nominal -212.0, prior_rand -182.4, post_cond -217.4, post_rand -207.6
+F2 frozen files unchanged since selection (39 files): PASS
+F3 sealed files unchanged (2 files): PASS
+PHASE 6 FORWARD CHECKS PASS
