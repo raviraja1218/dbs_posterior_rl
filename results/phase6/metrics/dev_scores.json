@@ -1,0 +1,507 @@
+{
+ "selection": [
+  {
+   "policy": "nominal",
+   "seed": 2000,
+   "patient_id": "",
+   "checkpoint_transitions": 1000960,
+   "selection_return": -154.72139221176252,
+   "n_checkpoints": 25,
+   "sha256": "45cfa6e3aee2bb0627ba9c9579b751622f30723232aa8b0d193b6ab2bb28acc5"
+  },
+  {
+   "policy": "nominal",
+   "seed": 2001,
+   "patient_id": "",
+   "checkpoint_transitions": 1401344,
+   "selection_return": -154.82717988594973,
+   "n_checkpoints": 25,
+   "sha256": "9c0c037376b088ba8f9d75d52c093d7e293740e93788a301f6bc3cf445c4a1dd"
+  },
+  {
+   "policy": "nominal",
+   "seed": 2002,
+   "patient_id": "",
+   "checkpoint_transitions": 1201152,
+   "selection_return": -155.64117363639363,
+   "n_checkpoints": 25,
+   "sha256": "825af2252e57dc1662dd5a5f42f84e6612614a86e2ab1bf47c70bdea67678fa8"
+  },
+  {
+   "policy": "prior_rand",
+   "seed": 2000,
+   "patient_id": "",
+   "checkpoint_transitions": 1601536,
+   "selection_return": -156.97797904408853,
+   "n_checkpoints": 25,
+   "sha256": "3af35c27313a0f5a988b08044b38aa4cd6c6d5dc131b9b593b3387b0d16c67b0"
+  },
+  {
+   "policy": "prior_rand",
+   "seed": 2001,
+   "patient_id": "",
+   "checkpoint_transitions": 1801728,
+   "selection_return": -157.53783690249892,
+   "n_checkpoints": 25,
+   "sha256": "25241d3b53b808ae05ce7331b4ee87856c2ef5da7a583a09a1cd7688ce13bdf8"
+  },
+  {
+   "policy": "prior_rand",
+   "seed": 2002,
+   "patient_id": "",
+   "checkpoint_transitions": 3203072,
+   "selection_return": -156.0381973982004,
+   "n_checkpoints": 25,
+   "sha256": "486b31d1608931f96ce7d590959d403b188cfc2de0ddbdf1b1fa9cf379ff9abc"
+  },
+  {
+   "policy": "post_cond",
+   "seed": 2000,
+   "patient_id": "",
+   "checkpoint_transitions": 2001920,
+   "selection_return": -153.15904965441797,
+   "n_checkpoints": 12,
+   "sha256": "c6346b7e9892a692dc8605a6cf127f7362243264bd3e8ac25f8cd029bd0c85e1"
+  },
+  {
+   "policy": "post_cond",
+   "seed": 2001,
+   "patient_id": "",
+   "checkpoint_transitions": 1601536,
+   "selection_return": -153.39512045313674,
+   "n_checkpoints": 10,
+   "sha256": "be1f54e0a3c8cf85992093abe4fba58994da95d4918d6d52f7ec7b8e23b83bc7"
+  },
+  {
+   "policy": "post_cond",
+   "seed": 2002,
+   "patient_id": "",
+   "checkpoint_transitions": 1801728,
+   "selection_return": -152.84816504206518,
+   "n_checkpoints": 18,
+   "sha256": "054283efe41e4e1fc554405df284fac7cc7e90836898e26c6ed8bedafe0cd974"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2000,
+   "patient_id": "P000",
+   "checkpoint_transitions": 250000,
+   "selection_return": -145.6122765135315,
+   "n_checkpoints": 5,
+   "sha256": "30be213866eb6b612abbf6b249cf8859e225a77ae957b4aff11e224fb268bfed"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2000,
+   "patient_id": "P001",
+   "checkpoint_transitions": 200000,
+   "selection_return": -184.8444174351529,
+   "n_checkpoints": 5,
+   "sha256": "c3ab0cc68384d8fcaeac9d57af6a451fedaf1880f417a38cade686f9fa858718"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2000,
+   "patient_id": "P002",
+   "checkpoint_transitions": 200000,
+   "selection_return": -190.93695604008659,
+   "n_checkpoints": 5,
+   "sha256": "77df6c2d99c99792d2911506910ede5625b7108bd9e3b4b356f8b006425f439a"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2000,
+   "patient_id": "P004",
+   "checkpoint_transitions": 250000,
+   "selection_return": -143.1508873782789,
+   "n_checkpoints": 5,
+   "sha256": "a0cd3c7ffc150623e1744288cdd2ee3c2c895c0c081b33491508de24a1540989"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2000,
+   "patient_id": "P007",
+   "checkpoint_transitions": 250000,
+   "selection_return": -158.6346324279638,
+   "n_checkpoints": 5,
+   "sha256": "c3b64c44818b42769b07f3aa9ba76c32bdd8e7f60d3058d614809a241ced583d"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2000,
+   "patient_id": "P020",
+   "checkpoint_transitions": 100000,
+   "selection_return": -174.46107212183114,
+   "n_checkpoints": 5,
+   "sha256": "1ab6dd3f988dcea74bf18faf9ac45e1914510bcc13c94d9d49b1f2c6efedd2e7"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2000,
+   "patient_id": "P021",
+   "checkpoint_transitions": 200000,
+   "selection_return": -131.01605376518077,
+   "n_checkpoints": 5,
+   "sha256": "dee983ac2171a8822ebc4fc8be601d786ea4d870654fe697928adba46f8ff30f"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2000,
+   "patient_id": "P023",
+   "checkpoint_transitions": 200000,
+   "selection_return": -196.62939731377696,
+   "n_checkpoints": 5,
+   "sha256": "39473ca8d79f3d6ab579666b4386eaa5c37647ebbb510eaa97ec4ec7b6196154"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2000,
+   "patient_id": "P025",
+   "checkpoint_transitions": 250000,
+   "selection_return": -210.19855074061442,
+   "n_checkpoints": 5,
+   "sha256": "820708a884be863eb0452e66f3ad33cf9d6df185714dbe67078a39c159f8ae6a"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2000,
+   "patient_id": "P029",
+   "checkpoint_transitions": 150000,
+   "selection_return": -192.57966805381972,
+   "n_checkpoints": 5,
+   "sha256": "3682bf8172cc9ec987e28a2145e136a7a4cedc7bc19a990b970a8855885af2e7"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2001,
+   "patient_id": "P000",
+   "checkpoint_transitions": 250000,
+   "selection_return": -145.8326915598132,
+   "n_checkpoints": 5,
+   "sha256": "64fd6799e9b7db1a5502f3671fd0091dd1ddefe9d0d3d222ec76ce8a9505d390"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2001,
+   "patient_id": "P001",
+   "checkpoint_transitions": 250000,
+   "selection_return": -188.95987024463227,
+   "n_checkpoints": 5,
+   "sha256": "bca0202d2e9c313d73a0d39b1600aa01a7c64aae6c763b344810ca4b237c07bd"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2001,
+   "patient_id": "P002",
+   "checkpoint_transitions": 250000,
+   "selection_return": -190.38677949197154,
+   "n_checkpoints": 5,
+   "sha256": "90c0674e591917849b44b00d792da8cee5afe8817d8188c9c26f5e257200848e"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2001,
+   "patient_id": "P004",
+   "checkpoint_transitions": 250000,
+   "selection_return": -141.69818550729613,
+   "n_checkpoints": 5,
+   "sha256": "d3e49d824a58c4382959b6f4598490f652c5bbc6ad482245b65626abd0a334ba"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2001,
+   "patient_id": "P007",
+   "checkpoint_transitions": 200000,
+   "selection_return": -160.18054780301586,
+   "n_checkpoints": 5,
+   "sha256": "cfc0fea20d671bf07b3eeba7c3e7cb2090960f933a4bf69932d1eb389362d5f2"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2001,
+   "patient_id": "P020",
+   "checkpoint_transitions": 250000,
+   "selection_return": -170.9316259492997,
+   "n_checkpoints": 5,
+   "sha256": "6f41479c2cfd310f47d9cbf7228824040cef5df56ffb021924195bdb85ee1dad"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2001,
+   "patient_id": "P021",
+   "checkpoint_transitions": 100000,
+   "selection_return": -131.51321469761632,
+   "n_checkpoints": 5,
+   "sha256": "cf51c9dbca73a3d870957f7a26b0f31b025a95d0ab64868bd1e2b0956894f150"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2001,
+   "patient_id": "P023",
+   "checkpoint_transitions": 150000,
+   "selection_return": -195.6952141533497,
+   "n_checkpoints": 5,
+   "sha256": "a4e74401448645473259ea42e247f2fddd86e985794dd70825ca46bd5f6dd4e3"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2001,
+   "patient_id": "P025",
+   "checkpoint_transitions": 100000,
+   "selection_return": -210.31077960051908,
+   "n_checkpoints": 5,
+   "sha256": "dd61950f71dcab040d984ae1063477c78d21321baaabe3c46d92c51bad078fa5"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2001,
+   "patient_id": "P029",
+   "checkpoint_transitions": 250000,
+   "selection_return": -189.03326164288615,
+   "n_checkpoints": 5,
+   "sha256": "9a0592e183db5a5c423c68feed4b95d9c23d48eb7fff4903468fbc81faa21e11"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2002,
+   "patient_id": "P000",
+   "checkpoint_transitions": 250000,
+   "selection_return": -146.01156141600327,
+   "n_checkpoints": 5,
+   "sha256": "934e65726804460f4b41e7fce88e834209a4c496883b8974dfbc5a886ebe7e56"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2002,
+   "patient_id": "P001",
+   "checkpoint_transitions": 250000,
+   "selection_return": -185.9729918339347,
+   "n_checkpoints": 5,
+   "sha256": "a84eb85c0417a39b6f1f2e4db7d626d5f17a05ec9bd101a3fc7f38e4b63a9a46"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2002,
+   "patient_id": "P002",
+   "checkpoint_transitions": 250000,
+   "selection_return": -195.29394718717626,
+   "n_checkpoints": 5,
+   "sha256": "38221d81445181217065eb11ba5bdd9924a742bd70253e1b96ffb44ded78256a"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2002,
+   "patient_id": "P004",
+   "checkpoint_transitions": 250000,
+   "selection_return": -144.80473923330783,
+   "n_checkpoints": 5,
+   "sha256": "b97137bc2fa9239925749b700a906e50442de844bebeab84aea72c1fcfb0787d"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2002,
+   "patient_id": "P007",
+   "checkpoint_transitions": 250000,
+   "selection_return": -158.2804611458928,
+   "n_checkpoints": 5,
+   "sha256": "e5fe17756aa0d3872d04e32d89ae6e52b1c05d6c83a61f727644e7786cc47fa1"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2002,
+   "patient_id": "P020",
+   "checkpoint_transitions": 150000,
+   "selection_return": -174.18729868738586,
+   "n_checkpoints": 5,
+   "sha256": "bec34d935b12262f8062439af23cffe777f5a507c2eee40fecf8bbe68ada0091"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2002,
+   "patient_id": "P021",
+   "checkpoint_transitions": 250000,
+   "selection_return": -131.52402088035763,
+   "n_checkpoints": 5,
+   "sha256": "6774e5e6d17f60b05b6f86b7917887315fa88de9ef2638dc028162c0572af0b1"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2002,
+   "patient_id": "P023",
+   "checkpoint_transitions": 250000,
+   "selection_return": -201.28806199606487,
+   "n_checkpoints": 5,
+   "sha256": "4f32d0dd6fa748289b54d5990a002a78eb1a68ab6847cf6546d9126a60f0d729"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2002,
+   "patient_id": "P025",
+   "checkpoint_transitions": 250000,
+   "selection_return": -205.13988174330217,
+   "n_checkpoints": 5,
+   "sha256": "79ef01953306c0794135856d3b4f4436dc38fb4e707a908e482755f6a71886f6"
+  },
+  {
+   "policy": "post_rand",
+   "seed": 2002,
+   "patient_id": "P029",
+   "checkpoint_transitions": 250000,
+   "selection_return": -191.75528526494435,
+   "n_checkpoints": 5,
+   "sha256": "6c3f35e832cdf852c0664c97340f801e3ef24871f56c3fc6679aaf6fb57aeace"
+  }
+ ],
+ "summary": {
+  "none": {
+   "n_patients": 50,
+   "mean_return": -310.1321552051665,
+   "median_beta_reduction": 0.0,
+   "median_energy_rel_continuous": 0.0,
+   "median_abs_action_change": 0.0,
+   "median_frac_bursts_gt_400ms": 0.011342195540308748,
+   "safety_limit_hits": 0,
+   "failed_episodes": 0
+  },
+  "continuous": {
+   "n_patients": 50,
+   "mean_return": -154.4021606800957,
+   "median_beta_reduction": 0.5274544221725135,
+   "median_energy_rel_continuous": 1.0,
+   "median_abs_action_change": 0.0,
+   "median_frac_bursts_gt_400ms": 0.0,
+   "safety_limit_hits": 0,
+   "failed_episodes": 0
+  },
+  "single": {
+   "n_patients": 50,
+   "mean_return": -217.69025041486887,
+   "median_beta_reduction": 0.3065721075485428,
+   "median_energy_rel_continuous": 0.4563333333333335,
+   "median_abs_action_change": 0.03421404682274247,
+   "median_frac_bursts_gt_400ms": 0.0,
+   "safety_limit_hits": 0,
+   "failed_episodes": 0
+  },
+  "dual": {
+   "n_patients": 50,
+   "mean_return": -213.92851840021223,
+   "median_beta_reduction": 0.3208555629132848,
+   "median_energy_rel_continuous": 0.817555555555556,
+   "median_abs_action_change": 0.0304515050167224,
+   "median_frac_bursts_gt_400ms": 0.0,
+   "safety_limit_hits": 0,
+   "failed_episodes": 0
+  },
+  "pi": {
+   "n_patients": 50,
+   "mean_return": -219.1228772428015,
+   "median_beta_reduction": 0.3113030144552815,
+   "median_energy_rel_continuous": 1.0394531851714621,
+   "median_abs_action_change": 0.04734111632852348,
+   "median_frac_bursts_gt_400ms": 0.0,
+   "safety_limit_hits": 0,
+   "failed_episodes": 0
+  },
+  "nominal": {
+   "n_patients": 50,
+   "mean_return": -156.12732250310637,
+   "median_beta_reduction": 0.522598916005484,
+   "median_energy_rel_continuous": 1.350912607007639,
+   "median_abs_action_change": 0.02537328328110834,
+   "median_frac_bursts_gt_400ms": 0.0,
+   "safety_limit_hits": 0,
+   "failed_episodes": 0
+  },
+  "prior_rand": {
+   "n_patients": 50,
+   "mean_return": -156.94450022091308,
+   "median_beta_reduction": 0.525110158436344,
+   "median_energy_rel_continuous": 1.7739209725936018,
+   "median_abs_action_change": 0.03164988657170979,
+   "median_frac_bursts_gt_400ms": 0.0,
+   "safety_limit_hits": 0,
+   "failed_episodes": 0
+  },
+  "post_rand": {
+   "n_patients": 10,
+   "mean_return": -174.82481482776944,
+   "median_beta_reduction": 0.4689274199341008,
+   "median_energy_rel_continuous": 2.5727526808719494,
+   "median_abs_action_change": 0.04910867010204821,
+   "median_frac_bursts_gt_400ms": 0.0,
+   "safety_limit_hits": 0,
+   "failed_episodes": 0
+  },
+  "post_cond": {
+   "n_patients": 50,
+   "mean_return": -155.23980150679435,
+   "median_beta_reduction": 0.5227137507819585,
+   "median_energy_rel_continuous": 0.9143675054831287,
+   "median_abs_action_change": 0.0041565402328901605,
+   "median_frac_bursts_gt_400ms": 0.0,
+   "safety_limit_hits": 0,
+   "failed_episodes": 0
+  }
+ },
+ "post_cond_minus": {
+  "continuous": {
+   "median_paired_difference": 0.7495241012542309,
+   "patients_post_cond_better": 26,
+   "n": 50
+  },
+  "single": {
+   "median_paired_difference": 66.52766814360584,
+   "patients_post_cond_better": 50,
+   "n": 50
+  },
+  "dual": {
+   "median_paired_difference": 60.89468287437023,
+   "patients_post_cond_better": 49,
+   "n": 50
+  },
+  "pi": {
+   "median_paired_difference": 65.88437391908874,
+   "patients_post_cond_better": 50,
+   "n": 50
+  },
+  "nominal": {
+   "median_paired_difference": 0.8574611091201518,
+   "patients_post_cond_better": 27,
+   "n": 50
+  },
+  "prior_rand": {
+   "median_paired_difference": 0.27602122245811245,
+   "patients_post_cond_better": 28,
+   "n": 50
+  },
+  "post_rand": {
+   "median_paired_difference": -1.6827421309874921,
+   "patients_post_cond_better": 4,
+   "n": 10
+  }
+ },
+ "phase7_post_rand_budget": {
+  "per_seed": {
+   "2000": 50000,
+   "2001": 50000,
+   "2002": 50000
+  },
+  "budget": 50000,
+  "cost_hours_150x3": 34.24740624189376
+ },
+ "table_complete": true,
+ "PASS": true,
+ "provenance": {
+  "simulator_version": "1.1.0+34a5bb1f95e9",
+  "git_hash": "34a5bb1f95e98aa5ee077f03a300724a127845c1",
+  "config_path": "configs/phase6_td3.yaml",
+  "config_sha256": "e181d7bfbaaa10a861c02e7a75032dc4a5376bac41c3b03828a6d0a42dcee03b",
+  "seed": 2000,
+  "params": {},
+  "created_utc": "2026-12-09T12:37:30Z",
+  "python": "3.10.22",
+  "jax": "0.6.2",
+  "step": "6.5"
+ }
+}
