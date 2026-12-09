@@ -1,0 +1,11 @@
+post_rand: continuous 0.15 per-patient return (10 x 30 s), mean -167.8: -141.8, -182.1, -186.7, -135.5, -156.6, -166.9, -125.9, -198.3, -202.0, -182.0
+  seed 2000: 1/10 patients converged (last-3 mean -174.6 vs continuous -167.8); 181 min
+  seed 2001: 0/10 patients converged (last-3 mean -174.2 vs continuous -167.8); 183 min
+  seed 2002: 50,000 transitions per patient, mean return -177.7 (62 min)
+  seed 2002: 100,000 transitions per patient, mean return -177.5 (127 min)
+  seed 2002: 150,000 transitions per patient, mean return -175.3 (192 min)
+  seed 2002: 200,000 transitions per patient, mean return -175.8 (256 min)
+  seed 2002: 250,000 transitions per patient, mean return -173.6 (321 min)
+  seed 2002: 0/10 patients converged (last-3 mean -174.9 vs continuous -167.8); 321 min
+Phase 7 cost estimate: 22.8 min per patient per seed -> 1.1 h per test patient (3 seeds)
+STEP post_rand FAIL
