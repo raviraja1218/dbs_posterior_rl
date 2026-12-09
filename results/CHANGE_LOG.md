@@ -975,3 +975,12 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   fresh process, one 30 s episode on the first test patient built from its posterior summary only (posterior mean ->
   physical; post_cond gets the summary), networks 41,000,000 + i, episode seed 41,100,000; PASS = loads, widths
   13/33, finite, actions in [0,1], no failed episode. F2 final.pt hashes = checkpoint_selection.csv. F3 seal unchanged.
+- PHASE 7 START (claude/phase7_execution_plan.md). Seeds: numpy/torch from 3,000; simulation from 50,000,000.
+- Step 7.0 definitions (scripts/p7_0_post_rand_test.py, before the run; before unsealing): posterior-randomised RL for
+  the 150 test patients from their recordings only: each env and episode uses one of the patient's 1,000 posterior
+  samples (posteriors_test.npz, OFF); frozen Phase 6 recipe (phase6_td3.yaml; 10 patients x 25 envs; warm-up 10,000;
+  100-step episodes); budget 50,000 transitions per patient and seed (plan rule, step 6.5); seeds 2000-2002 (torch
+  3000 + 1000 run + patient index, numpy 3500 + 1000 run + group, networks 50,000,000 + 1,000,000 run + 10,000 group
+  + 256 episode + env, episode seeds 51,000,000 + 100,000 run + 1,000 group + episode). Final policy = the last
+  checkpoint (choosing by return would need a world; only posterior worlds are allowed before 7.1; no test truth
+  used). Seal verified before and after. Target: 450 frozen policies, seal unchanged.
