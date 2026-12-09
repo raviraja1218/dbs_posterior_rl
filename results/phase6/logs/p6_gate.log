@@ -1,0 +1,17 @@
+PASS  6.1 TD3 pilot on mean-field: rises and plateaus in 3 seeds, beats random and continuous  [setting 8; random -79.0, continuous -102.5; budget 250,000]
+FAIL  6.2 nominal RL converges in all 3 seeds  [last-3 means -158.9* / -158.3* / -158.6* vs continuous -153.9 (* not converged, 5 M cap)]
+PASS  6.2b plan's RL checks (reward scale, observations, action limits, episode length) [diagnostic]  [flags none; NO FAULT: tuned continuous DBS is close to optimal for the pre-registered reward (finding); resume runs unchanged]
+PASS  6.2c personalisation headroom [supplementary]  [gain -1.83 (-1.2 %), p 0.49]
+FAIL  6.3 prior-randomised RL converges in all 3 seeds  [last-3 means -167.0* / -160.1* / -160.0* vs continuous -153.9]
+PASS  6.4 posterior-conditioned RL converges in all 3 seeds  [last-3 means -153.7 / -153.9 / -153.5 vs continuous -153.9]
+PASS  6.4 main policy beats nominal RL on dev  [dev scores -155.2 vs -156.1; paired median +0.86, better in 27/50]
+FAIL  6.4b posterior-randomised RL (10 patients) converges  [converged [1, 0, 0] of 10 per seed; Phase 7 budget 50,000 (plan rule), cost 34 h]
+PASS  6.5 one frozen checkpoint per policy and seed; dev scores table complete  [39 frozen policies]
+PASS  Forward F1: every frozen policy runs on a test patient's summary (fresh process)  [39 policies, test patient P003]
+PASS  Forward F2: frozen files unchanged since selection  [39 files]
+PASS  Forward F3: seal unchanged  [2 files]
+GATE PASS  all four policies frozen
+GATE PASS  selection made without test data (dev evaluations only; test touched as summary in F1 only; seal unchanged)
+GATE PASS  seeds and configs logged
+GATE PASS  forward checks
+PHASE 6 GATE PASS WITH RECORDED DEVIATIONS
