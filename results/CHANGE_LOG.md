@@ -942,3 +942,21 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   50,000 (5); each checkpoint evaluated on its own patient, 10 x 30 s, true OFF parameters (networks 10,630,000 +
   10k + e, episode seed 10,640,000) vs continuous 0.15 on the same episodes; converged = same rule as 6.2-6.4 per
   patient; target all converge (unconverged recorded). Wall time measured -> Phase 7 per-test-patient cost estimate.
+- Step 6.4b posterior-randomised RL (results/phase6/logs/p6_post_rand.log): converged 1/10, 0/10, 0/10 patients
+  (seeds 2000-2002); last-3 means -174.6 / -174.2 / -174.9 vs continuous -167.8 on the same 10 patients (10 x 30 s).
+  STEP post_rand FAIL (on record). Laptop restart during the run: seeds 2000-2001 were complete, state files
+  intact, no interrupted save; seed 2002 ran after the restart (321 min vs ~182 for the others; the measured cost
+  is the mean over seeds). Measured 22.8 min per patient per seed.
+- DEVIATIONS found on re-reading claude/phase6_execution_plan.md at step 6.5 (recorded, not hidden): (1) the plan
+  fixes the per-patient post_rand budget by a rule (transitions at which the 10 dev patients' curves reach 95 % of
+  their final return); I trained with a fixed 250,000 (6.1 budget) instead. The plan's rule is applied now, at 6.5,
+  to the logged curves (checkpoints every 50,000, so the rule cannot resolve below 50,000) and fixes the Phase 7
+  per-patient budget and cost. (2) Plan's efficient batch 16 x 32; used 10 x 25 (only 10 patients). Neither
+  changes what was trained or any threshold.
+- Step 6.5 definitions (scripts/p6_5_dev_scores.py, before the run): selection per policy and seed = checkpoint with
+  the highest logged dev return (50 x 5; post_rand: per patient on its own 10 x 30 s), copied to final.pt; dev scores
+  on NEW seeds (networks 40,000,000 + 5p + e, episode seeds 40,100,000 + batch): no stimulation, 4 baselines,
+  nominal / prior_rand / post_cond x 3 seeds (50 x 5 x 30 s), post_rand x 3 seeds (its 10 patients); per patient
+  return, beta reduction, energy (and / continuous), |delta a|, safety hits, bursts > 400 ms (Phase 5 definitions);
+  policies also pooled over seeds (PREREGISTRATION unit). Comparisons descriptive (dev). Target: one frozen
+  checkpoint per policy and seed, table complete.
