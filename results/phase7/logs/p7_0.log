@@ -1,0 +1,104 @@
+PREREGISTRATION Sec. 2:
+## 2. Hypotheses
+- H1 Identifiability: from the six features, NPE gives calibrated posteriors (Sec. 4, step 3.5).
+  STN-GPe coupling, cortical drive to STN and dopamine loss have posterior shrinkage > 0.5;
+  several intrinsic parameters stay below 0.5. Shrinkage = 1 - var_posterior / var_prior,
+  averaged over patients. Classified on dev (step 4.4), confirmed on test (step 7.1).
+- H2 Control: on the 150 test patients, posterior-conditioned RL has a higher primary
+  endpoint than continuous 130 Hz DBS, single-threshold aDBS, dual-threshold aDBS, PI control,
+  nominal RL and posterior-randomized RL, and is not worse than prior-randomized RL.
+  Primary endpoint: per-patient mean episode return under the frozen reward (Sec. 5), mean of 20 episodes.
+  "Not worse" [D]: lower 95% bootstrap CI bound of the paired median difference > -5% of the
+  absolute median return of continuous DBS.
+- H3 Control-relevant subspace: control-relevant = total-order Sobol index S_T >= 0.1 for the
+  posterior-conditioned policy's return [D]. H3 holds if <= 4 parameters are control-relevant
+  and the control-relevant set differs from the identifiable set (overlap is partial, not complete).
+- H4 Robustness: drop = return in spiking world - return in fitted mean-field world, per test patient.
+  H4 holds if posterior-conditioned RL has a smaller drop than nominal RL (paired Wilcoxon, alpha 0.05).
+  Prior- and posterior-randomized RL drops are reported descriptively.
+Every hypothesis is reported whether it holds or not.
+
+PREREGISTRATION Sec. 4:
+## 4. Gate thresholds
+| Step | Threshold |
+|---|---|
+| 1.1 | Firing patterns and f-I curves within 10% of Kumaravelu et al. 2016 |
+| 1.2 | Firing rates within published mean +/- 50% per population per state [D], ranges transcribed from Kumaravelu 2016 into configs/phase1_sim.yaml before the first network run; beta band power ratio PD/healthy >= 2 [D]; beta peak (13-30 Hz) only in PD state |
+| 1.3 | 130 Hz DBS lowers beta power >= 50% vs no stimulation [D]; 20 Hz DBS lowers it < 20% [D]; recordings show 1/f background and beta peak |
+| 1.4 | < 5% change in rates and beta power when dt halved; JAX vs Brian2 within 5% on rates and peak frequency |
+| 1.5 | Mean-field model shows beta under dopamine loss; 100,000 spiking runs of 3-5 s in <= 48 h |
+| P1 fwd | >= 90% of 100 prior samples run without NaN/blow-up; amplitude changes every 100 ms run cleanly |
+| 2.2 | 0 NaN/inf; >= 90% of runs with rates in the 1.2 ranges; >= 30% show a beta peak [D]; the 5-95% envelope of prior predictive spectra contains the healthy and PD reference spectra of 1.2 [D] |
+| 2.4 | Validity rate within 2 percentage points of the pilot at 1k, 10k and full size; bank <= 40 GB; LFP at 1 kHz + features + parameters only |
+| 2.5 | 100% of files carry simulator hash, seed, config; 0 duplicate seeds |
+| 3.1 | All unit tests pass; peak frequency recovered within 1 Hz and exponent within 0.1 on test signals [D] |
+| 3.2 | 0 missing values; FOOOF R^2 >= 0.90 [D] for >= 95% of items; each feature correlates with >= 1 parameter (abs Spearman >= 0.1) [D] |
+| 3.4 | Estimator chosen by held-out bank log-probability only |
+| 3.5 | SBC: 1,000 held-out items, 20 rank bins per parameter, <= 1 bin outside the 99% binomial band [D]; coverage at nominal 50% and 90% >= nominal - 0.05 [D] |
+| 4.3 | Median log-spectral distance (1-100 Hz) of posterior predictive vs recording < 50% of the median distance between different dev patients [D] |
+| 4.4 | Identifiable = shrinkage > 0.5 |
+| 5.1 | Same seed -> identical episode; no crash in 1,000 random episodes |
+| 5.2 | Spiking environment >= 20 env-steps/s aggregate [D] (5 M steps within 3 days) |
+| 5.4 | Continuous DBS suppresses beta; threshold aDBS uses less energy with beta reduction within 10 points of continuous DBS [D] |
+
+PREREGISTRATION Sec. 7:
+## 7. Statistics (Phase 7)
+- Unit of analysis: one value per test patient, averaged over 20 episodes and 3 seeds.
+- H2: two-sided paired Wilcoxon signed-rank, posterior-conditioned RL vs each of the 7 other
+  controllers; Holm correction over these 7; alpha = 0.05.
+- Mixed-effects model: endpoint ~ controller + (1 | patient) (statsmodels MixedLM).
+- 95% percentile bootstrap CIs, 10,000 resamples over patients [D].
+- Effect size: matched-pairs rank-biserial correlation [D].
+- Secondary metrics reported descriptively: beta reduction, fraction of bursts > 400 ms,
+  energy relative to continuous DBS, thalamic relay error index, action smoothness, safety-limit hits.
+- Sobol (H3): SALib Saltelli sampling, total-order indices with bootstrap CIs.
+
+seal before: unchanged (2 files); 150 test patients, 15 groups x 3 seeds
+  seed 2000: group 1/15 done (0.6 h total so far)
+  seed 2000: group 2/15 done (1.1 h total so far)
+  seed 2000: group 3/15 done (1.6 h total so far)
+  seed 2000: group 4/15 done (2.2 h total so far)
+  seed 2000: group 5/15 done (2.7 h total so far)
+  seed 2000: group 6/15 done (3.2 h total so far)
+  seed 2000: group 7/15 done (3.8 h total so far)
+  seed 2000: group 8/15 done (4.3 h total so far)
+  seed 2000: group 9/15 done (4.8 h total so far)
+  seed 2000: group 10/15 done (5.3 h total so far)
+  seed 2000: group 11/15 done (5.9 h total so far)
+  seed 2000: group 12/15 done (6.4 h total so far)
+  seed 2000: group 13/15 done (6.9 h total so far)
+  seed 2000: group 14/15 done (7.5 h total so far)
+  seed 2000: group 15/15 done (8.0 h total so far)
+  seed 2001: group 1/15 done (8.5 h total so far)
+  seed 2001: group 2/15 done (9.1 h total so far)
+  seed 2001: group 3/15 done (9.6 h total so far)
+  seed 2001: group 4/15 done (10.1 h total so far)
+  seed 2001: group 5/15 done (10.7 h total so far)
+  seed 2001: group 6/15 done (11.2 h total so far)
+  seed 2001: group 7/15 done (11.7 h total so far)
+  seed 2001: group 8/15 done (12.3 h total so far)
+  seed 2001: group 9/15 done (12.8 h total so far)
+  seed 2001: group 10/15 done (13.3 h total so far)
+  seed 2001: group 11/15 done (13.8 h total so far)
+  seed 2001: group 12/15 done (14.4 h total so far)
+  seed 2001: group 13/15 done (14.9 h total so far)
+  seed 2001: group 14/15 done (15.4 h total so far)
+  seed 2001: group 15/15 done (16.1 h total so far)
+  seed 2002: group 1/15 done (16.6 h total so far)
+  seed 2002: group 2/15 done (17.1 h total so far)
+  seed 2002: group 3/15 done (17.7 h total so far)
+  seed 2002: group 4/15 done (18.2 h total so far)
+  seed 2002: group 5/15 done (18.7 h total so far)
+  seed 2002: group 6/15 done (19.3 h total so far)
+  seed 2002: group 7/15 done (19.8 h total so far)
+  seed 2002: group 8/15 done (20.3 h total so far)
+  seed 2002: group 9/15 done (20.9 h total so far)
+  seed 2002: group 10/15 done (21.4 h total so far)
+  seed 2002: group 11/15 done (21.9 h total so far)
+  seed 2002: group 12/15 done (22.4 h total so far)
+  seed 2002: group 13/15 done (23.0 h total so far)
+  seed 2002: group 14/15 done (23.7 h total so far)
+  seed 2002: group 15/15 done (24.2 h total so far)
+
+150 test patients x 3 seeds: 450 frozen policies; training return (posterior world, last 5 episodes) median -63.7; 24.2 h; retries 0; seal after unchanged
+STEP 7.0 PASS
