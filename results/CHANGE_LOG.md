@@ -984,3 +984,20 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   + 256 episode + env, episode seeds 51,000,000 + 100,000 run + 1,000 group + episode). Final policy = the last
   checkpoint (choosing by return would need a world; only posterior worlds are allowed before 7.1; no test truth
   used). Seal verified before and after. Target: 450 frozen policies, seal unchanged.
+- Step 7.0 result (results/phase7/logs/p7_0.log): PASS. 450 frozen policies (150 test patients x 3 seeds, 50,000
+  transitions each); training return in the posterior world (last 5 episodes of 10 s) median -63.7; 24.2 h; 0 retries;
+  seal unchanged before and after.
+- Step 7.1 definitions (scripts/p7_1_test_eval.py, before the run): UNSEALING logged once in
+  results/phase7/logs/unsealing.txt (UTC time; both sealed files' SHA-256 checked against sealing.txt BEFORE reading).
+  World: each test patient's true OFF parameters, new network per episode, 30 s, frozen reward; 20 episodes per patient
+  and controller (RL per seed, 3 seeds); networks 52,000,000 + 20 x patient index + episode (same for every controller),
+  episode seeds 52,100,000 + batch; batches <= 512, one per subprocess. Controllers: no stimulation, continuous, single,
+  dual, PI, nominal, prior_rand, post_cond (summary from the recording), post_rand (step 7.0). Primary: per-patient mean
+  return (H2). Secondary (PREREGISTRATION Sec. 7, descriptive): beta reduction, bursts > 400 ms, energy / continuous,
+  |delta a|, safety-limit hits. DEVIATION: the thalamic relay error index is not computable in the locked simulator
+  (the Kumaravelu network as implemented has no sensorimotor pulse input to thalamic cells, which the Rubin-Terman
+  index needs; adding it would change the locked Phase 1 simulator); the TC firing rate is reported as a labelled
+  substitute, read from the simulator's own population counts via an evaluation-only wrapper (identical simulation).
+  The Phase 6 dev table (6.5) also lacks this metric. H1 on test: mean shrinkage over the 150 test patients (OFF) > 0.5
+  (4.4 correction statistic); z-scores and recovery error vs the truths; H1 holds if g_stn_gpe, g_gpe_stn, g_ctx_stn
+  and pd all > 0.5 and >= 2 other parameters < 0.5.
