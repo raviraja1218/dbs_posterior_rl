@@ -1,0 +1,277 @@
+{
+ "unsealing_log": "results/phase7/logs/unsealing.txt",
+ "patients": 150,
+ "episodes_per_patient": 20,
+ "seeds": [
+  2000,
+  2001,
+  2002
+ ],
+ "controllers": [
+  "none",
+  "continuous",
+  "single",
+  "dual",
+  "pi",
+  "nominal/seed2000",
+  "nominal/seed2001",
+  "nominal/seed2002",
+  "prior_rand/seed2000",
+  "prior_rand/seed2001",
+  "prior_rand/seed2002",
+  "post_cond/seed2000",
+  "post_cond/seed2001",
+  "post_cond/seed2002",
+  "post_rand/seed2000",
+  "post_rand/seed2001",
+  "post_rand/seed2002"
+ ],
+ "episodes": 51000,
+ "complete": true,
+ "summary": {
+  "none": {
+   "n": 150,
+   "mean_return": -310.6283220988647,
+   "median_return": -311.65182778184396,
+   "median_beta_reduction": 0.0,
+   "median_energy_rel_continuous": 0.0,
+   "median_abs_action_change": 0.0,
+   "median_frac_bursts_gt_400ms": 0.011246047714860593,
+   "median_tc_rate_hz_substitute": 21.251833333333334,
+   "safety_limit_hits": 0,
+   "failed_episodes": 0
+  },
+  "continuous": {
+   "n": 150,
+   "mean_return": -160.8952650744599,
+   "median_return": -165.54790815164765,
+   "median_beta_reduction": 0.48004710887267604,
+   "median_energy_rel_continuous": 1.0,
+   "median_abs_action_change": 0.0,
+   "median_frac_bursts_gt_400ms": 0.0,
+   "median_tc_rate_hz_substitute": 13.544083333333331,
+   "safety_limit_hits": 0,
+   "failed_episodes": 0
+  },
+  "single": {
+   "n": 150,
+   "mean_return": -218.75940676666025,
+   "median_return": -219.74088790661713,
+   "median_beta_reduction": 0.30401252186908684,
+   "median_energy_rel_continuous": 0.47324995610366805,
+   "median_abs_action_change": 0.03413879871368408,
+   "median_frac_bursts_gt_400ms": 0.0,
+   "median_tc_rate_hz_substitute": 18.739916666666666,
+   "safety_limit_hits": 0,
+   "failed_episodes": 0
+  },
+  "dual": {
+   "n": 150,
+   "mean_return": -215.46464589868617,
+   "median_return": -216.90426341030863,
+   "median_beta_reduction": 0.31629735313428764,
+   "median_energy_rel_continuous": 0.8756480452121043,
+   "median_abs_action_change": 0.029845320619642735,
+   "median_frac_bursts_gt_400ms": 0.0,
+   "median_tc_rate_hz_substitute": 18.013166666666667,
+   "safety_limit_hits": 0,
+   "failed_episodes": 0
+  },
+  "pi": {
+   "n": 150,
+   "mean_return": -219.97807601970908,
+   "median_return": -220.24775779577345,
+   "median_beta_reduction": 0.3091334920837753,
+   "median_energy_rel_continuous": 1.134612975913021,
+   "median_abs_action_change": 0.04681599698960781,
+   "median_frac_bursts_gt_400ms": 0.0,
+   "median_tc_rate_hz_substitute": 18.253083333333336,
+   "safety_limit_hits": 0,
+   "failed_episodes": 0
+  },
+  "nominal": {
+   "n": 150,
+   "mean_return": -163.45448461942547,
+   "median_return": -165.64919162669094,
+   "median_beta_reduction": 0.4778011221635822,
+   "median_energy_rel_continuous": 1.384805842446565,
+   "median_abs_action_change": 0.025969713926315308,
+   "median_frac_bursts_gt_400ms": 0.0,
+   "median_tc_rate_hz_substitute": 13.560500000000001,
+   "safety_limit_hits": 0,
+   "failed_episodes": 0
+  },
+  "prior_rand": {
+   "n": 150,
+   "mean_return": -164.7262990737705,
+   "median_return": -167.62003205360858,
+   "median_beta_reduction": 0.4850741469828948,
+   "median_energy_rel_continuous": 1.7353006064689078,
+   "median_abs_action_change": 0.03187722712755203,
+   "median_frac_bursts_gt_400ms": 0.0,
+   "median_tc_rate_hz_substitute": 13.568583333333333,
+   "safety_limit_hits": 0,
+   "failed_episodes": 0
+  },
+  "post_rand": {
+   "n": 150,
+   "mean_return": -170.4957146455919,
+   "median_return": -171.2585314046491,
+   "median_beta_reduction": 0.4907346072345531,
+   "median_energy_rel_continuous": 3.191162420401939,
+   "median_abs_action_change": 0.06046373210847378,
+   "median_frac_bursts_gt_400ms": 0.0,
+   "median_tc_rate_hz_substitute": 13.557083333333333,
+   "safety_limit_hits": 0,
+   "failed_episodes": 0
+  },
+  "post_cond": {
+   "n": 150,
+   "mean_return": -161.2300569610143,
+   "median_return": -164.99706583955094,
+   "median_beta_reduction": 0.4825093070855682,
+   "median_energy_rel_continuous": 0.8724149903345286,
+   "median_abs_action_change": 0.004333201330155134,
+   "median_frac_bursts_gt_400ms": 0.0,
+   "median_tc_rate_hz_substitute": 13.549194444444444,
+   "safety_limit_hits": 0,
+   "failed_episodes": 0
+  }
+ },
+ "raw": "raw/test_episodes.parquet",
+ "H1_test": {
+  "rows": [
+   {
+    "parameter": "pd",
+    "mean_shrinkage_test": 0.4363020935467251,
+    "ci95_lo": 0.405572406468791,
+    "ci95_hi": 0.4658729527064864,
+    "identifiable_test": false,
+    "identifiable_dev": false,
+    "mean_z": -0.6042531584670653,
+    "sd_z": 0.5355424944389604,
+    "median_abs_error_unit": 0.1421824289371112
+   },
+   {
+    "parameter": "g_stn_gpe",
+    "mean_shrinkage_test": 0.035351651819896086,
+    "ci95_lo": 0.02986604606358747,
+    "ci95_hi": 0.040891819807594404,
+    "identifiable_test": false,
+    "identifiable_dev": false,
+    "mean_z": 0.005092908602581676,
+    "sd_z": 0.5766300281821907,
+    "median_abs_error_unit": 0.11541979426977353
+   },
+   {
+    "parameter": "g_gpe_stn",
+    "mean_shrinkage_test": 0.9406807319110871,
+    "ci95_lo": 0.9383993224808531,
+    "ci95_hi": 0.9428952847769058,
+    "identifiable_test": true,
+    "identifiable_dev": true,
+    "mean_z": -0.3700546783542805,
+    "sd_z": 0.5277945158120911,
+    "median_abs_error_unit": 0.028332473407119058
+   },
+   {
+    "parameter": "g_gpe_gpe",
+    "mean_shrinkage_test": 0.27039550592996486,
+    "ci95_lo": 0.25298160947308734,
+    "ci95_hi": 0.28893624754852787,
+    "identifiable_test": false,
+    "identifiable_dev": false,
+    "mean_z": 0.056362695928283864,
+    "sd_z": 0.5638544986194838,
+    "median_abs_error_unit": 0.0988683669979658
+   },
+   {
+    "parameter": "g_str_gpe",
+    "mean_shrinkage_test": 0.4923282288052792,
+    "ci95_lo": 0.47298938466085916,
+    "ci95_hi": 0.5133663563513399,
+    "identifiable_test": false,
+    "identifiable_dev": false,
+    "mean_z": -0.27656800964462136,
+    "sd_z": 0.5301711112099281,
+    "median_abs_error_unit": 0.08782130841466348
+   },
+   {
+    "parameter": "g_ctx_stn",
+    "mean_shrinkage_test": 0.37083464461059196,
+    "ci95_lo": 0.3519182503563752,
+    "ci95_hi": 0.39024323115430837,
+    "identifiable_test": false,
+    "identifiable_dev": false,
+    "mean_z": -0.3257327875474461,
+    "sd_z": 0.6044482243023758,
+    "median_abs_error_unit": 0.10950349103796686
+   },
+   {
+    "parameter": "g_gpi_th",
+    "mean_shrinkage_test": 0.29448217093394913,
+    "ci95_lo": 0.2642728510850085,
+    "ci95_hi": 0.32271772799781073,
+    "identifiable_test": false,
+    "identifiable_dev": false,
+    "mean_z": 0.4223755827673042,
+    "sd_z": 0.5304176024381547,
+    "median_abs_error_unit": 0.11840792756805957
+   },
+   {
+    "parameter": "I_stn_bias",
+    "mean_shrinkage_test": 0.05327450739418789,
+    "ci95_lo": 0.04579834339794513,
+    "ci95_hi": 0.06118196187906479,
+    "identifiable_test": false,
+    "identifiable_dev": false,
+    "mean_z": 0.4936419095853571,
+    "sd_z": 0.6360381973677841,
+    "median_abs_error_unit": 0.17675005125863558
+   },
+   {
+    "parameter": "I_gpe_app",
+    "mean_shrinkage_test": 0.8495803934974626,
+    "ci95_lo": 0.839301361645822,
+    "ci95_hi": 0.8593381361403776,
+    "identifiable_test": true,
+    "identifiable_dev": true,
+    "mean_z": -0.3522654645009849,
+    "sd_z": 0.5711213283193985,
+    "median_abs_error_unit": 0.048776104255710835
+   },
+   {
+    "parameter": "noise_sd",
+    "mean_shrinkage_test": 0.7648373538311098,
+    "ci95_lo": 0.7504293193740389,
+    "ci95_hi": 0.7779931285076191,
+    "identifiable_test": true,
+    "identifiable_dev": true,
+    "mean_z": 0.21355802875873758,
+    "sd_z": 0.4569130239835391,
+    "median_abs_error_unit": 0.04263933568727224
+   }
+  ],
+  "holds": false,
+  "named": [
+   "g_stn_gpe",
+   "g_gpe_stn",
+   "g_ctx_stn",
+   "pd"
+  ]
+ },
+ "deviation_thalamic_error_index": "not computable in the locked simulator; TC rate reported as a labelled substitute",
+ "PASS": true,
+ "provenance": {
+  "simulator_version": "1.1.0+bfa0e412d505",
+  "git_hash": "bfa0e412d505bfdbc1ec6aaf3e141b04377414a0",
+  "config_path": "configs/phase5_reward.yaml",
+  "config_sha256": "ac034b70ac27fed193f9a1c9f56c8c8689da9496507cfa13c0e22b0d43b16cde",
+  "seed": 3000,
+  "params": {},
+  "created_utc": "2026-12-11T05:16:20Z",
+  "python": "3.10.22",
+  "jax": "0.6.2",
+  "step": "7.1"
+ }
+}

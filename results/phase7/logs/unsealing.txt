@@ -1,0 +1,7 @@
+Step 7.1 UNSEALING of the test set (PREREGISTRATION: opened once, at step 7.1).
+unsealed_utc 2026-12-10T18:06:17Z
+commit bfa0e412d505bfdbc1ec6aaf3e141b04377414a0
+68037948d4bef7402f1dad26165c8e4e8d91d3ef30ff59e18f15303aa6426b4a  data/p2_cohort/test_SEALED/truth_SEALED.json  (matches sealing.txt)
+1de019fe0d1bbacf7881fbbe3a53afcfb933d4dbbe39255ecc6240380eed5b7f  data/p2_cohort/test_SEALED/clean_SEALED.npz  (matches sealing.txt)
+resumed 2026-12-11T03:13:59Z: checksums still match
+resumed 2026-12-11T03:30:15Z: checksums still match

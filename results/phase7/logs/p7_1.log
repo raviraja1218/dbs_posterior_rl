@@ -1,0 +1,82 @@
+PREREGISTRATION Sec. 2:
+## 2. Hypotheses
+- H1 Identifiability: from the six features, NPE gives calibrated posteriors (Sec. 4, step 3.5).
+  STN-GPe coupling, cortical drive to STN and dopamine loss have posterior shrinkage > 0.5;
+  several intrinsic parameters stay below 0.5. Shrinkage = 1 - var_posterior / var_prior,
+  averaged over patients. Classified on dev (step 4.4), confirmed on test (step 7.1).
+- H2 Control: on the 150 test patients, posterior-conditioned RL has a higher primary
+  endpoint than continuous 130 Hz DBS, single-threshold aDBS, dual-threshold aDBS, PI control,
+  nominal RL and posterior-randomized RL, and is not worse than prior-randomized RL.
+  Primary endpoint: per-patient mean episode return under the frozen reward (Sec. 5), mean of 20 episodes.
+  "Not worse" [D]: lower 95% bootstrap CI bound of the paired median difference > -5% of the
+  absolute median return of continuous DBS.
+- H3 Control-relevant subspace: control-relevant = total-order Sobol index S_T >= 0.1 for the
+  posterior-conditioned policy's return [D]. H3 holds if <= 4 parameters are control-relevant
+  and the control-relevant set differs from the identifiable set (overlap is partial, not complete).
+- H4 Robustness: drop = return in spiking world - return in fitted mean-field world, per test patient.
+  H4 holds if posterior-conditioned RL has a smaller drop than nominal RL (paired Wilcoxon, alpha 0.05).
+  Prior- and posterior-randomized RL drops are reported descriptively.
+Every hypothesis is reported whether it holds or not.
+
+PREREGISTRATION Sec. 7:
+## 7. Statistics (Phase 7)
+- Unit of analysis: one value per test patient, averaged over 20 episodes and 3 seeds.
+- H2: two-sided paired Wilcoxon signed-rank, posterior-conditioned RL vs each of the 7 other
+  controllers; Holm correction over these 7; alpha = 0.05.
+- Mixed-effects model: endpoint ~ controller + (1 | patient) (statsmodels MixedLM).
+- 95% percentile bootstrap CIs, 10,000 resamples over patients [D].
+- Effect size: matched-pairs rank-biserial correlation [D].
+- Secondary metrics reported descriptively: beta reduction, fraction of bursts > 400 ms,
+  energy relative to continuous DBS, thalamic relay error index, action smoothness, safety-limit hits.
+- Sobol (H3): SALib Saltelli sampling, total-order indices with bootstrap CIs.
+
+resume: test set already unsealed (unsealed_utc 2026-12-10T18:06:17Z); checksums still match
+150 test patients, 17 controller runs (5 baselines incl. no stimulation, 4 RL x 3 seeds), 20 episodes each: 51,000 episodes in 100 batches
+H1 on test (mean shrinkage over patients, > 0.5):
+  g_gpe_stn   0.941 [0.938, 0.943] identifiable True  (dev True); mean z -0.37; median |error| 0.028
+  I_gpe_app   0.850 [0.839, 0.859] identifiable True  (dev True); mean z -0.35; median |error| 0.049
+  noise_sd    0.765 [0.750, 0.778] identifiable True  (dev True); mean z +0.21; median |error| 0.043
+  g_str_gpe   0.492 [0.473, 0.513] identifiable False (dev False); mean z -0.28; median |error| 0.088
+  pd          0.436 [0.406, 0.466] identifiable False (dev False); mean z -0.60; median |error| 0.142
+  g_ctx_stn   0.371 [0.352, 0.390] identifiable False (dev False); mean z -0.33; median |error| 0.110
+  g_gpi_th    0.294 [0.264, 0.323] identifiable False (dev False); mean z +0.42; median |error| 0.118
+  g_gpe_gpe   0.270 [0.253, 0.289] identifiable False (dev False); mean z +0.06; median |error| 0.099
+  I_stn_bias  0.053 [0.046, 0.061] identifiable False (dev False); mean z +0.49; median |error| 0.177
+  g_stn_gpe   0.035 [0.030, 0.041] identifiable False (dev False); mean z +0.01; median |error| 0.115
+  H1 (named: STN-GPe coupling, cortical drive, dopamine loss > 0.5; >= 2 others < 0.5): DOES NOT HOLD [g_stn_gpe False, g_gpe_stn True, g_ctx_stn False, pd False]
+  batch 5/100 done, 0 min
+  batch 10/100 done, 0 min
+  batch 15/100 done, 0 min
+  batch 20/100 done, 0 min
+  batch 25/100 done, 0 min
+  batch 30/100 done, 0 min
+  batch 35/100 done, 0 min
+  batch 40/100 done, 0 min
+  batch 45/100 done, 0 min
+  batch 50/100 done, 0 min
+  batch 55/100 done, 0 min
+  batch 60/100 done, 0 min
+  batch 65/100 done, 0 min
+  batch 70/100 done, 0 min
+  batch 75/100 done, 0 min
+  batch 80/100 done, 20 min
+  batch 85/100 done, 39 min
+  batch 90/100 done, 59 min
+  batch 95/100 done, 83 min
+  batch 100/100 done, 105 min
+
+Test scores (150 patients x 20 episodes x 30 s; RL pooled over 3 seeds), descriptive (tests in 7.5):
+  controller    return beta red. energy/cont   |da|  >400ms  TC Hz*  limit failed
+  none          -310.6      0.0%        0.00  0.000    0.01    21.3      0      0
+  continuous    -160.9     48.0%        1.00  0.000    0.00    13.5      0      0
+  single        -218.8     30.4%        0.47  0.034    0.00    18.7      0      0
+  dual          -215.5     31.6%        0.88  0.030    0.00    18.0      0      0
+  pi            -220.0     30.9%        1.13  0.047    0.00    18.3      0      0
+  nominal       -163.5     47.8%        1.38  0.026    0.00    13.6      0      0
+  prior_rand    -164.7     48.5%        1.74  0.032    0.00    13.6      0      0
+  post_rand     -170.5     49.1%        3.19  0.060    0.00    13.6      0      0
+  post_cond     -161.2     48.3%        0.87  0.004    0.00    13.5      0      0
+  * TC firing rate: substitute for the thalamic relay error index (not computable in the locked simulator).
+
+raw episodes: raw/test_episodes.parquet; per-patient table: tables/test_scores_per_patient.csv
+STEP 7.1 PASS (all evaluations complete; per-patient averages saved; H1 on test recorded)
