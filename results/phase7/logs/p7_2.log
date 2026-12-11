@@ -161,3 +161,15 @@ Pavlides DBS gain 0.7395541940841037 (configs/phase5_pavlides_dbs.yaml); 150 tes
   mean-field batch 80/94 done, 772 min
   mean-field batch 90/94 done, 776 min
   mean-field batch 94/94 done, 777 min
+Pavlides DBS gain 0.7395541940841037 (configs/phase5_pavlides_dbs.yaml); 150 test patients
+  fits: 141/150 usable; failures ['P010', 'P027', 'P105', 'P132', 'P143', 'P150', 'P171', 'P172', 'P174']; within tolerance 77/150; 0 min
+  mean-field batch 10/94 done, 0 min
+  mean-field batch 20/94 done, 0 min
+  mean-field batch 30/94 done, 0 min
+  mean-field batch 40/94 done, 0 min
+  mean-field batch 50/94 done, 0 min
+  mean-field batch 60/94 done, 0 min
+  mean-field batch 70/94 done, 0 min
+  mean-field batch 80/94 done, 0 min
+  mean-field batch 90/94 done, 0 min
+  mean-field batch 94/94 done, 0 min
