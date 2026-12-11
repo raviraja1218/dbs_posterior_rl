@@ -1001,3 +1001,19 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   The Phase 6 dev table (6.5) also lacks this metric. H1 on test: mean shrinkage over the 150 test patients (OFF) > 0.5
   (4.4 correction statistic); z-scores and recovery error vs the truths; H1 holds if g_stn_gpe, g_gpe_stn, g_ctx_stn
   and pd all > 0.5 and >= 2 other parameters < 0.5.
+- Step 7.1 result (results/phase7/logs/p7_1.log): PASS. Unsealed 2026-12-10T18:06:17Z (checksums matched); laptop
+  restart during the run: 75/100 batches saved, resumed (resume line appended to unsealing.txt), no batch lost.
+  51,000 episodes, 0 failed, 0 safety-limit hits. Test per-patient means (return; median beta reduction; energy /
+  continuous; |da|): none -310.6; continuous -160.9, 48.0 %, 1.00; single -218.8, 30.4 %, 0.47; dual -215.5, 31.6 %,
+  0.88; PI -220.0, 30.9 %, 1.13; nominal -163.5, 47.8 %, 1.38; prior_rand -164.7, 48.5 %, 1.74; post_rand -170.5,
+  49.1 %, 3.19; post_cond -161.2, 48.3 %, 0.87, 0.004. TC rate (substitute): none 21.3 Hz, stimulated 13.5-18.7 Hz.
+  H1 on test: identifiable (mean shrinkage > 0.5) g_gpe_stn 0.941, I_gpe_app 0.850, noise_sd 0.765; all 10 parameters
+  classified as on dev; named: g_stn_gpe 0.035, g_ctx_stn 0.371, pd 0.436 -> H1 DOES NOT HOLD (partly: g_gpe_stn only).
+  Mean z within -0.60 (pd) to +0.49.
+- Step 7.2 definitions (scripts/p7_2_robustness.py, before the run): Pavlides fit per test patient exactly as 5.1b
+  (meanfield_fit.fit_spec, pavlides_spec, locked defaults); target = six_features of the clean OFF LFP
+  (clean_SEALED.npz, unsealed at 7.1); fit seed 60,000 + patient index; fit failure (5.1b C1) = any non-finite
+  fresh-draw error -> listed, excluded from H4. World: fitted model, DBS gain from configs/phase5_pavlides_dbs.yaml
+  (0.7396), LFP x fitted output scale, frozen environment/device (sigma_ref 12.0)/reward/observation, via an
+  evaluation-only backend adapter. Protocol as 7.1 (all controllers, 20 x 30 s, RL x 3 seeds), episode seeds
+  53,100,000 + batch. Drop = spiking return (7.1) - mean-field return per patient and controller; H4 tested in 7.5.
