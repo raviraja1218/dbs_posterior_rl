@@ -1,0 +1,73 @@
+150 test patients; simulated ablations ['no_aperiodic', 'no_posterior', 'shrunken', 'noise_artifact', 'latency_25ms', 'latency_50ms', 'band_power_only'] (25,500 episodes, 53 batches); lambda ablation [0.25, 1.0] from the 7.1 episodes
+  batch 1/53 (no_aperiodic) done, 4 min
+  batch 2/53 (no_aperiodic) done, 8 min
+  batch 3/53 (no_aperiodic) done, 12 min
+  batch 4/53 (no_aperiodic) done, 16 min
+  batch 5/53 (no_aperiodic) done, 20 min
+  batch 6/53 (no_aperiodic) done, 24 min
+  batch 7/53 (no_aperiodic) done, 28 min
+  batch 8/53 (no_aperiodic) done, 32 min
+  batch 9/53 (no_aperiodic) done, 36 min
+  batch 10/53 (no_posterior) done, 40 min
+  batch 11/53 (no_posterior) done, 44 min
+  batch 12/53 (no_posterior) done, 48 min
+  batch 13/53 (no_posterior) done, 52 min
+  batch 14/53 (no_posterior) done, 56 min
+  batch 15/53 (shrunken) done, 60 min
+  batch 16/53 (shrunken) done, 64 min
+  batch 17/53 (shrunken) done, 68 min
+  batch 18/53 (shrunken) done, 72 min
+  batch 19/53 (shrunken) done, 76 min
+  batch 20/53 (noise_artifact) done, 80 min
+  batch 21/53 (noise_artifact) done, 84 min
+  batch 22/53 (noise_artifact) done, 88 min
+  batch 23/53 (noise_artifact) done, 93 min
+  batch 24/53 (noise_artifact) done, 103 min
+  batch 25/53 (noise_artifact) done, 118 min
+  batch 26/53 (noise_artifact) done, 123 min
+  batch 27/53 (noise_artifact) done, 127 min
+  batch 28/53 (noise_artifact) done, 131 min
+  batch 29/53 (noise_artifact) done, 135 min
+  batch 30/53 (noise_artifact) done, 139 min
+  batch 31/53 (latency_25ms) done, 144 min
+  batch 32/53 (latency_25ms) done, 148 min
+  batch 33/53 (latency_25ms) done, 153 min
+  batch 34/53 (latency_25ms) done, 158 min
+  batch 35/53 (latency_25ms) done, 165 min
+  batch 36/53 (latency_25ms) done, 170 min
+  batch 37/53 (latency_25ms) done, 175 min
+  batch 38/53 (latency_25ms) done, 179 min
+  batch 39/53 (latency_25ms) done, 185 min
+  batch 40/53 (latency_50ms) done, 191 min
+  batch 41/53 (latency_50ms) done, 196 min
+  batch 42/53 (latency_50ms) done, 200 min
+  batch 43/53 (latency_50ms) done, 204 min
+  batch 44/53 (latency_50ms) done, 209 min
+  batch 45/53 (latency_50ms) done, 213 min
+  batch 46/53 (latency_50ms) done, 217 min
+  batch 47/53 (latency_50ms) done, 221 min
+  batch 48/53 (latency_50ms) done, 226 min
+  batch 49/53 (band_power_only) done, 230 min
+  batch 50/53 (band_power_only) done, 234 min
+  batch 51/53 (band_power_only) done, 238 min
+  batch 52/53 (band_power_only) done, 243 min
+  batch 53/53 (band_power_only) done, 248 min
+
+Ablation - main (paired per patient; RL pooled over seeds; median [95 % bootstrap CI]):
+  no_aperiodic     post_cond     -0.79 [  -2.24,   +1.14]  (return -161.0, n 150)
+  no_aperiodic     nominal       -0.16 [  -1.81,   +1.23]  (return -163.7, n 150)
+  no_posterior     post_cond     -0.68 [  -1.72,   +0.97]  (return -161.1, n 150)
+  shrunken         post_cond     -0.62 [  -1.68,   +0.40]  (return -162.4, n 150)
+  noise_artifact   post_cond    -33.25 [ -35.16,  -30.44]  (return -195.1, n 150)
+  noise_artifact   nominal      -32.48 [ -35.62,  -29.31]  (return -197.2, n 150)
+  noise_artifact   continuous   -33.62 [ -37.48,  -29.23]  (return -195.0, n 150)
+  latency_25ms     post_cond     -0.30 [  -1.72,   +1.21]  (return -161.9, n 150)
+  latency_25ms     nominal       +0.50 [  -0.75,   +1.85]  (return -163.5, n 150)
+  latency_50ms     post_cond     +0.43 [  -1.03,   +2.00]  (return -161.1, n 150)
+  latency_50ms     nominal       -0.47 [  -1.54,   +1.73]  (return -163.5, n 150)
+  band_power_only  post_cond     +0.31 [  -1.37,   +1.47]  (return -161.4, n 150)
+  lambda 0.25: post_cond - continuous median -0.54 (better 70/150); post_cond - nominal +1.75 (better 97/150)
+  lambda 1.0: post_cond - continuous median -0.04 (better 75/150); post_cond - nominal +4.10 (better 117/150)
+
+failed episodes: 0
+STEP 7.3 PASS (every ablation run on all test patients)
