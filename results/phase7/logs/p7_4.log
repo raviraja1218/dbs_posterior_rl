@@ -1,0 +1,68 @@
+Sobol design: N 512, 6144 parameter sets x 4 controller runs = 24,576 episodes in 48 batches
+  batch 1/48 done, 5 min
+  batch 2/48 done, 10 min
+  batch 3/48 done, 14 min
+  batch 4/48 done, 19 min
+  batch 5/48 done, 23 min
+  batch 6/48 done, 27 min
+  batch 7/48 done, 31 min
+  batch 8/48 done, 35 min
+  batch 9/48 done, 39 min
+  batch 10/48 done, 43 min
+  batch 11/48 done, 47 min
+  batch 12/48 done, 51 min
+  batch 13/48 done, 56 min
+  batch 14/48 done, 60 min
+  batch 15/48 done, 64 min
+  batch 16/48 done, 68 min
+  batch 17/48 done, 72 min
+  batch 18/48 done, 76 min
+  batch 19/48 done, 80 min
+  batch 20/48 done, 84 min
+  batch 21/48 done, 88 min
+  batch 22/48 done, 92 min
+  batch 23/48 done, 96 min
+  batch 24/48 done, 100 min
+  batch 25/48 done, 105 min
+  batch 26/48 done, 109 min
+  batch 27/48 done, 113 min
+  batch 28/48 done, 118 min
+  batch 29/48 done, 123 min
+  batch 30/48 done, 128 min
+  batch 31/48 done, 134 min
+  batch 32/48 done, 138 min
+  batch 33/48 done, 142 min
+  batch 34/48 done, 147 min
+  batch 35/48 done, 152 min
+  batch 36/48 done, 156 min
+  batch 37/48 done, 160 min
+  batch 38/48 done, 165 min
+  batch 39/48 done, 169 min
+  batch 40/48 done, 173 min
+  batch 41/48 done, 177 min
+  batch 42/48 done, 181 min
+  batch 43/48 done, 185 min
+  batch 44/48 done, 189 min
+  batch 45/48 done, 193 min
+  batch 46/48 done, 197 min
+  batch 47/48 done, 201 min
+  batch 48/48 done, 205 min
+episode-noise floor of ST (7.1 within-patient episode variance / 3 seeds / Var(Y)): 0.079
+
+Total-order Sobol indices of the return (6144 sets; post_cond pooled over 3 seeds; 95 % CI half-width):
+  parameter    ST post_cond      S1  ST continuous  shrinkage  relevant identifiable
+  noise_sd      0.896 ±0.100   0.632    0.924 ±0.107      0.768      True         True
+  g_str_gpe     0.256 ±0.040   0.020    0.341 ±0.046      0.492      True        False
+  I_gpe_app     0.246 ±0.039   0.009    0.332 ±0.052      0.840      True         True
+  pd            0.245 ±0.045   0.013    0.347 ±0.060      0.468      True        False
+  g_gpe_stn     0.240 ±0.049   0.041    0.408 ±0.080      0.937      True         True
+  g_gpi_th      0.219 ±0.033   0.000    0.367 ±0.058      0.299      True        False
+  g_gpe_gpe     0.203 ±0.034  -0.014    0.342 ±0.055      0.292      True        False
+  g_stn_gpe     0.203 ±0.028   0.043    0.299 ±0.041      0.030      True        False
+  I_stn_bias    0.191 ±0.030   0.009    0.317 ±0.058      0.055      True        False
+  g_ctx_stn     0.161 ±0.025   0.003    0.294 ±0.042      0.358      True        False
+  control-relevant (ST >= 0.1): ['I_gpe_app', 'I_stn_bias', 'g_ctx_stn', 'g_gpe_gpe', 'g_gpe_stn', 'g_gpi_th', 'g_stn_gpe', 'g_str_gpe', 'noise_sd', 'pd']; identifiable: ['I_gpe_app', 'g_gpe_stn', 'noise_sd']; overlap ['I_gpe_app', 'g_gpe_stn', 'noise_sd']
+  H3 (<= 4 control-relevant and the set differs from the identifiable set): DOES NOT HOLD
+
+failed episodes: 0
+STEP 7.4 PASS (Sobol indices with CIs for every parameter; map drawn)
