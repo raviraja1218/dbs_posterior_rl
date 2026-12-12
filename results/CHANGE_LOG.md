@@ -1041,3 +1041,18 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   50 ms (previous amplitude holds for the first 25 / 50 ms of each 100 ms step; post_cond, nominal); A7
   band_power_only (summary from npe_bp.pt on test_BP_off, 1,000 samples, torch seed 3300, + aperiodic inputs as A1;
   post_cond). Metric: per-patient mean return; delta = ablation - main (paired), median and 95 % bootstrap CI.
+- Step 7.3 result (results/phase7/logs/p7_3.log): PASS. 150/150 patients per ablation, 0 failed episodes. Ablation -
+  main (median [95 % CI]): no_aperiodic post_cond -0.79 [-2.24, +1.14], nominal -0.16; no_posterior post_cond -0.68
+  [-1.72, +0.97]; shrunken post_cond -0.62 [-1.68, +0.40]; noise_artifact post_cond -33.25, nominal -32.48,
+  continuous -33.62; latency 25 ms post_cond -0.30, nominal +0.50; 50 ms post_cond +0.43, nominal -0.47;
+  band_power_only post_cond +0.31 [-1.37, +1.47]. Lambda 0.25: post_cond - continuous -0.54 (70/150), - nominal +1.75
+  (97/150); lambda 1.0: - continuous -0.04 (75/150), - nominal +4.10 (117/150). FINDING: removing or distorting the
+  posterior input has no measurable effect on test return; the policy's advantages (energy, smoothness) come from
+  training across dev posteriors, not from the patient-specific summary at test time (reported, consistent with 6.2c).
+- Step 7.4 definitions (scripts/p7_4_sobol.py, before the run): SALib sobol sampling (calc_second_order False, N 512,
+  seed 3400) over the 10 parameters in the prior-v2 unit cube -> 6,144 sets; one 30 s spiking episode per set and
+  controller (networks 55,000,000 + set, same for all controllers; episode seeds 55,100,000 + batch); post_cond (3
+  seeds, Y = mean over seeds; input = typical posterior: means = set values, log-SDs = median test OFF log-SD;
+  approximation recorded) and continuous (reference). SALib analyze (1,000 resamples, 95 % CI, seed 3400): S1, ST.
+  Episode-noise floor of ST estimated from 7.1 and reported. H3: control-relevant = ST >= 0.1; holds if <= 4 and the
+  set differs from the identifiable set (dev H1). Map: dev mean shrinkage (x) vs ST (y) -> Fig 5.
