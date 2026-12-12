@@ -1,167 +1,4 @@
 Pavlides DBS gain 0.7395541940841037 (configs/phase5_pavlides_dbs.yaml); 150 test patients
-  fitting (0/150 done) ...
-    fit 1/150 P003: max normalised error 1.05 (within tolerance False), 298 s
-    fit 2/150 P005: max normalised error 1.45 (within tolerance False), 300 s
-    fit 3/150 P006: max normalised error 2.84 (within tolerance False), 316 s
-    fit 4/150 P008: max normalised error 0.72 (within tolerance True), 288 s
-    fit 5/150 P009: max normalised error 0.83 (within tolerance True), 311 s
-    fit 6/150 P010: max normalised error inf (within tolerance False), 283 s
-    fit 7/150 P011: max normalised error 1.21 (within tolerance False), 291 s
-    fit 8/150 P012: max normalised error 3.20 (within tolerance False), 290 s
-    fit 9/150 P013: max normalised error 1.41 (within tolerance False), 293 s
-    fit 10/150 P014: max normalised error 0.99 (within tolerance True), 299 s
-    fit 11/150 P015: max normalised error 0.59 (within tolerance True), 297 s
-    fit 12/150 P016: max normalised error 0.53 (within tolerance True), 294 s
-    fit 13/150 P017: max normalised error 1.92 (within tolerance False), 305 s
-    fit 14/150 P018: max normalised error 0.79 (within tolerance True), 288 s
-    fit 15/150 P019: max normalised error 3.41 (within tolerance False), 292 s
-    fit 16/150 P022: max normalised error 2.93 (within tolerance False), 275 s
-    fit 17/150 P024: max normalised error 0.79 (within tolerance True), 293 s
-    fit 18/150 P026: max normalised error 0.91 (within tolerance True), 289 s
-    fit 19/150 P027: max normalised error inf (within tolerance False), 278 s
-    fit 20/150 P028: max normalised error 0.97 (within tolerance True), 293 s
-    fit 21/150 P031: max normalised error 0.92 (within tolerance True), 298 s
-    fit 22/150 P032: max normalised error 0.86 (within tolerance True), 288 s
-    fit 23/150 P033: max normalised error 0.92 (within tolerance True), 304 s
-    fit 24/150 P034: max normalised error 0.58 (within tolerance True), 282 s
-    fit 25/150 P035: max normalised error 1.73 (within tolerance False), 303 s
-    fit 26/150 P036: max normalised error 0.81 (within tolerance True), 299 s
-    fit 27/150 P037: max normalised error 5.44 (within tolerance False), 267 s
-    fit 28/150 P039: max normalised error 0.54 (within tolerance True), 311 s
-    fit 29/150 P040: max normalised error 0.48 (within tolerance True), 298 s
-    fit 30/150 P041: max normalised error 8.35 (within tolerance False), 280 s
-    fit 31/150 P042: max normalised error 0.84 (within tolerance True), 301 s
-    fit 32/150 P043: max normalised error 0.59 (within tolerance True), 297 s
-    fit 33/150 P044: max normalised error 0.47 (within tolerance True), 287 s
-    fit 34/150 P046: max normalised error 1.52 (within tolerance False), 292 s
-    fit 35/150 P048: max normalised error 4.41 (within tolerance False), 294 s
-    fit 36/150 P049: max normalised error 0.65 (within tolerance True), 288 s
-    fit 37/150 P050: max normalised error 1.15 (within tolerance False), 294 s
-    fit 38/150 P052: max normalised error 0.62 (within tolerance True), 289 s
-    fit 39/150 P053: max normalised error 2.69 (within tolerance False), 288 s
-    fit 40/150 P055: max normalised error 0.46 (within tolerance True), 290 s
-    fit 41/150 P056: max normalised error 0.65 (within tolerance True), 285 s
-    fit 42/150 P058: max normalised error 2.21 (within tolerance False), 296 s
-    fit 43/150 P059: max normalised error 1.26 (within tolerance False), 308 s
-    fit 44/150 P060: max normalised error 0.94 (within tolerance True), 292 s
-    fit 45/150 P062: max normalised error 1.45 (within tolerance False), 296 s
-    fit 46/150 P063: max normalised error 0.78 (within tolerance True), 304 s
-    fit 47/150 P065: max normalised error 1.11 (within tolerance False), 281 s
-    fit 48/150 P066: max normalised error 0.94 (within tolerance True), 303 s
-    fit 49/150 P067: max normalised error 0.73 (within tolerance True), 312 s
-    fit 50/150 P068: max normalised error 1.34 (within tolerance False), 286 s
-    fit 51/150 P069: max normalised error 0.43 (within tolerance True), 290 s
-    fit 52/150 P070: max normalised error 0.37 (within tolerance True), 300 s
-    fit 53/150 P071: max normalised error 0.34 (within tolerance True), 299 s
-    fit 54/150 P073: max normalised error 0.90 (within tolerance True), 310 s
-    fit 55/150 P074: max normalised error 0.68 (within tolerance True), 316 s
-    fit 56/150 P076: max normalised error 0.56 (within tolerance True), 310 s
-    fit 57/150 P077: max normalised error 0.83 (within tolerance True), 301 s
-    fit 58/150 P078: max normalised error 0.75 (within tolerance True), 312 s
-    fit 59/150 P079: max normalised error 0.86 (within tolerance True), 312 s
-    fit 60/150 P082: max normalised error 0.44 (within tolerance True), 301 s
-    fit 61/150 P083: max normalised error 0.85 (within tolerance True), 302 s
-    fit 62/150 P084: max normalised error 0.70 (within tolerance True), 294 s
-    fit 63/150 P085: max normalised error 2.30 (within tolerance False), 307 s
-    fit 64/150 P086: max normalised error 1.30 (within tolerance False), 280 s
-    fit 65/150 P087: max normalised error 0.78 (within tolerance True), 307 s
-    fit 66/150 P088: max normalised error 0.70 (within tolerance True), 300 s
-    fit 67/150 P089: max normalised error 1.29 (within tolerance False), 298 s
-    fit 68/150 P090: max normalised error 0.86 (within tolerance True), 304 s
-    fit 69/150 P091: max normalised error 1.02 (within tolerance False), 306 s
-    fit 70/150 P092: max normalised error 0.79 (within tolerance True), 317 s
-    fit 71/150 P093: max normalised error 1.85 (within tolerance False), 315 s
-    fit 72/150 P094: max normalised error 3.59 (within tolerance False), 296 s
-    fit 73/150 P095: max normalised error 0.45 (within tolerance True), 315 s
-    fit 74/150 P096: max normalised error 0.89 (within tolerance True), 315 s
-    fit 75/150 P097: max normalised error 1.23 (within tolerance False), 322 s
-    fit 76/150 P099: max normalised error 1.09 (within tolerance False), 287 s
-    fit 77/150 P100: max normalised error 5.69 (within tolerance False), 284 s
-    fit 78/150 P101: max normalised error 1.46 (within tolerance False), 293 s
-    fit 79/150 P103: max normalised error 3.44 (within tolerance False), 289 s
-    fit 80/150 P104: max normalised error 0.69 (within tolerance True), 293 s
-    fit 81/150 P105: max normalised error inf (within tolerance False), 291 s
-    fit 82/150 P106: max normalised error 1.02 (within tolerance False), 315 s
-    fit 83/150 P108: max normalised error 0.76 (within tolerance True), 299 s
-    fit 84/150 P109: max normalised error 0.63 (within tolerance True), 310 s
-    fit 85/150 P110: max normalised error 0.70 (within tolerance True), 290 s
-    fit 86/150 P111: max normalised error 0.56 (within tolerance True), 280 s
-    fit 87/150 P112: max normalised error 0.58 (within tolerance True), 286 s
-    fit 88/150 P115: max normalised error 0.87 (within tolerance True), 300 s
-    fit 89/150 P117: max normalised error 1.08 (within tolerance False), 287 s
-    fit 90/150 P118: max normalised error 0.95 (within tolerance True), 283 s
-    fit 91/150 P119: max normalised error 4.03 (within tolerance False), 274 s
-    fit 92/150 P121: max normalised error 1.02 (within tolerance False), 304 s
-    fit 93/150 P122: max normalised error 0.66 (within tolerance True), 289 s
-    fit 94/150 P123: max normalised error 2.19 (within tolerance False), 300 s
-    fit 95/150 P124: max normalised error 1.32 (within tolerance False), 301 s
-    fit 96/150 P125: max normalised error 0.96 (within tolerance True), 287 s
-    fit 97/150 P128: max normalised error 0.52 (within tolerance True), 292 s
-    fit 98/150 P130: max normalised error 1.02 (within tolerance False), 298 s
-    fit 99/150 P132: max normalised error inf (within tolerance False), 288 s
-    fit 100/150 P135: max normalised error 0.82 (within tolerance True), 289 s
-    fit 101/150 P136: max normalised error 0.77 (within tolerance True), 303 s
-    fit 102/150 P137: max normalised error 1.01 (within tolerance False), 297 s
-    fit 103/150 P139: max normalised error 1.48 (within tolerance False), 278 s
-    fit 104/150 P140: max normalised error 0.47 (within tolerance True), 304 s
-    fit 105/150 P142: max normalised error 1.01 (within tolerance False), 311 s
-    fit 106/150 P143: max normalised error inf (within tolerance False), 284 s
-    fit 107/150 P144: max normalised error 0.64 (within tolerance True), 311 s
-    fit 108/150 P145: max normalised error 0.67 (within tolerance True), 306 s
-    fit 109/150 P147: max normalised error 2.03 (within tolerance False), 299 s
-    fit 110/150 P148: max normalised error 0.89 (within tolerance True), 313 s
-    fit 111/150 P149: max normalised error 0.63 (within tolerance True), 317 s
-    fit 112/150 P150: max normalised error inf (within tolerance False), 294 s
-    fit 113/150 P151: max normalised error 1.03 (within tolerance False), 296 s
-    fit 114/150 P152: max normalised error 1.13 (within tolerance False), 293 s
-    fit 115/150 P154: max normalised error 2.54 (within tolerance False), 290 s
-    fit 116/150 P155: max normalised error 1.89 (within tolerance False), 315 s
-    fit 117/150 P156: max normalised error 1.14 (within tolerance False), 276 s
-    fit 118/150 P157: max normalised error 0.79 (within tolerance True), 299 s
-    fit 119/150 P158: max normalised error 1.75 (within tolerance False), 278 s
-    fit 120/150 P161: max normalised error 0.83 (within tolerance True), 286 s
-    fit 121/150 P162: max normalised error 1.53 (within tolerance False), 291 s
-    fit 122/150 P163: max normalised error 1.18 (within tolerance False), 306 s
-    fit 123/150 P164: max normalised error 2.37 (within tolerance False), 314 s
-    fit 124/150 P166: max normalised error 1.22 (within tolerance False), 306 s
-    fit 125/150 P168: max normalised error 0.39 (within tolerance True), 306 s
-    fit 126/150 P170: max normalised error 0.63 (within tolerance True), 287 s
-    fit 127/150 P171: max normalised error inf (within tolerance False), 291 s
-    fit 128/150 P172: max normalised error inf (within tolerance False), 288 s
-    fit 129/150 P174: max normalised error inf (within tolerance False), 281 s
-    fit 130/150 P176: max normalised error 1.37 (within tolerance False), 288 s
-    fit 131/150 P177: max normalised error 1.51 (within tolerance False), 294 s
-    fit 132/150 P178: max normalised error 0.81 (within tolerance True), 306 s
-    fit 133/150 P179: max normalised error 0.82 (within tolerance True), 311 s
-    fit 134/150 P180: max normalised error 1.00 (within tolerance True), 296 s
-    fit 135/150 P181: max normalised error 1.08 (within tolerance False), 282 s
-    fit 136/150 P182: max normalised error 1.57 (within tolerance False), 286 s
-    fit 137/150 P183: max normalised error 9.90 (within tolerance False), 275 s
-    fit 138/150 P185: max normalised error 2.27 (within tolerance False), 317 s
-    fit 139/150 P186: max normalised error 1.02 (within tolerance False), 308 s
-    fit 140/150 P188: max normalised error 0.65 (within tolerance True), 298 s
-    fit 141/150 P189: max normalised error 4.14 (within tolerance False), 279 s
-    fit 142/150 P190: max normalised error 0.82 (within tolerance True), 302 s
-    fit 143/150 P191: max normalised error 0.70 (within tolerance True), 315 s
-    fit 144/150 P192: max normalised error 2.31 (within tolerance False), 322 s
-    fit 145/150 P193: max normalised error 0.48 (within tolerance True), 320 s
-    fit 146/150 P194: max normalised error 0.90 (within tolerance True), 333 s
-    fit 147/150 P195: max normalised error 0.50 (within tolerance True), 312 s
-    fit 148/150 P196: max normalised error 3.86 (within tolerance False), 284 s
-    fit 149/150 P198: max normalised error 0.70 (within tolerance True), 319 s
-    fit 150/150 P199: max normalised error 2.38 (within tolerance False), 315 s
-  fits: 141/150 usable; failures ['P010', 'P027', 'P105', 'P132', 'P143', 'P150', 'P171', 'P172', 'P174']; within tolerance 77/150; 744 min
-  mean-field batch 10/94 done, 748 min
-  mean-field batch 20/94 done, 751 min
-  mean-field batch 30/94 done, 755 min
-  mean-field batch 40/94 done, 758 min
-  mean-field batch 50/94 done, 762 min
-  mean-field batch 60/94 done, 765 min
-  mean-field batch 70/94 done, 769 min
-  mean-field batch 80/94 done, 772 min
-  mean-field batch 90/94 done, 776 min
-  mean-field batch 94/94 done, 777 min
-Pavlides DBS gain 0.7395541940841037 (configs/phase5_pavlides_dbs.yaml); 150 test patients
   fits: 141/150 usable; failures ['P010', 'P027', 'P105', 'P132', 'P143', 'P150', 'P171', 'P172', 'P174']; within tolerance 77/150; 0 min
   mean-field batch 10/94 done, 0 min
   mean-field batch 20/94 done, 0 min
@@ -173,3 +10,19 @@ Pavlides DBS gain 0.7395541940841037 (configs/phase5_pavlides_dbs.yaml); 150 tes
   mean-field batch 80/94 done, 0 min
   mean-field batch 90/94 done, 0 min
   mean-field batch 94/94 done, 0 min
+
+Drop = spiking return - fitted mean-field return (141 patients; descriptive, test in 7.5):
+  controller   spiking mean-field median drop             95% CI
+  none          -310.8     -330.4       15.72 [  12.12,   19.67]
+  continuous    -160.2     -317.6      159.54 [ 147.36,  165.47]
+  single        -218.4     -320.7      101.59 [  95.63,  107.25]
+  dual          -215.2     -317.6      103.40 [  98.85,  109.70]
+  pi            -219.8     -316.4       97.03 [  90.58,  105.20]
+  nominal       -162.9     -316.6      152.87 [ 143.21,  161.27]
+  prior_rand    -164.1     -316.5      155.18 [ 141.43,  163.01]
+  post_rand     -169.9     -313.9      140.43 [ 134.36,  154.36]
+  post_cond     -160.6     -318.5      158.61 [ 148.74,  170.30]
+  post_cond drop - nominal drop: median +3.18, post_cond smaller in 50/141 (H4 test in 7.5)
+
+failed episodes in the mean-field world: 0
+STEP 7.2 PASS (all patients fitted, failures listed; drop per controller computed)

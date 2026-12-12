@@ -1,0 +1,129 @@
+{
+ "gain": 0.7395541940841037,
+ "gain_source": "configs/phase5_pavlides_dbs.yaml",
+ "fits_usable": 141,
+ "fit_failures": [
+  "P010",
+  "P027",
+  "P105",
+  "P132",
+  "P143",
+  "P150",
+  "P171",
+  "P172",
+  "P174"
+ ],
+ "fits_within_tolerance": 77,
+ "episodes_failed": 0,
+ "summary": {
+  "none": {
+   "median_drop": 15.715854487757042,
+   "ci95": [
+    12.122269943531307,
+    19.674018607603102
+   ],
+   "n": 141,
+   "mean_spiking": -310.75534049850285,
+   "mean_meanfield": -330.420659843115
+  },
+  "continuous": {
+   "median_drop": 159.53607534897648,
+   "ci95": [
+    147.3590476524302,
+    165.47289969780644
+   ],
+   "n": 141,
+   "mean_spiking": -160.1522908803879,
+   "mean_meanfield": -317.61296870439725
+  },
+  "single": {
+   "median_drop": 101.59412781494748,
+   "ci95": [
+    95.63183957928237,
+    107.25104158531624
+   ],
+   "n": 141,
+   "mean_spiking": -218.4330408202671,
+   "mean_meanfield": -320.66179209942044
+  },
+  "dual": {
+   "median_drop": 103.4045597673815,
+   "ci95": [
+    98.85096242218836,
+    109.70131667057478
+   ],
+   "n": 141,
+   "mean_spiking": -215.23846976091397,
+   "mean_meanfield": -317.55427031616296
+  },
+  "pi": {
+   "median_drop": 97.03155174993964,
+   "ci95": [
+    90.57619822067537,
+    105.1997417461788
+   ],
+   "n": 141,
+   "mean_spiking": -219.83400918915243,
+   "mean_meanfield": -316.36536153185386
+  },
+  "nominal": {
+   "median_drop": 152.87285050115548,
+   "ci95": [
+    143.20782703922856,
+    161.27301451878662
+   ],
+   "n": 141,
+   "mean_spiking": -162.89234910143904,
+   "mean_meanfield": -316.62507431776197
+  },
+  "prior_rand": {
+   "median_drop": 155.18471971973148,
+   "ci95": [
+    141.42905509547006,
+    163.0062166307438
+   ],
+   "n": 141,
+   "mean_spiking": -164.08799617052935,
+   "mean_meanfield": -316.50304659560874
+  },
+  "post_rand": {
+   "median_drop": 140.42771055732018,
+   "ci95": [
+    134.3626996438257,
+    154.3632441463981
+   ],
+   "n": 141,
+   "mean_spiking": -169.85872540381285,
+   "mean_meanfield": -313.8769540802742
+  },
+  "post_cond": {
+   "median_drop": 158.61088996143567,
+   "ci95": [
+    148.73618031733156,
+    170.29562263607212
+   ],
+   "n": 141,
+   "mean_spiking": -160.63921784540204,
+   "mean_meanfield": -318.4751389603366
+  }
+ },
+ "post_cond_minus_nominal_drop": {
+  "median": 3.1764670158334525,
+  "post_cond_smaller": 50,
+  "n": 141
+ },
+ "complete": true,
+ "PASS": true,
+ "provenance": {
+  "simulator_version": "1.1.0+8966b93915fd",
+  "git_hash": "8966b93915fdff5e49784e82a4868f4245a7e17a",
+  "config_path": "configs/phase5_reward.yaml",
+  "config_sha256": "ac034b70ac27fed193f9a1c9f56c8c8689da9496507cfa13c0e22b0d43b16cde",
+  "seed": 3200,
+  "params": {},
+  "created_utc": "2026-12-12T09:52:05Z",
+  "python": "3.10.22",
+  "jax": "0.6.2",
+  "step": "7.2"
+ }
+}
