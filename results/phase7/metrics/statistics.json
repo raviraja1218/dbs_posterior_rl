@@ -1,0 +1,183 @@
+{
+ "verdicts": {
+  "H1": false,
+  "H2": false,
+  "H3": false,
+  "H4": false
+ },
+ "H2": {
+  "continuous": {
+   "hypothesis": "H2",
+   "comparison": "post_cond vs continuous",
+   "n": 150,
+   "median_difference": -0.4311144707728545,
+   "ci95_lo": -1.5221049309162495,
+   "ci95_hi": 0.9164413259079041,
+   "p_raw": 0.462614965676414,
+   "p_holm": 0.462614965676414,
+   "effect_rank_biserial": -0.06913907284768211,
+   "patients_post_cond_better": 73,
+   "criterion": "higher: Holm p < 0.05 and median difference > 0",
+   "verdict": "DOES NOT HOLD"
+  },
+  "single": {
+   "hypothesis": "H2",
+   "comparison": "post_cond vs single",
+   "n": 150,
+   "median_difference": 56.92591198640292,
+   "ci95_lo": 53.349037163649456,
+   "ci95_hi": 60.03898224963561,
+   "p_raw": 2.2996057560669792e-26,
+   "p_holm": 1.6097240292468855e-25,
+   "effect_rank_biserial": 1.0,
+   "patients_post_cond_better": 150,
+   "criterion": "higher: Holm p < 0.05 and median difference > 0",
+   "verdict": "HOLDS"
+  },
+  "dual": {
+   "hypothesis": "H2",
+   "comparison": "post_cond vs dual",
+   "n": 150,
+   "median_difference": 53.35799997560517,
+   "ci95_lo": 50.568808616993124,
+   "ci95_hi": 56.519722257792154,
+   "p_raw": 2.2996057560669792e-26,
+   "p_holm": 1.6097240292468855e-25,
+   "effect_rank_biserial": 1.0,
+   "patients_post_cond_better": 150,
+   "criterion": "higher: Holm p < 0.05 and median difference > 0",
+   "verdict": "HOLDS"
+  },
+  "pi": {
+   "hypothesis": "H2",
+   "comparison": "post_cond vs pi",
+   "n": 150,
+   "median_difference": 56.73491703411243,
+   "ci95_lo": 52.99457054520316,
+   "ci95_hi": 61.69929706621152,
+   "p_raw": 2.2996057560669792e-26,
+   "p_holm": 1.6097240292468855e-25,
+   "effect_rank_biserial": 1.0,
+   "patients_post_cond_better": 150,
+   "criterion": "higher: Holm p < 0.05 and median difference > 0",
+   "verdict": "HOLDS"
+  },
+  "nominal": {
+   "hypothesis": "H2",
+   "comparison": "post_cond vs nominal",
+   "n": 150,
+   "median_difference": 2.685802475532654,
+   "ci95_lo": 1.7852955798858403,
+   "ci95_hi": 3.1560277539686723,
+   "p_raw": 7.315862301581296e-09,
+   "p_holm": 1.4631724603162593e-08,
+   "effect_rank_biserial": 0.5443708609271524,
+   "patients_post_cond_better": 109,
+   "criterion": "higher: Holm p < 0.05 and median difference > 0",
+   "verdict": "HOLDS"
+  },
+  "prior_rand": {
+   "hypothesis": "H2",
+   "comparison": "post_cond vs prior_rand",
+   "n": 150,
+   "median_difference": 3.7872337310154336,
+   "ci95_lo": 2.6986201769975295,
+   "ci95_hi": 4.552967231362402,
+   "p_raw": 1.0957928191700928e-16,
+   "p_holm": 3.287378457510278e-16,
+   "effect_rank_biserial": 0.7806622516556292,
+   "patients_post_cond_better": 124,
+   "criterion": "not worse: CI lower > -8.28 (-5 % of |median continuous| 165.5)",
+   "verdict": "HOLDS",
+   "also_higher": true
+  },
+  "post_rand": {
+   "hypothesis": "H2",
+   "comparison": "post_cond vs post_rand",
+   "n": 150,
+   "median_difference": 9.205654647610139,
+   "ci95_lo": 7.62806074115305,
+   "ci95_hi": 10.067326852625115,
+   "p_raw": 2.811265480854799e-26,
+   "p_holm": 1.6097240292468855e-25,
+   "effect_rank_biserial": 0.9982339955849889,
+   "patients_post_cond_better": 148,
+   "criterion": "higher: Holm p < 0.05 and median difference > 0",
+   "verdict": "HOLDS"
+  }
+ },
+ "mixedlm": [
+  {
+   "term": "continuous",
+   "coef_vs_post_cond": 0.33479188655390796,
+   "ci95_lo": -1.7659728260219374,
+   "ci95_hi": 2.4355565991297534,
+   "p": 0.754772308740417
+  },
+  {
+   "term": "dual",
+   "coef_vs_post_cond": -54.23458893767241,
+   "ci95_lo": -56.33535365024826,
+   "ci95_hi": -52.13382422509657,
+   "p": 0.0
+  },
+  {
+   "term": "nominal",
+   "coef_vs_post_cond": -2.224427658411652,
+   "ci95_lo": -4.325192370987497,
+   "ci95_hi": -0.1236629458358065,
+   "p": 0.03795516442202999
+  },
+  {
+   "term": "pi",
+   "coef_vs_post_cond": -58.7480190586953,
+   "ci95_lo": -60.848783771271144,
+   "ci95_hi": -56.64725434611945,
+   "p": 0.0
+  },
+  {
+   "term": "post_rand",
+   "coef_vs_post_cond": -9.265657684578098,
+   "ci95_lo": -11.366422397153944,
+   "ci95_hi": -7.164892972002253,
+   "p": 5.397504397236038e-18
+  },
+  {
+   "term": "prior_rand",
+   "coef_vs_post_cond": -3.49624211275671,
+   "ci95_lo": -5.597006825332555,
+   "ci95_hi": -1.3954774001808645,
+   "p": 0.0011066367769863594
+  },
+  {
+   "term": "single",
+   "coef_vs_post_cond": -57.52934980564647,
+   "ci95_lo": -59.630114518222314,
+   "ci95_hi": -55.42858509307062,
+   "p": 0.0
+  }
+ ],
+ "H4": {
+  "median": 3.1764670158334525,
+  "ci95": [
+   1.2902608350161415,
+   5.129914005967748
+  ],
+  "p": 0.004051998398357314,
+  "n": 141
+ },
+ "complete": true,
+ "PASS": true,
+ "provenance": {
+  "simulator_version": "1.1.0+8d1ff5683505",
+  "git_hash": "8d1ff5683505440c0b75d54f60edd2794743d931",
+  "config_path": "configs/phase5_reward.yaml",
+  "config_sha256": "ac034b70ac27fed193f9a1c9f56c8c8689da9496507cfa13c0e22b0d43b16cde",
+  "seed": 3500,
+  "params": {},
+  "created_utc": "2026-12-12T17:43:10Z",
+  "python": "3.10.22",
+  "jax": "0.6.2",
+  "step": "7.5"
+ }
+}

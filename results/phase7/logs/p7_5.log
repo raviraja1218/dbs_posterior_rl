@@ -1,0 +1,46 @@
+PREREGISTRATION Sec. 2:
+## 2. Hypotheses
+- H1 Identifiability: from the six features, NPE gives calibrated posteriors (Sec. 4, step 3.5).
+  STN-GPe coupling, cortical drive to STN and dopamine loss have posterior shrinkage > 0.5;
+  several intrinsic parameters stay below 0.5. Shrinkage = 1 - var_posterior / var_prior,
+  averaged over patients. Classified on dev (step 4.4), confirmed on test (step 7.1).
+- H2 Control: on the 150 test patients, posterior-conditioned RL has a higher primary
+  endpoint than continuous 130 Hz DBS, single-threshold aDBS, dual-threshold aDBS, PI control,
+  nominal RL and posterior-randomized RL, and is not worse than prior-randomized RL.
+  Primary endpoint: per-patient mean episode return under the frozen reward (Sec. 5), mean of 20 episodes.
+  "Not worse" [D]: lower 95% bootstrap CI bound of the paired median difference > -5% of the
+  absolute median return of continuous DBS.
+- H3 Control-relevant subspace: control-relevant = total-order Sobol index S_T >= 0.1 for the
+  posterior-conditioned policy's return [D]. H3 holds if <= 4 parameters are control-relevant
+  and the control-relevant set differs from the identifiable set (overlap is partial, not complete).
+- H4 Robustness: drop = return in spiking world - return in fitted mean-field world, per test patient.
+  H4 holds if posterior-conditioned RL has a smaller drop than nominal RL (paired Wilcoxon, alpha 0.05).
+  Prior- and posterior-randomized RL drops are reported descriptively.
+Every hypothesis is reported whether it holds or not.
+
+PREREGISTRATION Sec. 7:
+## 7. Statistics (Phase 7)
+- Unit of analysis: one value per test patient, averaged over 20 episodes and 3 seeds.
+- H2: two-sided paired Wilcoxon signed-rank, posterior-conditioned RL vs each of the 7 other
+  controllers; Holm correction over these 7; alpha = 0.05.
+- Mixed-effects model: endpoint ~ controller + (1 | patient) (statsmodels MixedLM).
+- 95% percentile bootstrap CIs, 10,000 resamples over patients [D].
+- Effect size: matched-pairs rank-biserial correlation [D].
+- Secondary metrics reported descriptively: beta reduction, fraction of bursts > 400 ms,
+  energy relative to continuous DBS, thalamic relay error index, action smoothness, safety-limit hits.
+- Sobol (H3): SALib Saltelli sampling, total-order indices with bootstrap CIs.
+
+H2 (n 150; posterior-conditioned minus each; Holm over 7):
+  vs continuous  median   -0.43 [  -1.52,   +0.92]  p 4.63e-01  Holm 4.63e-01  r -0.07  better 73/150  DOES NOT HOLD
+  vs single      median  +56.93 [ +53.35,  +60.04]  p 2.30e-26  Holm 1.61e-25  r +1.00  better 150/150  HOLDS
+  vs dual        median  +53.36 [ +50.57,  +56.52]  p 2.30e-26  Holm 1.61e-25  r +1.00  better 150/150  HOLDS
+  vs pi          median  +56.73 [ +52.99,  +61.70]  p 2.30e-26  Holm 1.61e-25  r +1.00  better 150/150  HOLDS
+  vs nominal     median   +2.69 [  +1.79,   +3.16]  p 7.32e-09  Holm 1.46e-08  r +0.54  better 109/150  HOLDS
+  vs prior_rand  median   +3.79 [  +2.70,   +4.55]  p 1.10e-16  Holm 3.29e-16  r +0.78  better 124/150  HOLDS
+  vs post_rand   median   +9.21 [  +7.63,  +10.07]  p 2.81e-26  Holm 1.61e-25  r +1.00  better 148/150  HOLDS
+  H2 overall: DOES NOT HOLD
+MixedLM (coefficient vs post_cond, 95 % CI, p): continuous +0.33 [-1.77, +2.44] p 7.5e-01; dual -54.23 [-56.34, -52.13] p 0.0e+00; nominal -2.22 [-4.33, -0.12] p 3.8e-02; pi -58.75 [-60.85, -56.65] p 0.0e+00; post_rand -9.27 [-11.37, -7.16] p 5.4e-18; prior_rand -3.50 [-5.60, -1.40] p 1.1e-03; single -57.53 [-59.63, -55.43] p 0.0e+00
+H1 (test): DOES NOT HOLD; identifiable ['g_gpe_stn', 'I_gpe_app', 'noise_sd']
+H3: DOES NOT HOLD; control-relevant 10 of 10 (ST >= 0.1); ST noise floor 0.07909368171908901
+H4 (n 141): post_cond - nominal drop median +3.18 [+1.29, +5.13], p 4.05e-03, r +0.28, post_cond smaller in 50/141: DOES NOT HOLD
+STEP 7.5 PASS (every hypothesis has a verdict, p-value, effect size and CI)
