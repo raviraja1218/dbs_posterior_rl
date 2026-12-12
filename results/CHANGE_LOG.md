@@ -1022,3 +1022,22 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   per batch (no number changes). All 150 fits and 94 mean-field batches were complete and are reused. Fits: 141/150
   usable; failures (non-finite fresh-draw error, excluded by the pre-declared rule) P010, P027, P105, P132, P143,
   P150, P171, P172, P174; within tolerance 77/150 (descriptive).
+- Step 7.2 result (results/phase7/logs/p7_2.log): PASS. 141/150 usable fits (9 failures listed above), 0 failed
+  episodes. Mean-field world returns: none -330.4; continuous -317.6; single -320.7; dual -317.6; PI -316.4; nominal
+  -316.6; prior_rand -316.5; post_rand -313.9; post_cond -318.5. Median drop (spiking - mean-field) [95 % CI]: none
+  15.7; continuous 159.5 [147.4, 165.5]; single 101.6; dual 103.4; PI 97.0; nominal 152.9 [143.2, 161.3]; prior_rand
+  155.2; post_rand 140.4; post_cond 158.6 [148.7, 170.3]. Post_cond drop - nominal drop: median +3.18, post_cond
+  smaller in 50/141 (H4 formal test in 7.5). FINDING (model mismatch, reported): in the fitted Pavlides worlds every
+  controller is close to no stimulation, because the Pavlides DBS gain was calibrated (pre-specified, step 5.1b) at
+  the full 300 uA/cm2, while all controllers stimulate at ~15 % of it, where the spiking model is already near
+  saturation and the Pavlides model responds little. The drop therefore tracks spiking-world performance. No rule or
+  threshold changed.
+- Step 7.3 definitions (scripts/p7_3_ablations.py, before the run): 5 episodes per patient and controller-seed, 30 s,
+  networks 52,000,000 + 20 x patient + episode (episodes 0-4 = the same networks as 7.1 episodes 0-4; main = those
+  7.1 episodes), episode seeds 54,100,000 + batch. A1 no_aperiodic (aperiodic inputs at their post_cond seed-2000 dev
+  buffer mean; post_cond, nominal); A2 no_posterior (summary = mean of 50 dev OFF summaries; post_cond); A3 shrunken
+  (log-SDs + log 0.5; post_cond); A4 lambda (returns recomputed from the 7.1 episodes with each lambda_ablation value;
+  all controllers); A5 noise_artifact (pink, white and artifact x 2; post_cond, nominal, continuous); A6 latency 25 /
+  50 ms (previous amplitude holds for the first 25 / 50 ms of each 100 ms step; post_cond, nominal); A7
+  band_power_only (summary from npe_bp.pt on test_BP_off, 1,000 samples, torch seed 3300, + aperiodic inputs as A1;
+  post_cond). Metric: per-patient mean return; delta = ablation - main (paired), median and 95 % bootstrap CI.
