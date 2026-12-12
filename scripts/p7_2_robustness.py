@@ -230,8 +230,9 @@ RET = np.full((len(CTRL), len(PIDS), N_EP), np.nan); ACT = {}
 FAILED = 0
 for b in range(NB):
     z = np.load(OUT / f"batch_{b:03d}.npz")
-    for i, (c, p, e) in enumerate(z["jobs"]):
-        RET[c, p, e] = z["ret"][i]; ACT[(c, p, e)] = z["a"][i]
+    zj, zr, za = z["jobs"], z["ret"], z["a"]                      # read each array once (z[key] re-reads the file)
+    for i, (c, p, e) in enumerate(zj):
+        RET[c, p, e] = zr[i]; ACT[(c, p, e)] = za[i].copy()
     FAILED += int(z["failed"].sum())
 sp = {(r["controller"], r["patient_id"]): float(r["mean_return"])
       for r in csv.DictReader(open(RES / "tables/test_scores_per_patient.csv")) if r["seed"] in ("", "all")}

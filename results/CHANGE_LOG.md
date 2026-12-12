@@ -1017,3 +1017,8 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   (0.7396), LFP x fitted output scale, frozen environment/device (sigma_ref 12.0)/reward/observation, via an
   evaluation-only backend adapter. Protocol as 7.1 (all controllers, 20 x 30 s, RL x 3 seeds), episode seeds
   53,100,000 + batch. Drop = spiking return (7.1) - mean-field return per patient and controller; H4 tested in 7.5.
+- Step 7.2 summary crash (code bug, not data): the summary was killed by the Linux OOM killer (exit 137, 9.6 GB RSS)
+  because NpzFile z["a"][i] re-read the full array on every access and each read was kept. Fix: read each array once
+  per batch (no number changes). All 150 fits and 94 mean-field batches were complete and are reused. Fits: 141/150
+  usable; failures (non-finite fresh-draw error, excluded by the pre-declared rule) P010, P027, P105, P132, P143,
+  P150, P171, P172, P174; within tolerance 77/150 (descriptive).
