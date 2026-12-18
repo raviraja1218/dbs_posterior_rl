@@ -1,0 +1,4 @@
+F1 tables: 8/8 present, columns complete True; 9 controllers x 150 patients True; 7 H2 comparisons True; verdict rows {'H1': True, 'H2': True, 'H3': True, 'H4': True} -> PASS
+F2 110 scalar Results numbers copied to tables/phase7_summary_numbers.csv -> PASS
+F3 sealed files unchanged since unsealing (2 files): PASS
+PHASE 7 FORWARD CHECKS PASS
