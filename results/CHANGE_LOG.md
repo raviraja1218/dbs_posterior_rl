@@ -1070,3 +1070,17 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   parameter one-sided Wilcoxon shrinkage > 0.5, bootstrap CI of the mean. H3: z-test of ST > 0.1 with SE = SALib CI
   half-width / 1.96. H4: paired Wilcoxon of post_cond vs nominal drop (141 patients), holds if p < 0.05 and median < 0.
   Secondary metrics descriptive (median, bootstrap CI).
+- Step 7.4 result (results/phase7/logs/p7_4.log): PASS. 6,144 sets, 0 failed episodes; episode-noise floor of ST 0.079.
+  ST post_cond (95 % CI half-width; S1): noise_sd 0.896 (0.100; S1 0.632); g_str_gpe 0.256; I_gpe_app 0.246; pd 0.245;
+  g_gpe_stn 0.240; g_gpi_th 0.219; g_gpe_gpe 0.203; g_stn_gpe 0.203; I_stn_bias 0.191; g_ctx_stn 0.161 (all S1 <= 0.04
+  except noise_sd). Continuous DBS same pattern (noise_sd 0.924). Control-relevant (ST >= 0.1): all 10 -> H3 DOES NOT
+  HOLD (pre-registered point estimate). Identifiable set (I_gpe_app, g_gpe_stn, noise_sd) is inside the relevant set.
+  FINDING: outcome governed by the circuit noise level (identifiable) plus interactions of all other parameters; part
+  of each ST (~0.08) is episode noise (reported as context, the rule is not changed).
+- Step 7.5 definitions (scripts/p7_5_statistics.py, before the run): as PREREGISTRATION Sec. 7 - H2 two-sided paired
+  Wilcoxon post_cond vs 7 controllers, Holm over 7, alpha 0.05, higher = Holm p < 0.05 and median difference > 0;
+  rank-biserial r; percentile bootstrap CI of the paired median difference (10,000, seed 3500); non-inferiority vs
+  prior_rand: CI lower > -5 % of |median continuous|; MixedLM return ~ controller + (1|patient) (REML). H1 test: per
+  parameter one-sided Wilcoxon shrinkage > 0.5, bootstrap CI of the mean. H3: z-test of ST > 0.1 with SE = SALib CI
+  half-width / 1.96. H4: paired Wilcoxon of post_cond vs nominal drop (141 patients), holds if p < 0.05 and median < 0.
+  Secondary metrics descriptive (median, bootstrap CI).
