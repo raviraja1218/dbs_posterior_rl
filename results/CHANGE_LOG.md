@@ -1097,3 +1097,11 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   Results numbers from metrics/*.json copied unchanged to tables/phase7_summary_numbers.csv; F3 sealed files unchanged
   since unsealing. Size note: results/phase7/models/post_rand (450 policies, ~0.4 GB) is in results/ and git, above the
   plan's 100 MB guideline; recorded, not moved after commit.
+- PHASE 8 START (claude/phase8_execution_plan.md; optional real-data check, supportive evidence only). Seeds: numpy/torch
+  from 4,000; simulation from 70,000,000.
+- Step 8.1 definitions (scripts/p8_1_download.py, before the run): OpenNeuro ds004998 latest snapshot listed via GraphQL
+  files(recursive: true); selected = MEG .fif parts with "task-Rest" and MedOff/MedOn in the name, plus BIDS sidecars.
+  Streamed per recording: free space (min of WSL disk and Windows C:, which holds the non-shrinking virtual disk) minus
+  the recording size must stay >= 10 GB, else stop (Phase 8 SKIPPED if the first check fails); download -> SHA-256 and
+  size recorded -> MNE read -> channels containing "LFP" saved as float32 .npz with sampling rate, channel names,
+  annotations and source checksums -> .fif deleted. Archives deleted (Rule 5). Inventory -> tables/dataset_inventory.csv.
