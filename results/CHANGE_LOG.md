@@ -1084,3 +1084,16 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   parameter one-sided Wilcoxon shrinkage > 0.5, bootstrap CI of the mean. H3: z-test of ST > 0.1 with SE = SALib CI
   half-width / 1.96. H4: paired Wilcoxon of post_cond vs nominal drop (141 patients), holds if p < 0.05 and median < 0.
   Secondary metrics descriptive (median, bootstrap CI).
+- Step 7.5 result (results/phase7/logs/p7_5.log): PASS. H2 (post_cond minus each; Holm over 7): continuous -0.43
+  [-1.52, +0.92] Holm p 0.46 r -0.07 (73/150) DOES NOT HOLD; single +56.93, dual +53.36, PI +56.73 (Holm 1.6e-25,
+  150/150); nominal +2.69 [+1.79, +3.16] Holm 1.5e-8 r +0.54 (109/150); prior_rand +3.79 [+2.70, +4.55] Holm 3.3e-16
+  (non-inferior and superior); post_rand +9.21 [+7.63, +10.07] Holm 1.6e-25 (148/150). H2 overall DOES NOT HOLD.
+  MixedLM vs post_cond: continuous +0.33 (p 0.75), nominal -2.22 (p 0.04), prior_rand -3.50 (p 0.001), post_rand -9.27,
+  single -57.53, dual -54.23, PI -58.75. H1 DOES NOT HOLD (identifiable g_gpe_stn, I_gpe_app, noise_sd). H3 DOES NOT
+  HOLD (10/10 ST >= 0.1; noise floor 0.079). H4 (141): post_cond - nominal drop +3.18 [+1.29, +5.13], p 0.004, r +0.28,
+  smaller in 50/141: DOES NOT HOLD. All verdicts recorded as pre-registered.
+- Phase 7 forward checks definitions (scripts/p7_fwd_checks.py, before the run): F1 every planned table present with
+  required columns, 9 controllers x 150 patients, 7 H2 comparisons, verdict rows H1-H4, 10 Sobol rows; F2 scalar
+  Results numbers from metrics/*.json copied unchanged to tables/phase7_summary_numbers.csv; F3 sealed files unchanged
+  since unsealing. Size note: results/phase7/models/post_rand (450 policies, ~0.4 GB) is in results/ and git, above the
+  plan's 100 MB guideline; recorded, not moved after commit.
