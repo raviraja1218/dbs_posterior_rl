@@ -1,0 +1,18 @@
+PASS  7.0 posterior-randomised RL for every test patient (recordings only; seal unchanged)  [450 policies, 24.2 h, seal unchanged True]
+PASS  7.1 unseal; all 8 controllers on 150 test patients x 20 episodes; H1 on test  [51,000 episodes; post_cond -161.2, continuous -160.9]
+PASS  7.2 robustness (H4): mean-field fits, all controllers, drop per controller  [141/150 usable fits (9 failures listed)]
+PASS  7.3 ablations on all test patients with frozen policies  [7 simulated + lambda [0.25, 1.0]]
+PASS  7.4 Sobol indices with CIs for every parameter; map drawn  [N 512, 6144 sets]
+PASS  7.5 statistics as pre-registered: verdict, p, effect size, CI for every hypothesis  [statistics_all.csv]
+PASS  Forward F1: every planned table present and complete  []
+PASS  Forward F2: scalar Results numbers in tables/phase7_summary_numbers.csv  [110 numbers]
+PASS  Forward F3: sealed files unchanged since unsealing  [2 files]
+VERDICT H1: DOES NOT HOLD
+VERDICT H2: DOES NOT HOLD
+VERDICT H3: DOES NOT HOLD
+VERDICT H4: DOES NOT HOLD
+GATE PASS  every evaluation complete
+GATE PASS  statistics computed by the pre-registered plan only
+GATE PASS  verdicts for H1-H4 recorded
+GATE PASS  forward checks
+PHASE 7 GATE PASS
