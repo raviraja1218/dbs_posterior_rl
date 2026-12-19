@@ -1,21 +1,23 @@
-"""Step 8.1 (+ inventory for 8.2): streamed download of the ds004998 resting-state MedOff/MedOn recordings.
+"""Step 8.1 (corrected rules, second run): streamed download of resting STN-LFP from ds004998.
 
-Definitions (CHANGE_LOG, written before the run; claude/phase8_execution_plan.md):
-  list     OpenNeuro GraphQL, latest snapshot, files(recursive: true) {filename urls size id}. Selected: MEG .fif files
-           (including split parts) whose name contains "task-Rest" and a MedOff or MedOn label, plus the BIDS sidecars
-           (dataset_description.json, participants.tsv/json, and the *_channels.tsv, *_meg.json, *_scans.tsv of the
-           selected recordings). The full list and the selected subset with sizes are printed and saved first.
-  disk     before each recording: free space (min of the WSL disk and Windows C:, which holds the WSL virtual disk
-           and does not shrink) - recording size must stay >= 10 GB; otherwise stop (phase may be SKIPPED).
-  stream   per recording (all split parts): download -> SHA-256 + size recorded -> read with MNE (all parts) -> keep only
-           channels whose name contains "LFP" -> save float32 data, sampling rate, channel names, annotations and
-           measurement info to <dataset folder>/lfp/<recording>.npz -> delete the .fif parts (Rule: data kept small;
-           checksums recorded first). Sidecars are kept. No zip is downloaded; any archive found is deleted.
-  resume   recordings whose .npz exists are skipped; partial downloads are restarted.
-Outputs: data/p8_openneuro_ds004998/{lfp/*.npz, sidecars}, results/phase8/logs/download_log.txt (+ file_list.tsv),
-results/phase8/tables/dataset_inventory.csv."""
+First run (kept on record): FAIL - "task-Rest" matched only 2 of 20 patients and the "LFP" name rule matched no channel.
+Corrected definitions (CHANGE_LOG, written before this run, from the dataset's own sidecars):
+  rest      every task recording's run-1 starts with a 300 s "rest" event (events.tsv); dedicated task-Rest recordings
+            exist for 2 patients. Per patient and medication state (MedOff, MedOn) ONE recording is used, by the fixed
+            order task-Rest > HoldL/HoldR > MoveL/MoveR, run-1, provided its events.tsv has a "rest" event; the segment
+            is that rest event (onset to onset + duration, at most the first 300 s).
+  channels  the STN-LFP contacts are the 16 channels of BIDS type EEG (EEG001-EEG008 and EEG033-EEG040: two 8-contact
+            DBS leads, one per hemisphere). Hemisphere labels "A" (EEG001-008) and "B" (EEG033-040); left/right is not
+            stated in the metadata, which does not matter for the paired OFF/ON test (the same lead in both states).
+  download  only the first .fif part of each chosen recording (it contains the rest block at 0-300 s); MNE reads it
+            with on_split_missing="ignore". Disk rule unchanged (free space, min of WSL disk and C:, minus the part size
+            must stay >= 10 GB). SHA-256 and size recorded, then only the rest segment of the 16 LFP channels is saved
+            (float32 .npz) and the .fif is deleted. events.tsv and channels.tsv of each chosen recording are kept.
+Outputs: data/p8_openneuro_ds004998/lfp/<recording>.npz, results/phase8/logs/download_log.txt,
+results/phase8/tables/dataset_inventory.csv (one row per patient x medication state)."""
 import csv
 import hashlib
+import io
 import json
 import os
 import pathlib
@@ -35,11 +37,12 @@ DS = R / "data/p8_openneuro_ds004998"; LFP = DS / "lfp"; LOGS = R / "results/pha
 for d in (DS, LFP, LOGS, TAB):
     d.mkdir(parents=True, exist_ok=True)
 MIN_FREE = 10 * 1024 ** 3
+LFP_CH = [f"EEG{i:03d}" for i in list(range(1, 9)) + list(range(33, 41))]
+ORDER = ["Rest", "HoldL", "HoldR", "MoveL", "MoveR"]
 LOG = None
 
 
 def free_bytes():
-    """Free space that matters: the WSL disk and the Windows C: drive that holds its virtual disk (it does not shrink)."""
     fr = [shutil.disk_usage(DS).free]
     if os.path.isdir("/mnt/c"):
         fr.append(shutil.disk_usage("/mnt/c").free)
@@ -55,99 +58,95 @@ for ph in range(8):
     pv.verify_locked(ph)
 pv.git_hash(require_clean=True)
 LOG = open(LOGS / "download_log.txt", "a")
+log("=== step 8.1 second run (corrected selection and channel rules)")
 q = '{ dataset(id: "ds004998") { latestSnapshot { tag files(recursive: true) { filename urls size id } } } }'
 r = requests.post("https://openneuro.org/crn/graphql", json={"query": q}, timeout=120); r.raise_for_status()
-snap = r.json()["data"]["dataset"]["latestSnapshot"]; files = snap["files"]
-log(f"ds004998 snapshot {snap['tag']}: {len(files)} files, {sum(f['size'] or 0 for f in files) / 1e9:.1f} GB in total")
-with open(LOGS / "file_list.tsv", "w") as fh:
-    fh.write("filename\tsize\n"); fh.writelines(f"{f['filename']}\t{f['size']}\n" for f in files)
-med = lambda n: re.search(r"Med(Off|On)", n)
-fif = [f for f in files if f["filename"].endswith(".fif") and "task-Rest" in f["filename"] and med(f["filename"])]
-key = lambda n: re.sub(r"_split-\d+", "", n)                       # recording = file name without the split label
-recs = {}
-for f in fif:
-    recs.setdefault(key(f["filename"]), []).append(f)
-stems = {re.sub(r"_meg(\.fif)?$", "", re.sub(r"_split-\d+", "", k.rsplit("/", 1)[-1].replace(".fif", ""))) for k in recs}
-side = [f for f in files if f["filename"].rsplit("/", 1)[-1] in ("dataset_description.json", "participants.tsv", "participants.json",
-        "README", "CHANGES") or (f["filename"].endswith(("_channels.tsv", "_meg.json", "_scans.tsv"))
-        and any(s in f["filename"] for s in stems)) or f["filename"].endswith("_scans.tsv")]
-tot = sum(f["size"] or 0 for f in fif)
-labels = sorted({m.group(0) for f in fif for m in [med(f["filename"])]})
-subs = sorted({f["filename"].split("/")[0] for f in fif})
-log(f"selected: {len(recs)} resting-state recordings ({len(fif)} .fif parts, {tot / 1e9:.1f} GB) from {len(subs)} subjects; "
-    f"medication labels {labels}; {len(side)} sidecar files")
-biggest = max(sum(p["size"] for p in v) for v in recs.values()) if recs else 0
-free = free_bytes()
-log(f"disk free {free / 1e9:.1f} GB; largest recording {biggest / 1e9:.2f} GB; streaming keeps >= 10 GB free: "
-    f"{'yes' if free - biggest >= MIN_FREE else 'NO'}")
-if not recs:
-    sys.exit("no resting-state MedOff/MedOn recordings matched: see results/phase8/logs/file_list.tsv")
-if free - biggest < MIN_FREE:
-    sys.exit("not enough disk for streaming with 10 GB kept free: Phase 8 to be marked SKIPPED")
+snap = r.json()["data"]["dataset"]["latestSnapshot"]; files = {f["filename"]: f for f in snap["files"]}
+log(f"ds004998 snapshot {snap['tag']}: {len(files)} files")
 
 
-def fetch(f, out):
-    out.parent.mkdir(parents=True, exist_ok=True)
+def fetch(f, out=None):
     for att in range(1, 4):
         try:
             with requests.get(f["urls"][0], stream=True, timeout=120) as resp:
-                resp.raise_for_status(); h = hashlib.sha256(); tmp = out.with_suffix(out.suffix + ".part")
+                resp.raise_for_status(); h = hashlib.sha256()
+                if out is None:
+                    b = resp.content; h.update(b); return h.hexdigest(), b
+                out.parent.mkdir(parents=True, exist_ok=True); tmp = out.with_suffix(out.suffix + ".part")
                 with open(tmp, "wb") as fo:
                     for chunk in resp.iter_content(1 << 22):
                         fo.write(chunk); h.update(chunk)
             if f["size"] and tmp.stat().st_size != f["size"]:
                 raise IOError(f"size {tmp.stat().st_size} != {f['size']}")
-            tmp.rename(out); return h.hexdigest()
+            tmp.rename(out); return h.hexdigest(), None
         except Exception as e:                                       # noqa: BLE001
             log(f"  download attempt {att} failed for {f['filename']}: {e!r}")
     raise SystemExit(f"download failed 3 times: {f['filename']} (resumable: rerun)")
 
 
-for f in side:
-    out = DS / f["filename"]
-    if not out.exists():
-        log(f"sidecar {f['filename']} sha256 {fetch(f, out)}")
+# ---- choose one recording per patient and medication state
+fif = [n for n in files if n.endswith("_meg.fif") and "_run-1_" in n and re.search(r"acq-Med(Off|On)", n)]
+choice = {}
+for n in sorted(fif, key=lambda n: (ORDER.index(re.search(r"task-([^_]+)", n).group(1))
+                                     if re.search(r"task-([^_]+)", n).group(1) in ORDER else 99, n)):
+    sub = n.split("/")[0]; med = re.search(r"acq-(Med(?:Off|On))", n).group(1); task = re.search(r"task-([^_]+)", n).group(1)
+    if task not in ORDER or (sub, med) in choice or "split-02" in n:
+        continue
+    evn = re.sub(r"(_split-\d+)?_meg\.fif$", "_events.tsv", n)
+    ev = files.get(evn) or files.get(n.replace("_meg.fif", "_events.tsv"))
+    if not ev:
+        continue
+    h, b = fetch(ev); rows = list(csv.DictReader(io.StringIO(b.decode("utf-8-sig")), delimiter="\t"))
+    rest = [x for x in rows if x.get("trial_type", "").lower() == "rest"]
+    if not rest:
+        continue
+    (DS / ev["filename"]).parent.mkdir(parents=True, exist_ok=True); (DS / ev["filename"]).write_bytes(b)
+    choice[(sub, med)] = {"fif": n, "task": task, "rest_onset": float(rest[0]["onset"]),
+                          "rest_dur": min(300.0, float(rest[0]["duration"])), "events_sha256": h}
+subs = sorted({s for s, _ in choice})
+both = [s for s in subs if (s, "MedOff") in choice and (s, "MedOn") in choice]
+tot = sum(files[c["fif"]]["size"] for c in choice.values())
+log(f"chosen: {len(choice)} recordings (first parts, {tot / 1e9:.1f} GB to stream) from {len(subs)} patients; "
+    f"with both MedOff and MedOn: {len(both)}; tasks used {sorted({c['task'] for c in choice.values()})}")
+for old in LFP.glob("*.npz"):                                       # first run's files held no LFP channel
+    if old.stat().st_size < 10_000:
+        old.unlink()
+inv_f = TAB / "dataset_inventory.csv"
+inv = [r for r in (list(csv.DictReader(open(inv_f))) if inv_f.exists() else []) if r.get("lfp_rule") == "EEG16"]
+done = {(r["subject"], r["medication"]) for r in inv}
 import mne  # noqa: E402
 mne.set_log_level("ERROR")
-inv_f = TAB / "dataset_inventory.csv"
-inv = list(csv.DictReader(open(inv_f))) if inv_f.exists() else []
-done = {r["recording"] for r in inv}
-for i, (rk, parts) in enumerate(sorted(recs.items())):
-    name = rk.rsplit("/", 1)[-1].replace(".fif", "")
-    if name in done and (LFP / f"{name}.npz").exists():
+for (sub, med), c in sorted(choice.items()):
+    if (sub, med) in done:
         continue
-    size = sum(p["size"] for p in parts)
-    if free_bytes() - size < MIN_FREE:
+    f = files[c["fif"]]; name = c["fif"].rsplit("/", 1)[-1].replace("_meg.fif", "")
+    if free_bytes() - f["size"] < MIN_FREE:
         sys.exit(f"stop before {name}: free space would fall below 10 GB (resumable after freeing space)")
-    hashes = {}
-    for p in sorted(parts, key=lambda p: p["filename"]):
-        hashes[p["filename"]] = fetch(p, DS / p["filename"])
-    first = DS / sorted(parts, key=lambda p: p["filename"])[0]["filename"]
-    raw = mne.io.read_raw_fif(first, preload=False, allow_maxshield=True)
-    ch = [c for c in raw.ch_names if "LFP" in c.upper()]
-    if ch:
-        data = raw.get_data(picks=ch).astype(np.float32)
-        ann = [{"onset": float(a["onset"]), "duration": float(a["duration"]), "description": a["description"]} for a in raw.annotations]
-        np.savez_compressed(LFP / f"{name}.npz", data=data, sfreq=raw.info["sfreq"], ch_names=np.array(ch),
-                            annotations=json.dumps(ann), meas_date=str(raw.info["meas_date"]), source_sha256=json.dumps(hashes))
-    m = re.search(r"(sub-[^_/]+)", name); s = re.search(r"(ses-[^_/]+)", name); md = med(name)
-    row = {"recording": name, "subject": m.group(1) if m else "", "session": s.group(1) if s else "",
-           "medication": md.group(0) if md else "", "parts": len(parts), "bytes": size, "sfreq": raw.info["sfreq"],
-           "n_lfp": len(ch), "lfp_channels": ";".join(ch), "duration_s": round(raw.n_times / raw.info["sfreq"], 1),
-           "sha256": ";".join(hashes.values())}
-    raw.close()
-    for p in parts:
-        (DS / p["filename"]).unlink()
-    inv.append(row)
+    out = DS / c["fif"]; h, _ = fetch(f, out)
+    for side_ in ("_channels.tsv", "_meg.json"):
+        sn = re.sub(r"(_split-\d+)?_meg\.fif$", side_, c["fif"])
+        if sn in files and not (DS / sn).exists():
+            _, b = fetch(files[sn]); (DS / sn).parent.mkdir(parents=True, exist_ok=True); (DS / sn).write_bytes(b)
+    raw = mne.io.read_raw_fif(out, preload=False, allow_maxshield=True, on_split_missing="ignore")
+    ch = [x for x in LFP_CH if x in raw.ch_names]
+    sf = raw.info["sfreq"]; i0 = int(round(c["rest_onset"] * sf)); i1 = min(raw.n_times, i0 + int(round(c["rest_dur"] * sf)))
+    data = raw.get_data(picks=ch, start=i0, stop=i1).astype(np.float32)
+    np.savez_compressed(LFP / f"{name}.npz", data=data, sfreq=sf, ch_names=np.array(ch), hemisphere=np.array(
+        ["A" if int(x[3:]) <= 8 else "B" for x in ch]), subject=sub, medication=med, task=c["task"],
+        rest_onset_s=c["rest_onset"], source=c["fif"], source_sha256=h)
+    dur = round((i1 - i0) / sf, 1); raw.close(); out.unlink()
+    inv.append({"subject": sub, "medication": med, "task": c["task"], "recording": name, "bytes": f["size"], "sha256": h,
+                "sfreq": sf, "n_lfp": len(ch), "rest_onset_s": c["rest_onset"], "rest_duration_s": dur, "lfp_rule": "EEG16"})
     with open(inv_f, "w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(row)); w.writeheader(); w.writerows(inv)
-    log(f"[{len(inv)}/{len(recs)}] {name}: {len(ch)} LFP channels, {row['duration_s']} s at {row['sfreq']:.0f} Hz; "
+        w = csv.DictWriter(fh, fieldnames=list(inv[0])); w.writeheader(); w.writerows(inv)
+    log(f"[{len(inv)}/{len(choice)}] {sub} {med} ({c['task']}): {len(ch)} LFP channels, {dur} s rest at {sf:.0f} Hz; "
         f".fif deleted; free {free_bytes() / 1e9:.1f} GB")
-for z in list(DS.rglob("*.zip")) + list(DS.rglob("*.tar*")):
-    z.unlink(); log(f"archive deleted: {z.name}")
-subj = sorted({r["subject"] for r in inv})
-log(f"DONE: {len(inv)} recordings from {len(subj)} subjects; MedOff {sum(r['medication'] == 'MedOff' for r in inv)}, "
-    f"MedOn {sum(r['medication'] == 'MedOn' for r in inv)}; recordings without LFP {sum(int(r['n_lfp']) == 0 for r in inv)}; "
-    f"free {free_bytes() / 1e9:.1f} GB")
-print("STEP 8.1 PASS (all selected recordings downloaded, checksummed, LFP extracted; no archives left)"
-      if len(inv) == len(recs) else "STEP 8.1 FAIL")
+for z in list(DS.rglob("*.zip")) + list(DS.rglob("*.tar*")) + list(DS.rglob("*.part")):
+    z.unlink(); log(f"removed: {z.name}")
+ok16 = all(int(r["n_lfp"]) == 16 for r in inv); ok300 = all(float(r["rest_duration_s"]) >= 60 for r in inv)
+npair = len({r["subject"] for r in inv if r["medication"] == "MedOff"} & {r["subject"] for r in inv if r["medication"] == "MedOn"})
+log(f"DONE: {len(inv)} recordings, {len({r['subject'] for r in inv})} patients, {npair} with both states; all 16 LFP channels "
+    f"{ok16}; all rest segments >= 60 s {ok300}; free {free_bytes() / 1e9:.1f} GB")
+PASS = len(inv) == len(choice) and ok16 and ok300 and npair >= 10
+print("STEP 8.1 PASS (rest STN-LFP of every chosen recording extracted; checksums recorded; no archives left)" if PASS
+      else "STEP 8.1 FAIL")

@@ -1,0 +1,50 @@
+2026-12-18T19:32:57Z ds004998 snapshot 1.2.2: 641 files, 173.7 GB in total
+2026-12-18T19:32:57Z selected: 7 resting-state recordings (10 .fif parts, 11.1 GB) from 2 subjects; medication labels ['MedOff', 'MedOn']; 39 sidecar files
+2026-12-18T19:32:57Z disk free 29.8 GB; largest recording 3.24 GB; streaming keeps >= 10 GB free: yes
+2026-12-18T19:32:58Z sidecar CHANGES sha256 b962431978189b43b9725790ff47c13680ab222589e0fc5ccd2bf29e5abdd078
+2026-12-18T19:32:59Z sidecar README sha256 9e6cef175b6d7698561fefed587372206734d9cc311673c47dc3eaceb1094153
+2026-12-18T19:33:00Z sidecar dataset_description.json sha256 8e7164adb9634690ba61e6eb5deafcd042e32db7359747bf0fe4f448afada2a1
+2026-12-18T19:33:01Z sidecar participants.json sha256 2396a8fe3f0896d1b866da779bf5afa24fa2140a155f2fb72bf183c1bb9cba9d
+2026-12-18T19:33:02Z sidecar participants.tsv sha256 000be3b59fade88c7433b96855367c808d057b8a80ae17bee5baf64c23d6fa39
+2026-12-18T19:33:03Z sidecar sub-oLNpHd/ses-PeriOp/sub-oLNpHd_ses-PeriOp_scans.tsv sha256 4396ab9321657cc05e5e5f8ced1d9aa819f001673a8f846db951e30146faff53
+2026-12-18T19:33:04Z sidecar sub-jyC0j3/ses-PeriOp/sub-jyC0j3_ses-PeriOp_scans.tsv sha256 7cb88a290f0adca1981865f7e109a143b76cef26a4fcea2d5b6148cd1f9bddee
+2026-12-18T19:33:05Z sidecar sub-iDpl28/ses-PeriOp/sub-iDpl28_ses-PeriOp_scans.tsv sha256 d3bba2d3c521a4f5c38a0c7c0d7ea2d2c20e71928d0bb3bf05f8bd578c52dbc6
+2026-12-18T19:33:05Z sidecar sub-i4oK0F/ses-PeriOp/sub-i4oK0F_ses-PeriOp_scans.tsv sha256 49ad3be79827bdb9869f158c1c6460e13b81c5eaff6f71bf78212281a08a42ee
+2026-12-18T19:33:06Z sidecar sub-hnetKS/ses-PeriOp/sub-hnetKS_ses-PeriOp_scans.tsv sha256 4b0717d7a2d7271be87728bc8051ada3f4a4dd11fdbc82968b0ace9aab08c51f
+2026-12-18T19:33:07Z sidecar sub-gNX5yb/ses-PeriOp/sub-gNX5yb_ses-PeriOp_scans.tsv sha256 d8720082ecc9bfb2c2d63407a483dbb77c2f6416a2bae19033e39742216a9ed6
+2026-12-18T19:33:08Z sidecar sub-dCsWjQ/ses-PeriOp/sub-dCsWjQ_ses-PeriOp_scans.tsv sha256 bc7b7c25a8a30fbc4d74dd99a96badd81c04180c70250b521d66d9924e549502
+2026-12-18T19:33:09Z sidecar sub-VopvKx/ses-PeriOp/sub-VopvKx_ses-PeriOp_scans.tsv sha256 8f97cfcc14c074b74b89e4918092048bb2ecea5ed1383e43596bbf91fe3f7d45
+2026-12-18T19:33:10Z sidecar sub-QZTsn6/ses-PeriOp/sub-QZTsn6_ses-PeriOp_scans.tsv sha256 179f14d1a62b7d6082cb37f9b4dc0b069504b4b8c83e9127eb11d193376753ee
+2026-12-18T19:33:11Z sidecar sub-PuPVlx/ses-PeriOp/sub-PuPVlx_ses-PeriOp_scans.tsv sha256 a096ca2d9f89f5931771e6a7ec8cc1441d0b4eba8d0c985c24c7f700b3b75c6e
+2026-12-18T19:33:11Z sidecar sub-FYbcap/ses-PeriOp/sub-FYbcap_ses-PeriOp_scans.tsv sha256 ff204e29591c5f89ebcce645123f4a2c2b956053dc42f85a3c65397641d1bfdc
+2026-12-18T19:33:12Z sidecar sub-FIyfdR/ses-PeriOp/sub-FIyfdR_ses-PeriOp_scans.tsv sha256 7270d7edcf3adcfc5fff5ac861a2c64ed869eb9e58eaeb8cd32bedc1ed41ec5c
+2026-12-18T19:33:13Z sidecar sub-BYJoWR/ses-PeriOp/sub-BYJoWR_ses-PeriOp_scans.tsv sha256 8c7724e3f8b44ee91c91864d2f702b69be284b985d1006c4df978a155d586d04
+2026-12-18T19:33:14Z sidecar sub-AbzsOg/ses-PeriOp/sub-AbzsOg_ses-PeriOp_scans.tsv sha256 1f6112da42258fa13c25e75324aa47d1517de0d364bd69e26f8278a0da76018f
+2026-12-18T19:33:15Z sidecar sub-AB2PeX/ses-PeriOp/sub-AB2PeX_ses-PeriOp_scans.tsv sha256 c9764f6a004130233e4bf00d173976d9f4c7b90a5dfb88baf45f6acd7cbaf17c
+2026-12-18T19:33:16Z sidecar sub-8RgPiG/ses-PeriOp/sub-8RgPiG_ses-PeriOp_scans.tsv sha256 426f2242584cc08433462e4767ff8029527f022b5237717d4afdf82b1111cee6
+2026-12-18T19:33:17Z sidecar sub-8RgPiG/ses-PeriOp/meg/sub-8RgPiG_ses-PeriOp_task-Rest_acq-MedOff_run-1_channels.tsv sha256 66db48c2a265240fe241716713833f75501f4dea64963bbed21732e831ce8e5c
+2026-12-18T19:33:18Z sidecar sub-8RgPiG/ses-PeriOp/meg/sub-8RgPiG_ses-PeriOp_task-Rest_acq-MedOff_run-1_meg.json sha256 2656ff0be863f04c61dfa47a0b3452d31500ac626554f9bf4bf3e6d114847917
+2026-12-18T19:33:19Z sidecar sub-8RgPiG/ses-PeriOp/meg/sub-8RgPiG_ses-PeriOp_task-Rest_acq-MedOff_run-2_channels.tsv sha256 66db48c2a265240fe241716713833f75501f4dea64963bbed21732e831ce8e5c
+2026-12-18T19:33:20Z sidecar sub-8RgPiG/ses-PeriOp/meg/sub-8RgPiG_ses-PeriOp_task-Rest_acq-MedOff_run-2_meg.json sha256 324d836c28a9f8ec4a0c07d82bfb82d93084515585cecd17133b9f8e62711652
+2026-12-18T19:33:21Z sidecar sub-8RgPiG/ses-PeriOp/meg/sub-8RgPiG_ses-PeriOp_task-Rest_acq-MedOn_run-1_channels.tsv sha256 66db48c2a265240fe241716713833f75501f4dea64963bbed21732e831ce8e5c
+2026-12-18T19:33:22Z sidecar sub-8RgPiG/ses-PeriOp/meg/sub-8RgPiG_ses-PeriOp_task-Rest_acq-MedOn_run-1_meg.json sha256 8ef82c82d7df754d69c2f64a1c77ae3e6bed83882cb528153171e45247eebad2
+2026-12-18T19:33:23Z sidecar sub-8RgPiG/ses-PeriOp/meg/sub-8RgPiG_ses-PeriOp_task-Rest_acq-MedOn_run-2_channels.tsv sha256 66db48c2a265240fe241716713833f75501f4dea64963bbed21732e831ce8e5c
+2026-12-18T19:33:24Z sidecar sub-8RgPiG/ses-PeriOp/meg/sub-8RgPiG_ses-PeriOp_task-Rest_acq-MedOn_run-2_meg.json sha256 623fc97c5fa3925338c43f4ec8a5a52b02c16649d320b9c77303c889284d96a7
+2026-12-18T19:33:25Z sidecar sub-6m9kB5/ses-PeriOp/sub-6m9kB5_ses-PeriOp_scans.tsv sha256 90cc6ab32dcecc13a1e69ae25932928142d39a98f8da83f90a5ce038d84243ad
+2026-12-18T19:33:26Z sidecar sub-6m9kB5/ses-PeriOp/meg/sub-6m9kB5_ses-PeriOp_task-Rest_acq-MedOff_run-1_channels.tsv sha256 eebec6d59c1bc6330e1c925fcc1cc01d842cc62b1d3420421011a47e76fbafd7
+2026-12-18T19:33:27Z sidecar sub-6m9kB5/ses-PeriOp/meg/sub-6m9kB5_ses-PeriOp_task-Rest_acq-MedOff_run-1_meg.json sha256 bb1a4e81833cb09f174266c88d9d0f13a80a7a2b7b78fb3587ff5809fd79cd27
+2026-12-18T19:33:28Z sidecar sub-6m9kB5/ses-PeriOp/meg/sub-6m9kB5_ses-PeriOp_task-Rest_acq-MedOn_run-1_channels.tsv sha256 eebec6d59c1bc6330e1c925fcc1cc01d842cc62b1d3420421011a47e76fbafd7
+2026-12-18T19:33:29Z sidecar sub-6m9kB5/ses-PeriOp/meg/sub-6m9kB5_ses-PeriOp_task-Rest_acq-MedOn_run-1_meg.json sha256 7296c058cff785b1fe70b4b29513408da04ce9e8402ae46931ca066864210e39
+2026-12-18T19:33:30Z sidecar sub-6m9kB5/ses-PeriOp/meg/sub-6m9kB5_ses-PeriOp_task-Rest_acq-MedOn_run-2_channels.tsv sha256 eebec6d59c1bc6330e1c925fcc1cc01d842cc62b1d3420421011a47e76fbafd7
+2026-12-18T19:33:31Z sidecar sub-6m9kB5/ses-PeriOp/meg/sub-6m9kB5_ses-PeriOp_task-Rest_acq-MedOn_run-2_meg.json sha256 3ff15cd638e1bbae4a92b04f0232961194f63768df0c19f5c4642c937d2ca655
+2026-12-18T19:33:32Z sidecar sub-2IhVOz/ses-PeriOp/sub-2IhVOz_ses-PeriOp_scans.tsv sha256 10494a876e030000e36a7c00b122c7020a7e17b1b58607d8c83581b9f11a56a9
+2026-12-18T19:33:33Z sidecar sub-2IU8mi/ses-PeriOp/sub-2IU8mi_ses-PeriOp_scans.tsv sha256 895d05123831fd38d4767ea3936e8e3cdd2fa7bc5781fb9e8a650a8cf2750f37
+2026-12-18T19:33:34Z sidecar sub-0cGdk9/ses-PeriOp/sub-0cGdk9_ses-PeriOp_scans.tsv sha256 aa00411507428b69eec1d0915b6ac6d751f5c4d0da74449df74f3a646ad57c81
+2026-12-18T19:38:44Z [1/7] sub-6m9kB5_ses-PeriOp_task-Rest_acq-MedOff_run-1_meg: 0 LFP channels, 287.2 s at 2000 Hz; .fif deleted; free 29.3 GB
+2026-12-18T19:51:36Z [2/7] sub-6m9kB5_ses-PeriOp_task-Rest_acq-MedOn_run-1_meg: 0 LFP channels, 868.5 s at 2000 Hz; .fif deleted; free 28.1 GB
+2026-12-18T19:53:43Z [3/7] sub-6m9kB5_ses-PeriOp_task-Rest_acq-MedOn_run-2_meg: 0 LFP channels, 132.8 s at 2000 Hz; .fif deleted; free 30.2 GB
+2026-12-18T20:15:39Z [4/7] sub-8RgPiG_ses-PeriOp_task-Rest_acq-MedOff_run-1_meg: 0 LFP channels, 1209.0 s at 2000 Hz; .fif deleted; free 27.4 GB
+2026-12-18T20:22:10Z [5/7] sub-8RgPiG_ses-PeriOp_task-Rest_acq-MedOff_run-2_meg: 0 LFP channels, 442.5 s at 2000 Hz; .fif deleted; free 29.3 GB
+2026-12-18T20:37:06Z [6/7] sub-8RgPiG_ses-PeriOp_task-Rest_acq-MedOn_run-1_meg: 0 LFP channels, 961.5 s at 2000 Hz; .fif deleted; free 28.2 GB
+2026-12-18T20:41:00Z [7/7] sub-8RgPiG_ses-PeriOp_task-Rest_acq-MedOn_run-2_meg: 0 LFP channels, 195.0 s at 2000 Hz; .fif deleted; free 30.1 GB
+2026-12-18T20:41:00Z DONE: 7 recordings from 2 subjects; MedOff 3, MedOn 4; recordings without LFP 7; free 30.1 GB

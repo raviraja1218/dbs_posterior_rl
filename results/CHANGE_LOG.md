@@ -1105,3 +1105,13 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   the recording size must stay >= 10 GB, else stop (Phase 8 SKIPPED if the first check fails); download -> SHA-256 and
   size recorded -> MNE read -> channels containing "LFP" saved as float32 .npz with sampling rate, channel names,
   annotations and source checksums -> .fif deleted. Archives deleted (Rule 5). Inventory -> tables/dataset_inventory.csv.
+- Step 8.1 first run: FAIL (on record; its PASS line was a weak check of mine). "task-Rest" matched only 2 of 20
+  patients (7 recordings) and the "LFP" channel-name rule matched no channel (0 LFP channels in all 7). Diagnosis from
+  the sidecars: STN-LFP are the 16 BIDS-type EEG channels (EEG001-008, EEG033-040); every task run-1 starts with a 300 s
+  "rest" event (events.tsv); dedicated task-Rest recordings exist for sub-6m9kB5 and sub-8RgPiG only.
+- Step 8.1 corrected definitions (scripts/p8_1_download.py, before the second run): per patient and medication state one
+  recording, fixed order task-Rest > HoldL/HoldR > MoveL/MoveR, run-1, with a "rest" event; segment = that rest event
+  (at most 300 s). LFP = the 16 EEG channels; hemisphere A = EEG001-008, B = EEG033-040 (side not in metadata; paired
+  test uses the same lead in both states). Only the first .fif part is streamed (MNE on_split_missing="ignore"); disk
+  rule, SHA-256 recording and .fif deletion unchanged; events/channels/meg.json sidecars kept. PASS = every chosen
+  recording extracted with 16 channels, rest >= 60 s, >= 10 patients with both states. First-run empty .npz removed.
