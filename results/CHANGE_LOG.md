@@ -1115,3 +1115,6 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
   test uses the same lead in both states). Only the first .fif part is streamed (MNE on_split_missing="ignore"); disk
   rule, SHA-256 recording and .fif deletion unchanged; events/channels/meg.json sidecars kept. PASS = every chosen
   recording extracted with 16 channels, rest >= 60 s, >= 10 patients with both states. First-run empty .npz removed.
+- Step 8.1 download robustness (no data rule changed): after a laptop restart and an S3 read timeout, fetch() now
+  resumes partial files with HTTP Range requests and retries up to 20 times with increasing waits; size and SHA-256
+  are still verified over the complete file; partial .part files are kept for resuming instead of deleted.

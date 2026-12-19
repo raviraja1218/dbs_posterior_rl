@@ -1,8 +1,3 @@
-recording,subject,session,medication,parts,bytes,sfreq,n_lfp,lfp_channels,duration_s,sha256
-sub-6m9kB5_ses-PeriOp_task-Rest_acq-MedOff_run-1_meg,sub-6m9kB5,ses-PeriOp,MedOff,1,804865267,2000.0,0,,287.2,353fde3ef34d5af0025e8c7ebdb374bcc76100f5528f1cb37c007b5666265e3e
-sub-6m9kB5_ses-PeriOp_task-Rest_acq-MedOn_run-1_meg,sub-6m9kB5,ses-PeriOp,MedOn,2,2425881287,2000.0,0,,868.5,16fe97f3aa2b6c3559f4173fc058f1c87fad2992e7e5b0ba1b506c9b7ecd3274;7abcf46a36f1fbce6c339888bc90371136d32104a1cd29c0ad6ffc8fdd4d427e
-sub-6m9kB5_ses-PeriOp_task-Rest_acq-MedOn_run-2_meg,sub-6m9kB5,ses-PeriOp,MedOn,1,375969971,2000.0,0,,132.8,1a801419d008c2fe257bd7fcb0c730ef41f5f961430a01b3027f5cee2c300adb
-sub-8RgPiG_ses-PeriOp_task-Rest_acq-MedOff_run-1_meg,sub-8RgPiG,ses-PeriOp,MedOff,2,3235705431,2000.0,0,,1209.0,98233bbbb71a041ab67ea2197f72f3d5a4f3d89a8945b26954bfddb1f6cb0105;ec827c6b4bdc82e6a67f524a9cb2cfb9fa0205c03ccd83a56f32d8fffeffc253
-sub-8RgPiG_ses-PeriOp_task-Rest_acq-MedOff_run-2_meg,sub-8RgPiG,ses-PeriOp,MedOff,1,1186281034,2000.0,0,,442.5,06acfe6426a9658e8edc98fbabd8db5a6645ceb92536708de6162606ed8d111b
-sub-8RgPiG_ses-PeriOp_task-Rest_acq-MedOn_run-1_meg,sub-8RgPiG,ses-PeriOp,MedOn,2,2576360149,2000.0,0,,961.5,77793f1bc2dc2b9641cb56b3b16ca0c95c4a807c38695e7a5a0b8b22fac10ed1;0a0f73bf6b698d31551f4d38faa81b66c50234c2ca3f2f8b98d477062c4a5474
-sub-8RgPiG_ses-PeriOp_task-Rest_acq-MedOn_run-2_meg,sub-8RgPiG,ses-PeriOp,MedOn,1,526935754,2000.0,0,,195.0,c1851df4739f531e3f87571f4d4f11904a68c81387ca318ae72ea8e3ced3038f
+subject,medication,task,recording,bytes,sha256,sfreq,n_lfp,rest_onset_s,rest_duration_s,lfp_rule
+sub-0cGdk9,MedOff,HoldL,sub-0cGdk9_ses-PeriOp_task-HoldL_acq-MedOff_run-1,1910577638,1dcb605f2bbdf77da14f41b7ff14b6fd08cecc5773216a9222362d42170a0954,2000.0,8,0.0,300.0,EEG16
+sub-0cGdk9,MedOn,HoldL,sub-0cGdk9_ses-PeriOp_task-HoldL_acq-MedOn_run-1,1712900020,2024616e8751c028077e46983ffac3e27bb1f01f740c5c850dae76ff77c6eaf8,2000.0,8,0.0,239.1,EEG16

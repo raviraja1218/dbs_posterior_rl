@@ -66,22 +66,41 @@ log(f"ds004998 snapshot {snap['tag']}: {len(files)} files")
 
 
 def fetch(f, out=None):
-    for att in range(1, 4):
+    """Download with resume (HTTP Range) and up to 20 attempts; SHA-256 and size checked over the complete file."""
+    if out is None:
+        for att in range(1, 21):
+            try:
+                b = requests.get(f["urls"][0], timeout=120).content; return hashlib.sha256(b).hexdigest(), b
+            except Exception as e:                                   # noqa: BLE001
+                log(f"  attempt {att} failed for {f['filename']}: {e!r}"); time.sleep(min(300, 10 * att))
+        raise SystemExit(f"download failed 20 times: {f['filename']} (resumable: rerun)")
+    out.parent.mkdir(parents=True, exist_ok=True); tmp = out.with_suffix(out.suffix + ".part")
+    for att in range(1, 21):
         try:
-            with requests.get(f["urls"][0], stream=True, timeout=120) as resp:
-                resp.raise_for_status(); h = hashlib.sha256()
-                if out is None:
-                    b = resp.content; h.update(b); return h.hexdigest(), b
-                out.parent.mkdir(parents=True, exist_ok=True); tmp = out.with_suffix(out.suffix + ".part")
-                with open(tmp, "wb") as fo:
-                    for chunk in resp.iter_content(1 << 22):
-                        fo.write(chunk); h.update(chunk)
+            have = tmp.stat().st_size if tmp.exists() else 0
+            if f["size"] and have > f["size"]:
+                tmp.unlink(); have = 0
+            if not f["size"] or have < f["size"]:
+                hdr = {"Range": f"bytes={have}-"} if have else {}
+                with requests.get(f["urls"][0], stream=True, timeout=120, headers=hdr) as resp:
+                    resp.raise_for_status()
+                    if have and resp.status_code != 206:          # server ignored the range: start again
+                        have = 0
+                    with open(tmp, "ab" if have else "wb") as fo:
+                        for chunk in resp.iter_content(1 << 22):
+                            fo.write(chunk)
             if f["size"] and tmp.stat().st_size != f["size"]:
-                raise IOError(f"size {tmp.stat().st_size} != {f['size']}")
+                raise IOError(f"incomplete: {tmp.stat().st_size} of {f['size']} bytes")
+            h = hashlib.sha256()
+            with open(tmp, "rb") as fi:
+                for chunk in iter(lambda: fi.read(1 << 22), b""):
+                    h.update(chunk)
             tmp.rename(out); return h.hexdigest(), None
         except Exception as e:                                       # noqa: BLE001
-            log(f"  download attempt {att} failed for {f['filename']}: {e!r}")
-    raise SystemExit(f"download failed 3 times: {f['filename']} (resumable: rerun)")
+            got = tmp.stat().st_size if tmp.exists() else 0
+            log(f"  attempt {att} interrupted for {f['filename']} at {got / 1e9:.2f} GB: {e!r}; resuming")
+            time.sleep(min(300, 10 * att))
+    raise SystemExit(f"download failed 20 times: {f['filename']} (resumable: rerun)")
 
 
 # ---- choose one recording per patient and medication state
@@ -141,7 +160,7 @@ for (sub, med), c in sorted(choice.items()):
         w = csv.DictWriter(fh, fieldnames=list(inv[0])); w.writeheader(); w.writerows(inv)
     log(f"[{len(inv)}/{len(choice)}] {sub} {med} ({c['task']}): {len(ch)} LFP channels, {dur} s rest at {sf:.0f} Hz; "
         f".fif deleted; free {free_bytes() / 1e9:.1f} GB")
-for z in list(DS.rglob("*.zip")) + list(DS.rglob("*.tar*")) + list(DS.rglob("*.part")):
+for z in list(DS.rglob("*.zip")) + list(DS.rglob("*.tar*")):
     z.unlink(); log(f"removed: {z.name}")
 ok16 = all(int(r["n_lfp"]) == 16 for r in inv); ok300 = all(float(r["rest_duration_s"]) >= 60 for r in inv)
 npair = len({r["subject"] for r in inv if r["medication"] == "MedOff"} & {r["subject"] for r in inv if r["medication"] == "MedOn"})
