@@ -21,7 +21,8 @@ and a frozen `results/phaseN/GATE_REPORT.md`.
 ## Reproduce the paper's figures and tables (one command)
 
 ```bash
-conda env create -f environment.yml        # environment "dbsrl" (Python 3.10); or: pip install -r requirements.txt
+conda env create -f results/phase9/environment_final.yml   # environment "dbsrl" (Python 3.10)
+# or: pip install -r results/phase9/requirements_final.txt
 conda activate dbsrl
 ln -s /path/to/simulation_data data        # see "Data" below
 python scripts/p9_reproduce.py             # rebuilds paper/figures and paper/tables, compares with the committed files
