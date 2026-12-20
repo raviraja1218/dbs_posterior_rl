@@ -57,6 +57,20 @@ out += [f"R3 secret scan: {len(blobs)} objects in history scanned; hits {len(hit
         *[f"   {n} x {k}: {path}" for (k, path), n in __import__("collections").Counter((k, pa) for k, pa, _, _ in hits).most_common()],
         *[f"   {k}: {path} (blob {s}) starts '{v}'" for k, path, s, v in hits[:10]], *[f"   file: {f}" for f in envs]]
 
+dirty = [l for l in sh("git", "status", "--porcelain").splitlines() if l.strip()]
+ok["R5"] = not dirty
+out += [f"R5 working tree clean: {not dirty}" + ("" if not dirty else f" ({len(dirty)} changes)"), *[f"   {l}" for l in dirty[:20]]]
+home = re.compile(r"/home/[A-Za-z0-9_.-]+|/Users/[A-Za-z0-9_.-]+|[A-Za-z]:\\Users\\[A-Za-z0-9_.-]+")
+paths = {}
+for f in files:
+    q = ROOT / f
+    if q.is_file() and q.stat().st_size < 5 * 2**20:
+        b = q.read_bytes()
+        if b"\0" not in b[:8000]:
+            for m in home.findall(b.decode("utf-8", "replace")):
+                paths.setdefault(m, set()).add(f)
+out += [f"R6 (report only) personal directory paths in tracked text files: {len(paths)} distinct",
+        *[f"   {k}: {len(v)} files, e.g. {sorted(v)[0]}" for k, v in sorted(paths.items())[:10]]]
 tags = set(sh("git", "tag").split())
 need = [f"phase{i}-locked" for i in range(9)]
 ok["R4"] = all(t in tags for t in need)

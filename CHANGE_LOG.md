@@ -85,3 +85,8 @@
 - Fix: token patterns must start a word (not preceded by a letter, digit, "_" or "-"); private-key and password rules
   unchanged; hit summary by type and file added. Pass rule unchanged (0 hits). Tested: "task-HoldR_..." not flagged,
   real-style sk-ant-/ghp_ tokens flagged.
+
+## 2026-12-20 — Step 9.2 run 2: check PASS, push refused (account password used instead of a token)
+- Added from the author's earlier release procedure: R5 working tree clean (must pass); R6 report of personal directory
+  paths in tracked text files (report only: locked files are not edited, history is not rewritten). Authentication:
+  fine-grained personal access token, typed at the prompt only, never stored in the repository.
