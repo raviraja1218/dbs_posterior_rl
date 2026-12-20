@@ -99,3 +99,13 @@
   (paper/tables/table_trace.csv: source file + row/column or key path + format rule); check re-reads each source,
   re-formats and compares with the written table. Target: 0 mismatches. Formats: shrinkage/coverage 3 dp, returns 2 dp,
   beta reduction as % with 1 dp, p < 0.001 as 2 significant digits.
+
+## 2026-12-20 — Step 9.3 PASS (1,167 cells, 0 mismatches); step 9.4 definitions
+- Figures: PDF/PNG dates fixed via SOURCE_DATE_EPOCH (2027-01-01) so rebuilds are byte-identical; content unchanged.
+- scripts/p9_reproduce.py: rebuilds paper/figures and paper/tables from locked results, compares with the committed files
+  (CSV/LaTeX/PDF bytes; TIFF/PNG pixels), restores the committed files; target 0 differences.
+- scripts/p9_4_fresh_clone.sh: clone from GitHub into a temporary folder, link data/, run p9_reproduce.py; PASS = 0
+  differences -> results/phase9/logs/fresh_clone_check.txt.
+- scripts/p9_4_package.sh: environment.yml + requirements.txt (exported from dbsrl), full README, paper/data_availability.txt,
+  results/phase9/tables/zenodo_manifest.csv (data/p1_validation_runs, p2_cohort, p3_features, p5_sanity_r2, p8_features;
+  OpenNeuro recordings not included). Zenodo record published only at submission.

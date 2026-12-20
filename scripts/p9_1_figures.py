@@ -2,6 +2,9 @@
 Each module verifies the locked phases it reads; every file read is logged with its SHA-256.
 Outputs: paper/figures/*.{tif,pdf} (+ preview PNG), results/phase9/logs/figures_log.json and figures_log.txt."""
 import importlib
+import os
+
+os.environ.setdefault("SOURCE_DATE_EPOCH", "1798761600")  # fixed PDF/PNG dates (2027-01-01): reproducible bytes (9.4)
 import json
 import pathlib
 import sys
