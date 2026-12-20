@@ -1121,3 +1121,6 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
 - Step 8.1 rule correction (decided during the second run, before its result; applied now): the pass rule "all 16
   channels" was an assumption about the file format, not a pre-registered threshold; corrected to ">= 8 LFP channels
   (one full lead) per recording". Only hemispheres present in both medication states enter the paired 8.5 test.
+- Step 8.1 lead layout (data fact, recorded before any feature): 36 of 40 recordings contain lead A only (EEG001-008),
+  4 contain both leads A and B (16 channels). Hemispheres present in both medication states -> lead A for all 20
+  patients plus lead B where present in both states. (A patch of mine had commented out the ok300 definition; fixed.)

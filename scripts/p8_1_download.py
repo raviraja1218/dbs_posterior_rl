@@ -162,7 +162,7 @@ for (sub, med), c in sorted(choice.items()):
         f".fif deleted; free {free_bytes() / 1e9:.1f} GB")
 for z in list(DS.rglob("*.zip")) + list(DS.rglob("*.tar*")):
     z.unlink(); log(f"removed: {z.name}")
-ok16 = all(int(r["n_lfp"]) >= 8 for r in inv)                     # >= one full 8-contact lead (corrected rule); ok300 = all(float(r["rest_duration_s"]) >= 60 for r in inv)
+ok16 = all(int(r["n_lfp"]) >= 8 for r in inv); ok300 = all(float(r["rest_duration_s"]) >= 60 for r in inv)
 npair = len({r["subject"] for r in inv if r["medication"] == "MedOff"} & {r["subject"] for r in inv if r["medication"] == "MedOn"})
 log(f"DONE: {len(inv)} recordings, {len({r['subject'] for r in inv})} patients, {npair} with both states; at least one 8-contact lead "
     f"{ok16}; all rest segments >= 60 s {ok300}; free {free_bytes() / 1e9:.1f} GB")
