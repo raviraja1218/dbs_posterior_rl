@@ -90,3 +90,12 @@
 - Added from the author's earlier release procedure: R5 working tree clean (must pass); R6 report of personal directory
   paths in tracked text files (report only: locked files are not edited, history is not rewritten). Authentication:
   fine-grained personal access token, typed at the prompt only, never stored in the repository.
+
+## 2026-12-20 — Step 9.2 PASS; step 9.3 definitions (tables)
+- 9.2: main 2041f71 and 9/9 lock tags on https://github.com/raviraja1218/dbs_posterior_rl; pre-push check R1-R5 PASS;
+  R6 report: /home/raviraja in 16 locked log files (kept; history not rewritten). Auth restored to the author's saved
+  credential helper (store) after a cache helper set in this phase had replaced it.
+- 9.3: scripts/p9_3_tables.py builds Table 1-3, S1, S2, S3a-c, S4a-b (CSV + LaTeX) from locked files; every cell traced
+  (paper/tables/table_trace.csv: source file + row/column or key path + format rule); check re-reads each source,
+  re-formats and compares with the written table. Target: 0 mismatches. Formats: shrinkage/coverage 3 dp, returns 2 dp,
+  beta reduction as % with 1 dp, p < 0.001 as 2 significant digits.
