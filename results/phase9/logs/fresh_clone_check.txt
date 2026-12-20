@@ -1,3 +1,8 @@
-fresh clone of https://github.com/raviraja1218/dbs_posterior_rl.git at b0705e354b1e7edd11b58d07603e9bf00b1f9fc4 on 2026-12-20T11:58:31Z
-clone folder: /tmp/dbs_fresh_rptb (deleted after the test)
+fresh clone of https://github.com/raviraja1218/dbs_posterior_rl.git at ea9b65258b14fdd2f565f5492276e85ad5f271d7 on 2026-12-20T16:27:53Z
+clone folder: /tmp/dbs_fresh_pm4c (deleted after the test)
 data: symlink to the local simulation data (not in the repository)
+p9_reproduce at commit ea9b65258b14 in /tmp/dbs_fresh_pm4c/dbs_posterior_rl
+rebuilt and compared: 65 files (figures: 43, tables: 22)
+identical: 65; different: 0; not rebuilt: 0
+time: 0.6 min
+REPRODUCE PASS
