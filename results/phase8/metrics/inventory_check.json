@@ -1,0 +1,382 @@
+{
+ "patients": 20,
+ "both_states": 20,
+ "sfreq_2000": true,
+ "lfp_8_or_16": true,
+ "rest_ge_60s": true,
+ "files": [
+  {
+   "file": "sub-0cGdk9_ses-PeriOp_task-HoldL_acq-MedOff_run-1.npz",
+   "subject": "sub-0cGdk9",
+   "medication": "MedOff",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "880093ac64144260583c1e5e5c7484d29f89af43291a57891ef0a51ff2573891"
+  },
+  {
+   "file": "sub-0cGdk9_ses-PeriOp_task-HoldL_acq-MedOn_run-1.npz",
+   "subject": "sub-0cGdk9",
+   "medication": "MedOn",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 239.138,
+   "sha256": "3bae25c343313094eab883e54436cd43649ef441dac47a1aa98ee8d3b709748d"
+  },
+  {
+   "file": "sub-2IU8mi_ses-PeriOp_task-HoldL_acq-MedOff_run-1.npz",
+   "subject": "sub-2IU8mi",
+   "medication": "MedOff",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "df9ccea8e8503f289044bfcc3b8f3ee1955ca3f3d783702cee367688284cba0d"
+  },
+  {
+   "file": "sub-2IU8mi_ses-PeriOp_task-HoldL_acq-MedOn_run-1_split-01.npz",
+   "subject": "sub-2IU8mi",
+   "medication": "MedOn",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "d0561d1a74c0b49f02cb8b02b4a950f0c745b824145dfc5b467fb91c7529138a"
+  },
+  {
+   "file": "sub-2IhVOz_ses-PeriOp_task-HoldR_acq-MedOff_run-1_split-01.npz",
+   "subject": "sub-2IhVOz",
+   "medication": "MedOff",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "fa208862204091b6251ed645258203c4f106babeb2cdecbeddb62bba840ad125"
+  },
+  {
+   "file": "sub-2IhVOz_ses-PeriOp_task-HoldR_acq-MedOn_run-1_split-01.npz",
+   "subject": "sub-2IhVOz",
+   "medication": "MedOn",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 273.0,
+   "sha256": "f44243c8fba58cbab197f6be3dd3d0ad465830109125db4a49b7684bed1423ba"
+  },
+  {
+   "file": "sub-6m9kB5_ses-PeriOp_task-Rest_acq-MedOff_run-1.npz",
+   "subject": "sub-6m9kB5",
+   "medication": "MedOff",
+   "sfreq": 2000.0,
+   "n_lfp": 16,
+   "duration_s": 287.2495,
+   "sha256": "a92d60325dd66ecb849a3a88dc79462a920997c5c67ddfd055cf6e257c843a64"
+  },
+  {
+   "file": "sub-6m9kB5_ses-PeriOp_task-Rest_acq-MedOn_run-1_split-01.npz",
+   "subject": "sub-6m9kB5",
+   "medication": "MedOn",
+   "sfreq": 2000.0,
+   "n_lfp": 16,
+   "duration_s": 300.0,
+   "sha256": "438f8cf6b5c5f0912cbf3d078af86dc0b1af315979dcf721bd3cdd9a03d80556"
+  },
+  {
+   "file": "sub-8RgPiG_ses-PeriOp_task-Rest_acq-MedOff_run-1_split-01.npz",
+   "subject": "sub-8RgPiG",
+   "medication": "MedOff",
+   "sfreq": 2000.0,
+   "n_lfp": 16,
+   "duration_s": 300.0,
+   "sha256": "7e93963b696de5771c0f68eb71b7fc49f68a280d8d35a10bdf57a7ea9cf952e4"
+  },
+  {
+   "file": "sub-8RgPiG_ses-PeriOp_task-Rest_acq-MedOn_run-1_split-01.npz",
+   "subject": "sub-8RgPiG",
+   "medication": "MedOn",
+   "sfreq": 2000.0,
+   "n_lfp": 16,
+   "duration_s": 300.0,
+   "sha256": "926af74f71324e9d38bb71b6101d7a0bf48e333c26a93c2eb3e8255d84a6b8ea"
+  },
+  {
+   "file": "sub-AB2PeX_ses-PeriOp_task-HoldL_acq-MedOff_run-1.npz",
+   "subject": "sub-AB2PeX",
+   "medication": "MedOff",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 286.0,
+   "sha256": "2313f0f30613ecdda2873488f5669ab669477acbf23e2827f0dcc9a0df981db2"
+  },
+  {
+   "file": "sub-AB2PeX_ses-PeriOp_task-HoldL_acq-MedOn_run-1.npz",
+   "subject": "sub-AB2PeX",
+   "medication": "MedOn",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "c6501915dc9a2407b2bf44bed327e13fb269bfb6429b699d121a56b11572e7f0"
+  },
+  {
+   "file": "sub-AbzsOg_ses-PeriOp_task-HoldL_acq-MedOff_run-1_split-01.npz",
+   "subject": "sub-AbzsOg",
+   "medication": "MedOff",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "6d33e05e6738cb64b98cad5912252356d2c36cb32def36fd5746da7789f349f2"
+  },
+  {
+   "file": "sub-AbzsOg_ses-PeriOp_task-HoldL_acq-MedOn_run-1_split-01.npz",
+   "subject": "sub-AbzsOg",
+   "medication": "MedOn",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "085f99a826b3ed861db805c9fe889874907e0d344c999027487ea9f7347e9b58"
+  },
+  {
+   "file": "sub-BYJoWR_ses-PeriOp_task-HoldR_acq-MedOff_run-1_split-01.npz",
+   "subject": "sub-BYJoWR",
+   "medication": "MedOff",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 298.0,
+   "sha256": "57063302174ab2996f217478aed7e90d7590ab1cb8f9527cbff1901838a4ad6c"
+  },
+  {
+   "file": "sub-BYJoWR_ses-PeriOp_task-HoldR_acq-MedOn_run-1_split-01.npz",
+   "subject": "sub-BYJoWR",
+   "medication": "MedOn",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "7f8387536dddcec472e24c2c3cca08e0be65c511077ac5874e729b8f75750725"
+  },
+  {
+   "file": "sub-FIyfdR_ses-PeriOp_task-HoldR_acq-MedOff_run-1.npz",
+   "subject": "sub-FIyfdR",
+   "medication": "MedOff",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "aad477646c55449e556186130d3a7ff03d1b55d930f7d7aa1530496b3c8b258e"
+  },
+  {
+   "file": "sub-FIyfdR_ses-PeriOp_task-HoldR_acq-MedOn_run-1.npz",
+   "subject": "sub-FIyfdR",
+   "medication": "MedOn",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "8a6b8764906810432b5b9f6611cca6d5a7c49b7f49eea46775b46d12e794816b"
+  },
+  {
+   "file": "sub-FYbcap_ses-PeriOp_task-HoldL_acq-MedOff_run-1.npz",
+   "subject": "sub-FYbcap",
+   "medication": "MedOff",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "733755c3009c3583dea76681fc8a3b4568ae6d662b52aebbc7f5e8bb39a81387"
+  },
+  {
+   "file": "sub-FYbcap_ses-PeriOp_task-HoldL_acq-MedOn_run-1.npz",
+   "subject": "sub-FYbcap",
+   "medication": "MedOn",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "e7da79f78a6360fc82239b0837a7f8c4e9dcb5ee9e490cb0c086554eebd901d2"
+  },
+  {
+   "file": "sub-PuPVlx_ses-PeriOp_task-HoldL_acq-MedOff_run-1_split-01.npz",
+   "subject": "sub-PuPVlx",
+   "medication": "MedOff",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "e63ca4340a5fac3998b22aa3a4b2911169e102b04814a1e3a975866ec11f703b"
+  },
+  {
+   "file": "sub-PuPVlx_ses-PeriOp_task-HoldL_acq-MedOn_run-1_split-01.npz",
+   "subject": "sub-PuPVlx",
+   "medication": "MedOn",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "a96ed097e699730baa22a14a387f32e859e262ea0983443a3603030921d10e9c"
+  },
+  {
+   "file": "sub-QZTsn6_ses-PeriOp_task-HoldL_acq-MedOff_run-1.npz",
+   "subject": "sub-QZTsn6",
+   "medication": "MedOff",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "2eebaf73e5a5f2a2e8c7ccaa8cea0ef727f78eebff607c310c6122195a0e5ff7"
+  },
+  {
+   "file": "sub-QZTsn6_ses-PeriOp_task-HoldL_acq-MedOn_run-1.npz",
+   "subject": "sub-QZTsn6",
+   "medication": "MedOn",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 281.0,
+   "sha256": "e9099ff35f9ef293220e83e0cbf2dbfba1301240b6c6f96d49eea7d086687b3e"
+  },
+  {
+   "file": "sub-VopvKx_ses-PeriOp_task-HoldR_acq-MedOff_run-1.npz",
+   "subject": "sub-VopvKx",
+   "medication": "MedOff",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "8cf0348b56a4be6de297f34819b663ec6251a3060511f239c093bb6c8c79e986"
+  },
+  {
+   "file": "sub-VopvKx_ses-PeriOp_task-HoldR_acq-MedOn_run-1.npz",
+   "subject": "sub-VopvKx",
+   "medication": "MedOn",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "20b1847211cb90567b9f98b839b728e3908017a3bc226942b9da03a404eb9ec0"
+  },
+  {
+   "file": "sub-dCsWjQ_ses-PeriOp_task-HoldL_acq-MedOff_run-1.npz",
+   "subject": "sub-dCsWjQ",
+   "medication": "MedOff",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 294.0,
+   "sha256": "448d3f469c1354c3022c003945034a6e70e540a3a8c4268e560b11ebbf19228f"
+  },
+  {
+   "file": "sub-dCsWjQ_ses-PeriOp_task-HoldL_acq-MedOn_run-1_split-01.npz",
+   "subject": "sub-dCsWjQ",
+   "medication": "MedOn",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "edc7d3d047c618f3bea774592d9c7e082a757bd2155b6147a0f45c8f0e6256bb"
+  },
+  {
+   "file": "sub-gNX5yb_ses-PeriOp_task-HoldL_acq-MedOff_run-1.npz",
+   "subject": "sub-gNX5yb",
+   "medication": "MedOff",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "43dad69c156d37347b73430aac64882b6d590c9c11b5b62db3779de683d1cfc5"
+  },
+  {
+   "file": "sub-gNX5yb_ses-PeriOp_task-HoldL_acq-MedOn_run-1.npz",
+   "subject": "sub-gNX5yb",
+   "medication": "MedOn",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "78cc8a9372fa2394abb90dd09b07d2290b07c06ee43842c19448b486c804a7fb"
+  },
+  {
+   "file": "sub-hnetKS_ses-PeriOp_task-HoldL_acq-MedOff_run-1.npz",
+   "subject": "sub-hnetKS",
+   "medication": "MedOff",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "c7fb51a633c3e87486a8bf40cf1f73e9dfd2a9dbbac76ffaf3f247d7d094498a"
+  },
+  {
+   "file": "sub-hnetKS_ses-PeriOp_task-HoldL_acq-MedOn_run-1.npz",
+   "subject": "sub-hnetKS",
+   "medication": "MedOn",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "4bef2b80cc1ba6c74b6a3158951b894a0d44befa3a6b513b653154d96f97245a"
+  },
+  {
+   "file": "sub-i4oK0F_ses-PeriOp_task-HoldL_acq-MedOff_run-1.npz",
+   "subject": "sub-i4oK0F",
+   "medication": "MedOff",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "020c3b105e9dabaf158dab8c0447a4e1296ee17f7387797464104843f0f0137b"
+  },
+  {
+   "file": "sub-i4oK0F_ses-PeriOp_task-HoldL_acq-MedOn_run-1.npz",
+   "subject": "sub-i4oK0F",
+   "medication": "MedOn",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "6297b01e039bc43026ecbe618855ad7f50fe24325a6e971828ca78bab635fac7"
+  },
+  {
+   "file": "sub-iDpl28_ses-PeriOp_task-HoldR_acq-MedOff_run-1_split-01.npz",
+   "subject": "sub-iDpl28",
+   "medication": "MedOff",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "1e9a448545b6d6f5e0182f57d573a65944c8d02d24bf646b129a558abb4e365a"
+  },
+  {
+   "file": "sub-iDpl28_ses-PeriOp_task-HoldR_acq-MedOn_run-1_split-01.npz",
+   "subject": "sub-iDpl28",
+   "medication": "MedOn",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "4b40f1a3edf42296bda4c44245fcf7a028ee2d4592f325f5eaa7723b8c39dc03"
+  },
+  {
+   "file": "sub-jyC0j3_ses-PeriOp_task-HoldR_acq-MedOff_run-1.npz",
+   "subject": "sub-jyC0j3",
+   "medication": "MedOff",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "c2913d69c3d7628021daa297a1af25c8c33b35b70442aad8a6500d7dff56ae21"
+  },
+  {
+   "file": "sub-jyC0j3_ses-PeriOp_task-HoldR_acq-MedOn_run-1.npz",
+   "subject": "sub-jyC0j3",
+   "medication": "MedOn",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "9d5aa691a10943af2a76e4a6f01c3aef93cd3bd19aacd88bceee6d53f492f149"
+  },
+  {
+   "file": "sub-oLNpHd_ses-PeriOp_task-HoldL_acq-MedOff_run-1_split-01.npz",
+   "subject": "sub-oLNpHd",
+   "medication": "MedOff",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "247fc895aafa3c233e1772fcbaea941995108e70951310880c763848fc00ee2b"
+  },
+  {
+   "file": "sub-oLNpHd_ses-PeriOp_task-HoldL_acq-MedOn_run-1_split-01.npz",
+   "subject": "sub-oLNpHd",
+   "medication": "MedOn",
+   "sfreq": 2000.0,
+   "n_lfp": 8,
+   "duration_s": 300.0,
+   "sha256": "a173dc18fa0b885f3363942afbeef3987838c9990c71a9478a334cb15fa20519"
+  }
+ ],
+ "PASS": true,
+ "provenance": {
+  "simulator_version": "1.1.0+58d2b3411c2f",
+  "git_hash": "58d2b3411c2f046843f522164897ca93b394875c",
+  "config_path": "configs/phase1_sim.yaml",
+  "config_sha256": "c99c197226eeb9d81195acf97d58cb4053c1c03f9972b60126ac469e1c2f3e67",
+  "seed": 4000,
+  "params": {},
+  "created_utc": "2026-12-20T04:44:54Z",
+  "python": "3.10.22",
+  "jax": "0.6.2",
+  "step": "8.2"
+ }
+}

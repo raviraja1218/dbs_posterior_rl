@@ -1,0 +1,5 @@
+PASS  F1  {"dataset_inventory.csv": {"rows": 40, "expected": 40}, "real_features.csv": {"rows": 44, "expected": 44}, "real_posterior_summaries.csv": {"rows": 44, "expected": 44}, "real_ppc.csv": {"rows": 22, "expected": 22}, "off_on_shift.csv": {"rows": 9, "expected": 9}, "off_on_per_hemisphere.csv": {"rows":
+PASS  F2  {"numbers": 99}
+PASS  F3  {"locked_phases": [0, 1, 2, 3, 4, 5, 6, 7]}
+PASS  F4  {"left_over": [], "deleted_listed": 40}
+PHASE 8 FORWARD CHECKS PASS

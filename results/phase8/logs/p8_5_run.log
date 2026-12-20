@@ -1,0 +1,12 @@
+primary: hemisphere                g_stn_gpe n 22  off 0.365 on 0.357  Δ -0.004 [-0.023, +0.013]  p 0.524  Holm 1  r -0.16  lower-on 11/22  ns
+primary: hemisphere                g_gpe_stn n 22  off 0.822 on 0.710  Δ +0.001 [-0.049, +0.029]  p 0.821  Holm 1  r -0.06  lower-on 10/22  ns
+primary: hemisphere                pd        n 22  off 0.110 on 0.118  Δ +0.005 [-0.022, +0.014]  p 0.874  Holm 1  r +0.04  lower-on 8/22  ns
+sensitivity: per patient           g_stn_gpe n 20  off 0.365 on 0.359  Δ +0.000 [-0.023, +0.008]  p 0.522  Holm 1  r -0.17  lower-on 10/20  ns
+sensitivity: per patient           g_gpe_stn n 20  off 0.822 on 0.710  Δ -0.005 [-0.054, +0.042]  p 0.809  Holm 1  r -0.06  lower-on 10/20  ns
+sensitivity: per patient           pd        n 20  off 0.102 on 0.114  Δ +0.005 [-0.026, +0.012]  p 0.841  Holm 1  r +0.06  lower-on 7/20  ns
+sensitivity: projected excluded    g_stn_gpe n 15  off 0.365 on 0.355  Δ -0.009 [-0.024, +0.013]  p 0.277  Holm 0.831  r -0.33  lower-on 8/15  ns
+sensitivity: projected excluded    g_gpe_stn n 15  off 0.683 on 0.675  Δ +0.001 [-0.050, +0.097]  p 0.804  Holm 1  r +0.08  lower-on 7/15  ns
+sensitivity: projected excluded    pd        n 15  off 0.102 on 0.108  Δ +0.004 [-0.030, +0.007]  p 0.679  Holm 1  r -0.13  lower-on 6/15  ns
+projected hemispheres (8.4): 7 ['sub-2IhVOz|A', 'sub-8RgPiG|A', 'sub-8RgPiG|B', 'sub-FIyfdR|A', 'sub-dCsWjQ|A', 'sub-gNX5yb|A', 'sub-oLNpHd|A']
+expected direction (pd lower in MedOn, primary): NOT confirmed
+STEP 8.5 PASS (verdict, effect size and CI recorded)

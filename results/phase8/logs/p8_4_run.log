@@ -1,0 +1,56 @@
+  sub-0cGdk9|A|MedOff: acceptance 4.72e-01 (rejection_ok); 0.0 min
+  sub-0cGdk9|A|MedOn: acceptance 3.57e-01 (rejection_ok); 0.0 min
+  sub-2IU8mi|A|MedOff: acceptance 5.50e-02 (rejection_ok); 0.0 min
+  sub-2IU8mi|A|MedOn: acceptance 2.18e-01 (rejection_ok); 0.0 min
+  sub-2IhVOz|A|MedOff: acceptance 8.10e-03 (projected_to_prior_box); 0.1 min
+  sub-2IhVOz|A|MedOn: acceptance 2.84e-01 (rejection_ok); 0.1 min
+  sub-6m9kB5|A|MedOff: acceptance 7.44e-01 (rejection_ok); 0.1 min
+  sub-6m9kB5|A|MedOn: acceptance 6.64e-01 (rejection_ok); 0.1 min
+  sub-6m9kB5|B|MedOff: acceptance 9.58e-01 (rejection_ok); 0.1 min
+  sub-6m9kB5|B|MedOn: acceptance 9.49e-01 (rejection_ok); 0.1 min
+  sub-8RgPiG|A|MedOff: acceptance 9.72e-04 (projected_to_prior_box); 0.1 min
+  sub-8RgPiG|A|MedOn: acceptance 6.13e-04 (projected_to_prior_box); 0.2 min
+  sub-8RgPiG|B|MedOff: acceptance 8.28e-04 (projected_to_prior_box); 0.2 min
+  sub-8RgPiG|B|MedOn: acceptance 5.24e-04 (projected_to_prior_box); 0.3 min
+  sub-AB2PeX|A|MedOff: acceptance 4.44e-01 (rejection_ok); 0.3 min
+  sub-AB2PeX|A|MedOn: acceptance 5.30e-01 (rejection_ok); 0.3 min
+  sub-AbzsOg|A|MedOff: acceptance 1.82e-02 (rejection_ok); 0.3 min
+  sub-AbzsOg|A|MedOn: acceptance 4.21e-02 (rejection_ok); 0.3 min
+  sub-BYJoWR|A|MedOff: acceptance 4.05e-01 (rejection_ok); 0.3 min
+  sub-BYJoWR|A|MedOn: acceptance 4.65e-01 (rejection_ok); 0.3 min
+  sub-FIyfdR|A|MedOff: acceptance 0.00e+00 (projected_to_prior_box); 0.4 min
+  sub-FIyfdR|A|MedOn: acceptance 1.00e-06 (projected_to_prior_box); 0.5 min
+  sub-FYbcap|A|MedOff: acceptance 6.61e-01 (rejection_ok); 0.5 min
+  sub-FYbcap|A|MedOn: acceptance 4.19e-01 (rejection_ok); 0.5 min
+  sub-PuPVlx|A|MedOff: acceptance 2.60e-01 (rejection_ok); 0.5 min
+  sub-PuPVlx|A|MedOn: acceptance 1.64e-01 (rejection_ok); 0.5 min
+  sub-QZTsn6|A|MedOff: acceptance 6.47e-01 (rejection_ok); 0.5 min
+  sub-QZTsn6|A|MedOn: acceptance 5.07e-01 (rejection_ok); 0.5 min
+  sub-VopvKx|A|MedOff: acceptance 3.28e-01 (rejection_ok); 0.5 min
+  sub-VopvKx|A|MedOn: acceptance 3.90e-01 (rejection_ok); 0.5 min
+  sub-dCsWjQ|A|MedOff: acceptance 5.76e-03 (projected_to_prior_box); 0.5 min
+  sub-dCsWjQ|A|MedOn: acceptance 1.00e-06 (projected_to_prior_box); 0.6 min
+  sub-gNX5yb|A|MedOff: acceptance 9.90e-05 (projected_to_prior_box); 0.6 min
+  sub-gNX5yb|A|MedOn: acceptance 1.95e-03 (projected_to_prior_box); 0.7 min
+  sub-hnetKS|A|MedOff: acceptance 6.03e-01 (rejection_ok); 0.7 min
+  sub-hnetKS|A|MedOn: acceptance 3.04e-01 (rejection_ok); 0.7 min
+  sub-i4oK0F|A|MedOff: acceptance 2.19e-02 (rejection_ok); 0.7 min
+  sub-i4oK0F|A|MedOn: acceptance 3.80e-02 (rejection_ok); 0.7 min
+  sub-iDpl28|A|MedOff: acceptance 1.22e-01 (rejection_ok); 0.7 min
+  sub-iDpl28|A|MedOn: acceptance 1.20e-01 (rejection_ok); 0.7 min
+  sub-jyC0j3|A|MedOff: acceptance 5.79e-03 (rejection_ok); 0.7 min
+  sub-jyC0j3|A|MedOn: acceptance 3.51e-03 (rejection_ok); 0.7 min
+  sub-oLNpHd|A|MedOff: acceptance 4.78e-02 (rejection_ok); 0.7 min
+  sub-oLNpHd|A|MedOn: acceptance 1.00e-06 (projected_to_prior_box); 0.8 min
+rejection sampling: 32/44 ok; projected 12; median acceptance 1.43e-01 (min 0.00e+00)
+posteriors: 44 (22 hemispheres x 2 states) x 1000 samples; all finite True; samples outside prior 0; OOD flagged 44 (median share of bins outside dev range 0.52)
+  MedOff median shrinkage: pd 0.62, g_stn_gpe 0.08, g_gpe_stn 0.95, g_gpe_gpe 0.99, g_str_gpe 1.00, g_ctx_stn 0.24, g_gpi_th 0.41, I_stn_bias -0.09, I_gpe_app 0.90, noise_sd 0.99
+  MedOn median shrinkage: pd 0.62, g_stn_gpe 0.10, g_gpe_stn 0.95, g_gpe_gpe 0.98, g_str_gpe 1.00, g_ctx_stn 0.26, g_gpi_th 0.48, I_stn_bias -0.07, I_gpe_app 0.88, noise_sd 0.99
+PPC limit (as 4.3): 0.1184 log10 units (50% of between-patient median 0.2368)
+  job 1/3: 500 networks, 500 finite; 7.1 min
+  job 2/3: 500 networks, 500 finite; 14.2 min
+  job 3/3: 150 networks, 150 finite; 20.3 min
+simulations: 1150 (0 non-finite), 20.4 min
+PPC median LSD (posterior predictive): 0.478; prior reference 0.731; limit 0.118 -> ABOVE the limit; dev cohort in 4.3: 0.1198742171418303
+hemispheres above the limit: 22/22
+STEP 8.4 PASS (posteriors for every usable hemisphere, both states; predictive-check distances reported)

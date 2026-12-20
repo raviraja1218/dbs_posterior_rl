@@ -1,0 +1,100 @@
+source_file,key,value
+inventory_check.json,patients,20
+inventory_check.json,both_states,20
+preprocess.json,hemispheres_paired,22
+preprocess.json,log10_k2,12.960547513983764
+preprocess.json,n_exclusions,0
+preprocess.json,median_share_bins_outside_dev,0.515
+real_posteriors.json,n_posteriors,44
+real_posteriors.json,n_ood_flagged,44
+real_posteriors.json,n_projected,12
+real_ppc.json,limit,0.11837592840816948
+real_ppc.json,median_lsd_posterior,0.4779312014579773
+real_ppc.json,median_lsd_prior_reference,0.7310311198234558
+real_ppc.json,n_hemispheres_above_limit,22
+real_ppc.json,phase4_dev_median_lsd_posterior,0.1198742171418303
+off_on_shift.json,n_projected_hemispheres,7
+off_on_shift.json,expected_pd_lower_on_confirmed,False
+real_posteriors.json,median_shrinkage.MedOff.pd,0.6221901178359985
+real_posteriors.json,median_shrinkage.MedOff.g_stn_gpe,0.08004596829414368
+real_posteriors.json,median_shrinkage.MedOff.g_gpe_stn,0.9453508853912354
+real_posteriors.json,median_shrinkage.MedOff.g_gpe_gpe,0.986558198928833
+real_posteriors.json,median_shrinkage.MedOff.g_str_gpe,0.9972703456878662
+real_posteriors.json,median_shrinkage.MedOff.g_ctx_stn,0.23919591307640076
+real_posteriors.json,median_shrinkage.MedOff.g_gpi_th,0.4140121638774872
+real_posteriors.json,median_shrinkage.MedOff.I_stn_bias,-0.092013418674469
+real_posteriors.json,median_shrinkage.MedOff.I_gpe_app,0.9020795822143555
+real_posteriors.json,median_shrinkage.MedOff.noise_sd,0.986173152923584
+real_posteriors.json,median_shrinkage.MedOn.pd,0.6159759759902954
+real_posteriors.json,median_shrinkage.MedOn.g_stn_gpe,0.10193032026290894
+real_posteriors.json,median_shrinkage.MedOn.g_gpe_stn,0.9450278282165527
+real_posteriors.json,median_shrinkage.MedOn.g_gpe_gpe,0.9819875955581665
+real_posteriors.json,median_shrinkage.MedOn.g_str_gpe,0.9962964653968811
+real_posteriors.json,median_shrinkage.MedOn.g_ctx_stn,0.2583490014076233
+real_posteriors.json,median_shrinkage.MedOn.g_gpi_th,0.47517240047454834
+real_posteriors.json,median_shrinkage.MedOn.I_stn_bias,-0.06554710865020752
+real_posteriors.json,median_shrinkage.MedOn.I_gpe_app,0.8827242851257324
+real_posteriors.json,median_shrinkage.MedOn.noise_sd,0.9876519441604614
+off_on_shift.json,primary: hemisphere|g_stn_gpe|median_diff_on_minus_off,-0.004104718565940857
+off_on_shift.json,primary: hemisphere|g_stn_gpe|ci95_lo,-0.022555768489837646
+off_on_shift.json,primary: hemisphere|g_stn_gpe|ci95_hi,0.013140708208084106
+off_on_shift.json,primary: hemisphere|g_stn_gpe|p,0.5235109329223633
+off_on_shift.json,primary: hemisphere|g_stn_gpe|p_holm,1.0
+off_on_shift.json,primary: hemisphere|g_stn_gpe|rank_biserial,-0.16205533596837945
+off_on_shift.json,primary: hemisphere|g_stn_gpe|n,22
+off_on_shift.json,primary: hemisphere|g_gpe_stn|median_diff_on_minus_off,0.0005798637866973877
+off_on_shift.json,primary: hemisphere|g_gpe_stn|ci95_lo,-0.04935407638549805
+off_on_shift.json,primary: hemisphere|g_gpe_stn|ci95_hi,0.028518974781036377
+off_on_shift.json,primary: hemisphere|g_gpe_stn|p,0.8212599673323558
+off_on_shift.json,primary: hemisphere|g_gpe_stn|p_holm,1.0
+off_on_shift.json,primary: hemisphere|g_gpe_stn|rank_biserial,-0.05627705627705628
+off_on_shift.json,primary: hemisphere|g_gpe_stn|n,22
+off_on_shift.json,primary: hemisphere|pd|median_diff_on_minus_off,0.005287282168865204
+off_on_shift.json,primary: hemisphere|pd|ci95_lo,-0.022054575383663177
+off_on_shift.json,primary: hemisphere|pd|ci95_hi,0.014309730380773544
+off_on_shift.json,primary: hemisphere|pd|p,0.8736042976379395
+off_on_shift.json,primary: hemisphere|pd|p_holm,1.0
+off_on_shift.json,primary: hemisphere|pd|rank_biserial,0.043478260869565216
+off_on_shift.json,primary: hemisphere|pd|n,22
+off_on_shift.json,sensitivity: per patient|g_stn_gpe|median_diff_on_minus_off,0.000200614333152771
+off_on_shift.json,sensitivity: per patient|g_stn_gpe|ci95_lo,-0.022505760192871094
+off_on_shift.json,sensitivity: per patient|g_stn_gpe|ci95_hi,0.008108168840408325
+off_on_shift.json,sensitivity: per patient|g_stn_gpe|p,0.5216732025146484
+off_on_shift.json,sensitivity: per patient|g_stn_gpe|p_holm,1.0
+off_on_shift.json,sensitivity: per patient|g_stn_gpe|rank_biserial,-0.17142857142857143
+off_on_shift.json,sensitivity: per patient|g_stn_gpe|n,20
+off_on_shift.json,sensitivity: per patient|g_gpe_stn|median_diff_on_minus_off,-0.005048975348472595
+off_on_shift.json,sensitivity: per patient|g_gpe_stn|ci95_lo,-0.0539831817150116
+off_on_shift.json,sensitivity: per patient|g_gpe_stn|ci95_hi,0.04199233651161194
+off_on_shift.json,sensitivity: per patient|g_gpe_stn|p,0.8092039689931078
+off_on_shift.json,sensitivity: per patient|g_gpe_stn|p_holm,1.0
+off_on_shift.json,sensitivity: per patient|g_gpe_stn|rank_biserial,-0.06315789473684211
+off_on_shift.json,sensitivity: per patient|g_gpe_stn|n,20
+off_on_shift.json,sensitivity: per patient|pd|median_diff_on_minus_off,0.005287282168865204
+off_on_shift.json,sensitivity: per patient|pd|ci95_lo,-0.025795122608542442
+off_on_shift.json,sensitivity: per patient|pd|ci95_hi,0.012368176132440567
+off_on_shift.json,sensitivity: per patient|pd|p,0.8408222198486328
+off_on_shift.json,sensitivity: per patient|pd|p_holm,1.0
+off_on_shift.json,sensitivity: per patient|pd|rank_biserial,0.05714285714285714
+off_on_shift.json,sensitivity: per patient|pd|n,20
+off_on_shift.json,sensitivity: projected excluded|g_stn_gpe|median_diff_on_minus_off,-0.00941440463066101
+off_on_shift.json,sensitivity: projected excluded|g_stn_gpe|ci95_lo,-0.02363044023513794
+off_on_shift.json,sensitivity: projected excluded|g_stn_gpe|ci95_hi,0.013140708208084106
+off_on_shift.json,sensitivity: projected excluded|g_stn_gpe|p,0.27685546875
+off_on_shift.json,sensitivity: projected excluded|g_stn_gpe|p_holm,0.83056640625
+off_on_shift.json,sensitivity: projected excluded|g_stn_gpe|rank_biserial,-0.3333333333333333
+off_on_shift.json,sensitivity: projected excluded|g_stn_gpe|n,15
+off_on_shift.json,sensitivity: projected excluded|g_gpe_stn|median_diff_on_minus_off,0.0011597275733947754
+off_on_shift.json,sensitivity: projected excluded|g_gpe_stn|ci95_lo,-0.050489723682403564
+off_on_shift.json,sensitivity: projected excluded|g_gpe_stn|ci95_hi,0.0972246527671814
+off_on_shift.json,sensitivity: projected excluded|g_gpe_stn|p,0.803955078125
+off_on_shift.json,sensitivity: projected excluded|g_gpe_stn|p_holm,1.0
+off_on_shift.json,sensitivity: projected excluded|g_gpe_stn|rank_biserial,0.08333333333333333
+off_on_shift.json,sensitivity: projected excluded|g_gpe_stn|n,15
+off_on_shift.json,sensitivity: projected excluded|pd|median_diff_on_minus_off,0.004068613052368164
+off_on_shift.json,sensitivity: projected excluded|pd|ci95_lo,-0.030247148126363754
+off_on_shift.json,sensitivity: projected excluded|pd|ci95_hi,0.007469333708286285
+off_on_shift.json,sensitivity: projected excluded|pd|p,0.67877197265625
+off_on_shift.json,sensitivity: projected excluded|pd|p_holm,1.0
+off_on_shift.json,sensitivity: projected excluded|pd|rank_biserial,-0.13333333333333333
+off_on_shift.json,sensitivity: projected excluded|pd|n,15

@@ -1,0 +1,7 @@
+/home/raviraja/projects/dbs_posterior_rl/src/dbsrl/features/spectral.py:39: DeprecationWarning: 
+8.2 verify: 20 patients, 20 with both states, 2 kHz True, 8/16 LFP True, rest >= 60 s True; 40 files checksummed -> PASS
+8.3 preprocess: 22 hemispheres usable in both states (from 22); exclusions 0; scale log10 k^2 = +12.96
+  MedOff: beta peak power median 0.666, peak freq 19.1 Hz, exponent 1.69
+  MedOn: beta peak power median 0.686, peak freq 20.3 Hz, exponent 1.67
+STEP 8.2 PASS
+STEP 8.3 PASS (same features for every usable hemisphere; exclusions listed)
