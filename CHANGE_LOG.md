@@ -10,3 +10,13 @@
   log10 k^2 = median over dev patients of mean(dev_L_off) - median over real MedOff of mean(unscaled log spectrum).
 - Features: locked Phase 3 pipeline (log_spectrum = NPE input, six features + FOOOF R2, band-power features).
 - OOD flag: share of the 100 spectrum bins outside the dev cohort's per-bin [min, max] (reported, not used to exclude).
+
+## 2026-12-20 — Phase 8 step 8.3 result and step 8.4 definitions (written before 8.4 runs)
+- 8.2 PASS (20 patients, both states, 2 kHz, 40 files checksummed). 8.3 PASS: 22 hemispheres usable in both states,
+  0 exclusions, log10 k^2 = +12.96. Noted: group-median beta peak power MedOff 0.666 vs MedOn 0.686 (no group-level drop).
+- 8.4 posteriors: npe_final.pt, no retraining; 1,000 samples per hemisphere x state (torch seed 4000); mean and log-SD
+  in unit space as Phase 4. Samples outside the prior counted. OOD flag (reported only): > 10% of spectrum bins outside dev range.
+- 8.4 PPC = step 4.3 procedure unchanged, MedOff: 50 posterior samples per hemisphere (numpy seed 4001), 50 prior draws
+  (seed 4002); 61 s, 1 s burn, noise on; network seed 70,000,000+k, device 70,100,000+k, key 70,200,000+job; jobs <= 500.
+  LSD = RMS log10 difference over 100 bins; limit = 50% of the dev between-patient median (asserted equal to Phase 4's).
+- Target (plan): posteriors for every usable hemisphere, both states; distances reported. The limit comparison is a result, not a gate item.
