@@ -1,0 +1,17 @@
+hyperparameter,value
+algorithm,TD3 (src/dbsrl/rl/td3.py)
+chosen_by,step 6.1 mean-field pilot (CHANGE_LOG)
+lr,0.001
+exploration_noise,0.1
+hidden,"[256, 256]"
+updates_per_transition,0.125
+batch,256
+gamma,0.99
+tau,0.005
+policy_noise,0.2
+noise_clip,0.5
+policy_delay,2
+buffer,1000000
+warmup_transitions,10000
+spiking_training_transitions,250000
+plateau_point_meanfield,20224.0

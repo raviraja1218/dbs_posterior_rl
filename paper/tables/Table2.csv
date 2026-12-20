@@ -1,0 +1,11 @@
+parameter,dev_median_shrinkage,dev_ci95_lo,dev_ci95_hi,identifiable_H1,dev_spearman_rho,dev_coverage50,dev_coverage90,dev_median_abs_error_unit,recal_shrinkage_supplementary,test_mean_shrinkage,test_ci95_lo,test_ci95_hi,identifiable_test
+g_gpe_stn,0.938,0.933,0.944,PASS,0.97,0.72,1.00,0.029,0.965,0.941,0.938,0.943,True
+I_gpe_app,0.863,0.843,0.881,PASS,0.91,0.58,1.00,0.063,0.929,0.850,0.839,0.859,True
+noise_sd,0.761,0.736,0.800,PASS,0.96,0.88,0.98,0.046,0.940,0.765,0.750,0.778,True
+g_str_gpe,0.471,0.424,0.502,FAIL,0.74,0.72,0.98,0.075,0.810,0.492,0.473,0.513,False
+pd,0.446,0.364,0.545,FAIL,0.61,0.64,0.96,0.127,0.713,0.436,0.406,0.466,False
+g_ctx_stn,0.338,0.301,0.369,FAIL,0.53,0.76,1.00,0.114,0.762,0.371,0.352,0.390,False
+g_gpe_gpe,0.272,0.236,0.315,FAIL,0.73,0.92,1.00,0.073,0.796,0.270,0.253,0.289,False
+g_gpi_th,0.257,0.208,0.365,FAIL,0.79,0.76,1.00,0.117,0.767,0.294,0.264,0.323,False
+I_stn_bias,0.050,0.036,0.068,FAIL,0.12,0.72,0.96,0.142,0.392,0.053,0.046,0.061,False
+g_stn_gpe,0.032,0.015,0.042,FAIL,0.01,0.82,1.00,0.122,0.696,0.035,0.030,0.041,False

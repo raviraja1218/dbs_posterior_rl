@@ -1,0 +1,362 @@
+section,key,value
+numerics,dt_ms,0.01
+numerics,method,forward_euler
+numerics,dtype,float32
+numerics,n_per_population,10
+numerics,spike_threshold_syn_mV,-10
+numerics,spike_threshold_record_mV,-20
+numerics,izh_reset_mV,30
+numerics,output_rate_hz,1000
+constants,Cm,1.0
+constants,stn_calcium.Z,2
+constants,stn_calcium.F,96485
+constants,stn_calcium.R,8314
+constants,stn_calcium.T,298
+constants,stn_calcium.Cao,2000
+constants,stn_calcium.Ca0,0.005
+constants,stn_calcium.Kca,0.002
+initial_conditions,V_mean_mV.th,-62
+initial_conditions,V_mean_mV.stn,-62
+initial_conditions,V_mean_mV.gpe,-62
+initial_conditions,V_mean_mV.gpi,-62
+initial_conditions,V_mean_mV.str_d2,-63.8
+initial_conditions,V_mean_mV.str_d1,-63.8
+initial_conditions,V_sd_mV,5
+initial_conditions,gating,steady_state_at_V0
+initial_conditions,gp_calcium,0.1
+initial_conditions,izh.v,c
+initial_conditions,izh.u,b * v0
+populations,th.gl,0.05
+populations,th.El,-70
+populations,th.gna,3
+populations,th.Ena,50
+populations,th.gk,5
+populations,th.Ek,-75
+populations,th.gt,5
+populations,th.Et,0
+populations,th.Iapp,1.2
+populations,th.gating.H.inf,1/(1+exp((V+41)/4))
+populations,th.gating.H.tau,1/(0.128*exp(-(V+46)/18) + 4/(1+exp(-(V+23)/5)))
+populations,th.gating.R.inf,1/(1+exp((V+84)/4))
+populations,th.gating.R.tau,0.15*(28+exp(-(V+25)/10.5))
+populations,stn.gl,0.35
+populations,stn.El,-60
+populations,stn.gna,49
+populations,stn.Ena,60
+populations,stn.gk,57
+populations,stn.Ek,-90
+populations,stn.ga,5
+populations,stn.gL,15
+populations,stn.gt,5
+populations,stn.gcak,1
+populations,stn.Iapp,0
+populations,stn.calcium,dCa/dt = -(1/(Z*F))*(IL+It) - Kca*Ca
+populations,stn.gating.M.inf,1/(1+exp(-(V+40)/8))
+populations,stn.gating.M.tau,0.2+3/(1+exp(-(V+53)/-0.7))
+populations,stn.gating.H.inf,1/(1+exp((V+45.5)/6.4))
+populations,stn.gating.H.tau,24.5/(exp(-(V+50)/-15)+exp(-(V+50)/16))
+populations,stn.gating.N.inf,1/(1+exp(-(V+41)/14))
+populations,stn.gating.N.tau,11/(exp(-(V+40)/-40)+exp(-(V+40)/50))
+populations,stn.gating.A.inf,1/(1+exp(-(V+45)/14.7))
+populations,stn.gating.A.tau,1+1/(1+exp(-(V+40)/-0.5))
+populations,stn.gating.B.inf,1/(1+exp((V+90)/7.5))
+populations,stn.gating.B.tau,200/(exp(-(V+60)/-30)+exp(-(V+40)/10))
+populations,stn.gating.C.inf,1/(1+exp(-(V+30.6)/5))
+populations,stn.gating.C.tau,45+10/(exp(-(V+27)/-20)+exp(-(V+50)/15))
+populations,stn.gating.D1.inf,1/(1+exp((V+60)/7.5))
+populations,stn.gating.D1.tau,400+500/(exp(-(V+40)/-15)+exp(-(V+20)/20))
+populations,stn.gating.D2.inf,1/(1+exp((V-0.1)/0.02))
+populations,stn.gating.D2.tau,130
+populations,stn.gating.P.inf,1/(1+exp(-(V+56)/6.7))
+populations,stn.gating.P.tau,5+0.33/(exp(-(V+27)/-10)+exp(-(V+102)/15))
+populations,stn.gating.Q.inf,1/(1+exp((V+85)/5.8))
+populations,stn.gating.Q.tau,400/(exp(-(V+50)/-15)+exp(-(V+50)/16))
+populations,stn.gating.R.inf,1/(1+exp(-(V-0.17)/0.08))
+populations,stn.gating.R.tau,2
+populations,gpe.gl,0.1
+populations,gpe.El,-65
+populations,gpe.gna,120
+populations,gpe.Ena,55
+populations,gpe.gk,30
+populations,gpe.Ek,-80
+populations,gpe.gt,0.5
+populations,gpe.gca,0.15
+populations,gpe.Eca,120
+populations,gpe.gahp,10
+populations,gpe.k1,10
+populations,gpe.kca,15
+populations,gpe.Iapp,3
+populations,gpe.phi.N,0.1
+populations,gpe.phi.H,0.05
+populations,gpe.phi.R,1.0
+populations,gpe.calcium,dCA/dt = 1e-4*(-Ica - It - kca*CA)
+populations,gpe.gating.m.inf,1/(1+exp(-(V+37)/10))
+populations,gpe.gating.N.inf,1/(1+exp(-(V+50)/14))
+populations,gpe.gating.N.tau,0.05+0.27/(1+exp(-(V+40)/-12))
+populations,gpe.gating.H.inf,1/(1+exp((V+58)/12))
+populations,gpe.gating.H.tau,0.05+0.27/(1+exp(-(V+40)/-12))
+populations,gpe.gating.a.inf,1/(1+exp(-(V+57)/2))
+populations,gpe.gating.s.inf,1/(1+exp(-(V+35)/2))
+populations,gpe.gating.R.inf,1/(1+exp((V+70)/2))
+populations,gpe.gating.R.tau,30
+populations,gpi.gl,0.1
+populations,gpi.El,-65
+populations,gpi.gna,120
+populations,gpi.Ena,55
+populations,gpi.gk,30
+populations,gpi.Ek,-80
+populations,gpi.gt,0.5
+populations,gpi.gca,0.15
+populations,gpi.Eca,120
+populations,gpi.gahp,10
+populations,gpi.k1,10
+populations,gpi.kca,15
+populations,gpi.Iapp,3
+populations,gpi.phi.N,0.1
+populations,gpi.phi.H,0.05
+populations,gpi.phi.R,1.0
+populations,gpi.calcium,dCA/dt = 1e-4*(-Ica - It - kca*CA)
+populations,gpi.gating.m.inf,1/(1+exp(-(V+37)/10))
+populations,gpi.gating.N.inf,1/(1+exp(-(V+50)/14))
+populations,gpi.gating.N.tau,0.05+0.27/(1+exp(-(V+40)/-12))
+populations,gpi.gating.H.inf,1/(1+exp((V+58)/12))
+populations,gpi.gating.H.tau,0.05+0.27/(1+exp(-(V+40)/-12))
+populations,gpi.gating.a.inf,1/(1+exp(-(V+57)/2))
+populations,gpi.gating.s.inf,1/(1+exp(-(V+35)/2))
+populations,gpi.gating.R.inf,1/(1+exp((V+70)/2))
+populations,gpi.gating.R.tau,30
+populations,str.gl,0.1
+populations,str.El,-67
+populations,str.gna,100
+populations,str.Ena,50
+populations,str.gk,80
+populations,str.Ek,-100
+populations,str.gm,1.0
+populations,str.Em,-100
+populations,str.Iapp,0
+populations,str.rates.alpha_m,0.32*(54+V)/(1-exp((-54-V)/4))
+populations,str.rates.beta_m,0.28*(V+27)/(exp((27+V)/5)-1)
+populations,str.rates.alpha_h,0.128*exp((-50-V)/18)
+populations,str.rates.beta_h,4/(1+exp((-27-V)/5))
+populations,str.rates.alpha_n,0.032*(52+V)/(1-exp((-52-V)/5))
+populations,str.rates.beta_n,0.5*exp((-57-V)/40)
+populations,str.rates.alpha_p,3.209e-4*(30+V)/(1-exp((-30-V)/9))
+populations,str.rates.beta_p,-3.209e-4*(30+V)/(1-exp((30+V)/9))
+populations,str.gaba_gate.G,2*(1+tanh(V/4))
+populations,str.gaba_gate.tau_i,13
+populations,ctx_rs.izh.a,0.02
+populations,ctx_rs.izh.b,0.2
+populations,ctx_rs.izh.c,-65
+populations,ctx_rs.izh.d,8
+populations,ctx_rs.eq,dv/dt = 0.04 v^2 + 5 v + 140 - u - Isyn ; du/dt = a(bv - u)
+populations,ctx_fsi.izh.a,0.1
+populations,ctx_fsi.izh.b,0.2
+populations,ctx_fsi.izh.c,-65
+populations,ctx_fsi.izh.d,2
+populations,ctx_fsi.eq,dv/dt = 0.04 v^2 + 5 v + 140 - u - Isyn ; du/dt = a(bv - u)
+gpeak,exc,0.43
+gpeak,inh,0.3
+synapses,th_to_rs.kernel,alpha
+synapses,th_to_rs.gpeak,0.43
+synapses,th_to_rs.tau,5
+synapses,th_to_rs.td,5
+synapses,th_to_rs.E,0
+synapses,th_to_rs.g,0.15
+synapses,th_to_rs.inputs,offsets [0]
+synapses,stn_to_gpe_ampa.kernel,biexp
+synapses,stn_to_gpe_ampa.gpeak,0.43
+synapses,stn_to_gpe_ampa.tau_r,0.4
+synapses,stn_to_gpe_ampa.tau_d,2.5
+synapses,stn_to_gpe_ampa.td,2
+synapses,stn_to_gpe_ampa.E,0
+synapses,stn_to_gpe_ampa.g,"sparse: 2 random GPe cells get U(0,0.3), others 0"
+synapses,stn_to_gpe_ampa.inputs,"offsets [0,-1]"
+synapses,stn_to_gpe_nmda.kernel,biexp
+synapses,stn_to_gpe_nmda.gpeak,0.43
+synapses,stn_to_gpe_nmda.tau_r,2
+synapses,stn_to_gpe_nmda.tau_d,67
+synapses,stn_to_gpe_nmda.td,2
+synapses,stn_to_gpe_nmda.E,0
+synapses,stn_to_gpe_nmda.g,"sparse: 2 random GPe cells get U(0,0.002), others 0"
+synapses,stn_to_gpe_nmda.inputs,"offsets [0,-1]"
+synapses,stn_to_gpi.kernel,alpha
+synapses,stn_to_gpi.gpeak,0.43
+synapses,stn_to_gpi.tau,5
+synapses,stn_to_gpi.td,1.5
+synapses,stn_to_gpi.E,0
+synapses,stn_to_gpi.g,"sparse: 5 random GPi cells get 0.15, others 0"
+synapses,stn_to_gpi.inputs,"offsets [0,-1]"
+synapses,gpe_to_stn.kernel,biexp
+synapses,gpe_to_stn.gpeak,0.3
+synapses,gpe_to_stn.tau_r,0.4
+synapses,gpe_to_stn.tau_d,7.7
+synapses,gpe_to_stn.td,4
+synapses,gpe_to_stn.E,-85
+synapses,gpe_to_stn.g,0.5
+synapses,gpe_to_stn.inputs,"offsets [0,+1]"
+synapses,gpe_to_gpi.kernel,alpha
+synapses,gpe_to_gpi.gpeak,0.3
+synapses,gpe_to_gpi.tau,5
+synapses,gpe_to_gpi.td,3
+synapses,gpe_to_gpi.E,-85
+synapses,gpe_to_gpi.g,0.5
+synapses,gpe_to_gpi.inputs,"offsets [+1,-2]"
+synapses,gpe_to_gpe.kernel,alpha
+synapses,gpe_to_gpe.gpeak,0.3
+synapses,gpe_to_gpe.tau,5
+synapses,gpe_to_gpe.td,1
+synapses,gpe_to_gpe.E,-85
+synapses,gpe_to_gpe.g,"0.25*(3*pd+1) * U(0,1) per cell"
+synapses,gpe_to_gpe.inputs,"offsets [+1,-2]"
+synapses,gpi_to_th.kernel,alpha
+synapses,gpi_to_th.gpeak,0.3
+synapses,gpi_to_th.tau,5
+synapses,gpi_to_th.td,5
+synapses,gpi_to_th.E,-85
+synapses,gpi_to_th.g,0.112
+synapses,gpi_to_th.inputs,offsets [0]
+synapses,d2_to_gpe.kernel,alpha
+synapses,d2_to_gpe.gpeak,0.3
+synapses,d2_to_gpe.tau,5
+synapses,d2_to_gpe.td,5
+synapses,d2_to_gpe.E,-85
+synapses,d2_to_gpe.g,0.5
+synapses,d2_to_gpe.inputs,all
+synapses,d1_to_gpi.kernel,alpha
+synapses,d1_to_gpi.gpeak,0.3
+synapses,d1_to_gpi.tau,5
+synapses,d1_to_gpi.td,4
+synapses,d1_to_gpi.E,-85
+synapses,d1_to_gpi.g,0.5
+synapses,d1_to_gpi.inputs,all
+synapses,rs_to_d2.kernel,alpha
+synapses,rs_to_d2.gpeak,0.43
+synapses,rs_to_d2.tau,5
+synapses,rs_to_d2.td,5.1
+synapses,rs_to_d2.E,0
+synapses,rs_to_d2.g,0.07
+synapses,rs_to_d2.inputs,offsets [0]
+synapses,rs_to_d1.kernel,alpha
+synapses,rs_to_d1.gpeak,0.43
+synapses,rs_to_d1.tau,5
+synapses,rs_to_d1.td,5.1
+synapses,rs_to_d1.E,0
+synapses,rs_to_d1.g,"0.07 - 0.044*pd + U(0,0.001) per cell"
+synapses,rs_to_d1.inputs,offsets [0]
+synapses,rs_to_stn_ampa.kernel,biexp
+synapses,rs_to_stn_ampa.gpeak,0.43
+synapses,rs_to_stn_ampa.tau_r,0.5
+synapses,rs_to_stn_ampa.tau_d,2.49
+synapses,rs_to_stn_ampa.td,5.9
+synapses,rs_to_stn_ampa.E,0
+synapses,rs_to_stn_ampa.g,"U(0,0.3) per cell"
+synapses,rs_to_stn_ampa.inputs,"offsets [0,+1]"
+synapses,rs_to_stn_nmda.kernel,biexp
+synapses,rs_to_stn_nmda.gpeak,0.43
+synapses,rs_to_stn_nmda.tau_r,2
+synapses,rs_to_stn_nmda.tau_d,90
+synapses,rs_to_stn_nmda.td,5.9
+synapses,rs_to_stn_nmda.E,0
+synapses,rs_to_stn_nmda.g,"U(0,0.003) per cell"
+synapses,rs_to_stn_nmda.inputs,"offsets [0,+1]"
+synapses,rs_to_fsi.kernel,alpha_ode
+synapses,rs_to_fsi.gpeak,0.43
+synapses,rs_to_fsi.tau,5
+synapses,rs_to_fsi.td,0
+synapses,rs_to_fsi.E,0
+synapses,rs_to_fsi.g,0.1
+synapses,rs_to_fsi.inputs,perm x 4
+synapses,fsi_to_rs.kernel,alpha_ode
+synapses,fsi_to_rs.gpeak,0.43
+synapses,fsi_to_rs.tau,5
+synapses,fsi_to_rs.td,0
+synapses,fsi_to_rs.E,-85
+synapses,fsi_to_rs.g,0.2
+synapses,fsi_to_rs.inputs,perm x 4
+synapses,d2_to_d2.kernel,gaba_gate
+synapses,d2_to_d2.E,-80
+synapses,d2_to_d2.g,0.1/4
+synapses,d2_to_d2.inputs,perm x 4
+synapses,d1_to_d1.kernel,gaba_gate
+synapses,d1_to_d1.E,-80
+synapses,d1_to_d1.g,0.1/3
+synapses,d1_to_d1.inputs,perm x 3
+dopamine,str_gm_scale,2.6 - 1.1*pd
+dopamine,rs_to_d1_g,0.07 - 0.044*pd
+dopamine,gpe_to_gpe_scale,0.25*(3*pd+1)
+dbs,target,"all STN cells, added to STN membrane equation"
+dbs,waveform,monophasic
+dbs,amplitude_uA_cm2,300
+dbs,pulse_width_ms,0.3
+dbs,first_pulse_ms,0
+dbs,period_steps,round((1000/f)/dt)
+dbs,source_sweep_hz,"[5, 200, 5]"
+recording,lfp_proxy,"sum over STN cells of (GPe->STN + CTX->STN AMPA + CTX->STN NMDA) synaptic current, driving force at V_ref"
+recording,driving_force_V_ref_mV,-60
+recording,anti_alias.type,cascaded_first_order_lowpass
+recording,anti_alias.n_stages,4
+recording,anti_alias.fc_hz,200
+recording,sample_rate_hz,1000
+device,sigma_ref,12.0
+device,pink_sd,0.5
+device,white_sd,0.1
+device,line_hz,50
+device,line_amp,0.2
+device,artifact_amp,3.0
+device,artifact_tau_ms,2.0
+device,max_s,60
+device,bp_band_hz,"[13, 30]"
+device,bp_window_s,1.0
+device,bp_rate_hz,2
+meanfield,source,doi:10.1523/JNEUROSCI.0817-10.2010; equation form as ModelDB 184491 model_eqs.m (commit 2b1d5329)
+meanfield,dt_ms,0.1
+meanfield,tau_S_ms,6
+meanfield,tau_G_ms,14
+meanfield,M_S,300
+meanfield,B_S,17
+meanfield,M_G,400
+meanfield,B_G,75
+meanfield,ctx,27
+meanfield,str,2
+meanfield,delays_ms.sg,6
+meanfield,delays_ms.gs,6
+meanfield,delays_ms.gg,4
+meanfield,weights_healthy.sg,19.0
+meanfield,weights_healthy.gs,1.12
+meanfield,weights_healthy.gg,6.6
+meanfield,weights_healthy.cs,2.42
+meanfield,weights_healthy.xg,15.1
+meanfield,weights_pd.sg,20.0
+meanfield,weights_pd.gs,10.7
+meanfield,weights_pd.gg,12.3
+meanfield,weights_pd.cs,9.2
+meanfield,weights_pd.xg,139.4
+meanfield,scaling,"w = w_healthy + pd * (w_pd - w_healthy)  (Holgado's K; linear assumed, formula only as image)"
+meanfield,project.ctx_ou_tau_ms,10
+meanfield,project.ctx_noise_sd,2.0
+meanfield,project.dbs_gain,5.0
+meanfield,project.dbs_pulse_width_ms,0.3
+cortical_stim,used,False
+cortical_stim,amplitude,350
+cortical_stim,at_ms,1000
+cortical_stim,width_ms,0.3
+project_additions,network_noise_sd_uA_cm2,0.0
+project_additions,stn_bias_current_uA_cm2,0.0
+reference,analysis_in_source,"multitaper spectrum of GPi spike times, power integrated 7-35 Hz"
+reference,reported_peaks,PD: ~20 Hz beta in cortex/BG; ~9 Hz alpha in STN and GPi (paper text)
+reference,fI_reference,configs/phase1_reference_fI.csv
+reference,firing_rate_ranges_hz.healthy.stn,
+reference,firing_rate_ranges_hz.healthy.gpe,
+reference,firing_rate_ranges_hz.healthy.gpi,
+reference,firing_rate_ranges_hz.healthy.str_d2,
+reference,firing_rate_ranges_hz.healthy.str_d1,
+reference,firing_rate_ranges_hz.healthy.th,
+reference,firing_rate_ranges_hz.healthy.ctx_rs,
+reference,firing_rate_ranges_hz.pd.stn,
+reference,firing_rate_ranges_hz.pd.gpe,
+reference,firing_rate_ranges_hz.pd.gpi,
+reference,firing_rate_ranges_hz.pd.str_d2,
+reference,firing_rate_ranges_hz.pd.str_d1,
+reference,firing_rate_ranges_hz.pd.th,
+reference,firing_rate_ranges_hz.pd.ctx_rs,
+discrepancies,,"[{""item"": ""GP It reversal"", ""table"": ""Et = 0"", ""code"": ""Eca(3) = 120"", ""used"": ""code""}, {""item"": ""GP R time constant"", ""table"": ""tau_r = 15"", ""code"": ""tr3 = tr4 = 30"", ""used"": ""code""}, {""item"": ""TH->RS delay"", ""table"": ""td = 5.6"", ""code"": ""t_d_th_cor = 5"", ""used"": ""code""}, {""item"": ""RS->STN NMDA convergence"", ""table"": ""10 CTX -> 1 STN"", ""code"": ""2 CTX -> 1 STN"", ""used"": ""code""}, {""item"": ""RS->STN NMDA conductance"", ""table"": ""0.003"", ""code"": ""U(0,0.003), mean 0.0015"", ""used"": ""code""}, {""item"": ""RS<->FSI delay"", ""table"": ""td = 1"", ""code"": ""no delay (alpha ODE triggered at -10 mV crossing)"", ""used"": ""code""}, {""item"": ""DBS units"", ""table"": ""uA/cm2 (text)"", ""code"": ""comment says nA/cm2"", ""used"": ""uA/cm2 (consistent with mS/cm2, mV)""}, {""item"": ""DBS waveform"", ""table"": ""not stated"", ""code"": ""monophasic"", ""used"": ""code""}]"

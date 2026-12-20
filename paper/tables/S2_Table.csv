@@ -1,0 +1,4 @@
+model,input,trainable_weights,epochs,held_out_mean_log_q,held_out_sd_log_q,chosen
+A_features,six features,95025,106,2.438,1.517,False
+B_cnn,log spectrum (CNN),157517,119,5.637,2.158,True
+"ensemble of 5 (B_cnn), final",log spectrum (CNN),,,5.800,,final (Phase 3.5)

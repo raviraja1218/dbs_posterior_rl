@@ -1,0 +1,30 @@
+Step 9.3 tables check at commit 725139247de5
+Table1: 10 rows x 8 columns, 80 traced cells
+Table2: 10 rows x 14 columns, 130 traced cells
+Table3: 9 rows x 20 columns, 149 traced cells
+S1_Table: 361 rows x 3 columns, 361 traced cells
+S2_Table: 3 rows x 7 columns, 13 traced cells
+S3a_Table: 35 rows x 3 columns, 35 traced cells
+S3b_Table: 16 rows x 2 columns, 16 traced cells
+S3c_Table: 16 rows x 7 columns, 96 traced cells
+S4a_Table: 40 rows x 7 columns, 280 traced cells
+S4b_Table: 8 rows x 3 columns, 7 traced cells
+traced cells: 1167; mismatches: 0
+sources (SHA-256):
+   c99c197226eeb9d81195acf97d58cb4053c1c03f9972b60126ac469e1c2f3e67  configs/phase1_sim.yaml
+   1625a2bdc6436d2e2f4e046a58d3ea03e4e08392a0e75d6574ad16aa6656b221  configs/phase5_baselines.yaml
+   d7e27ec9368042b504118118994d16bddc50fbff6b608fa1bd12ef80830c396f  results/phase2/tables/prior_table.csv
+   cc97807f98cf75d30e808d5bd78f36fdb3ef38aebaf30e891f0cd6202ceff0bb  results/phase3/metrics/calibration_fix.json
+   ec87b5e1083cc36a8c3237c5d997f4848aabe8816517cd4f6b63185412b6ed7b  results/phase3/tables/npe_comparison.csv
+   999c517e89e751620eae741fbe5dfac3c566c82b09f3a1c1bc66210c38274efc  results/phase4/tables/identifiability_H1.csv
+   08c09a613f47930f057dfcd020a8b5f30786e7a68259c67001d8586a3a0e032e  results/phase4/tables/recovery_dev.csv
+   1e3a91f12ad77b0e57f8edba7910a65bc5b217b301572e9ce9d9c990033105da  results/phase6/metrics/train_post_cond.json
+   780f3877401355e1db6fe3173684b21d0bfc21dce219075996dc774480fce45d  results/phase6/tables/hyperparams.csv
+   9af7a76779c84e658465920965257e8af6ff3ddd1191450f96237e5c071ef945  results/phase7/metrics/test_eval.json
+   633e3bbe366321d1dc1987991b5f514f29257892466d9cbc243db17a25761c00  results/phase7/tables/identifiability_test.csv
+   1f1093230a99bb50945e4db959d6054c6842e04952b9fae9acf880369899d9ed  results/phase7/tables/mixedlm_H2.csv
+   f013263a5f63f3333b989f5882403aec39508cd81b7d312fc7212f477da0e4f4  results/phase7/tables/secondary_metrics.csv
+   adcb5489b6c67cb594659051b674beaa04039a26c1447942f735f9fe49ad0862  results/phase7/tables/statistics_all.csv
+   27f3204345df52e91fe1c6bf287f3bbfe3f6b79a20828868699a9611aed97f97  results/phase8/metrics/off_on_shift.json
+   b93d03336aa70c139aab5d26d4d495d9d98f6c89821eb961883d2de6d55dca86  results/phase8/tables/dataset_inventory.csv
+STEP 9.3 PASS
