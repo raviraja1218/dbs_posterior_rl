@@ -20,3 +20,13 @@
   (seed 4002); 61 s, 1 s burn, noise on; network seed 70,000,000+k, device 70,100,000+k, key 70,200,000+job; jobs <= 500.
   LSD = RMS log10 difference over 100 bins; limit = 50% of the dev between-patient median (asserted equal to Phase 4's).
 - Target (plan): posteriors for every usable hemisphere, both states; distances reported. The limit comparison is a result, not a gate item.
+
+## 2026-12-20 — Step 8.4 amendment (run 1 crashed during sampling; no posterior or PPC result produced)
+- Run 1: sbi rejection sampling accepted ~0% for at least one real hemisphere and grew its batch until CUDA OOM.
+  Finding: on real spectra the locked estimator places almost all mass outside the prior box for some hemispheres.
+- Fix (same estimator, same distribution): explicit rejection sampling — draw 10,000 per chunk from each ensemble member
+  (reject_outside_prior=False), keep samples inside the unit box, until 200 per member; budget 20 chunks (200,000 draws).
+  Acceptance rate recorded per hemisphere x state.
+- If the budget ends with < 200 accepted for a member (acceptance < 0.1%): that member's first 200 raw samples are
+  projected (clipped) onto the box; status "projected_to_prior_box", reported. Such hemispheres stay in 8.5 (plan: OOD
+  is flagged, not excluded); 8.5 adds a sensitivity test without them.

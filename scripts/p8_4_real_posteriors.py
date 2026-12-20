@@ -35,11 +35,36 @@ prior = Prior(); names = list(prior.names)
 Z = np.load(FEAT / "real_features.npz"); keys = [str(k) for k in Z["keys"]]; L = Z["L"].astype(np.float32)
 dev = "cuda" if torch.cuda.is_available() else "cpu"
 M = torch.load(R / "results/phase3/models/npe_final.pt", map_location=dev, weights_only=False)
+# Explicit rejection sampling to the prior box with a fixed budget (CHANGE_LOG 8.4 amendment).
+CHUNK, MAX_CHUNKS = 10_000, 20
 torch.manual_seed(4000)
-s = M["posterior"].sample_batched((N_S,), x=torch.tensor(L, device=dev)).cpu().numpy().transpose(1, 0, 2)  # (n, S, 10)
+members = getattr(M["posterior"], "members", [M["posterior"]]); per = N_S // len(members)
+s = np.zeros((len(L), N_S, 10), np.float32); acc_rate = np.zeros(len(L)); status = []
+t_s = time.time()
+with torch.no_grad():
+    for i in range(len(L)):
+        x = torch.tensor(L[i:i + 1], device=dev); got, n_raw, n_acc, projected = [], 0, 0, False
+        for m in members:
+            keep, raw_first = [], None
+            for _ in range(MAX_CHUNKS):
+                r = m.sample((CHUNK,), x=x, reject_outside_prior=False, show_progress_bars=False).reshape(CHUNK, 10).cpu().numpy()
+                raw_first = r if raw_first is None else raw_first
+                ins = r[((r >= 0) & (r <= 1)).all(1)]; keep.append(ins); n_raw += CHUNK; n_acc += len(ins)
+                if sum(len(k) for k in keep) >= per:
+                    break
+            k_ = np.concatenate(keep)
+            if len(k_) >= per:
+                got.append(k_[:per])
+            else:
+                got.append(np.clip(raw_first[:per], 0.0, 1.0)); projected = True
+        s[i] = np.concatenate(got); acc_rate[i] = n_acc / n_raw
+        status.append("projected_to_prior_box" if projected else "rejection_ok")
+        if dev == "cuda":
+            torch.cuda.empty_cache()
+        print(f"  {keys[i]}: acceptance {acc_rate[i]:.2e} ({status[-1]}); {(time.time() - t_s) / 60:.1f} min", flush=True)
 phys = prior.from_unit(s.reshape(-1, 10)).reshape(s.shape).astype(np.float32)
 finite = np.isfinite(s).all((1, 2))
-outside = (~((s >= 0) & (s <= 1)).all(2)).sum(1)
+outside = np.zeros(len(L), int)
 mean, logsd = s.mean(1), np.log(s.std(1))
 C = np.load(R / "data/p3_features/cohort_features.npz"); DL = C["dev_L_off"]
 ood_share = ((L < DL.min(0)) | (L > DL.max(0))).mean(1); ood = ood_share > 0.10
@@ -48,20 +73,23 @@ meta = pv.provenance_record("configs/phase2_prior.yaml", seed=4000, params={},
                                    "log10_k2": float(Z["log10_k2"])}, require_clean=True)
 np.savez_compressed(RES / "posteriors/real_posteriors.npz", keys=np.array(keys), param_names=np.array(names),
                     samples_unit=s.astype(np.float32), samples_phys=phys, mean_unit=mean, logsd_unit=logsd,
-                    ood_share=ood_share, meta=json.dumps(meta))
+                    ood_share=ood_share, acceptance_rate=acc_rate, sampling_status=np.array(status), meta=json.dumps(meta))
 with open(RES / "tables/real_posterior_summaries.csv", "w", newline="") as fh:
     w = csv.writer(fh)
-    w.writerow(["subject", "hemisphere", "medication", "finite", "samples_outside_prior", "ood_share", "ood_flag"]
+    w.writerow(["subject", "hemisphere", "medication", "finite", "acceptance_rate", "sampling_status", "ood_share", "ood_flag"]
                + [f"mean_{n}" for n in names] + [f"logsd_{n}" for n in names])
     for i, k in enumerate(keys):
-        w.writerow(k.split("|") + [bool(finite[i]), int(outside[i]), round(float(ood_share[i]), 4), bool(ood[i])]
+        w.writerow(k.split("|") + [bool(finite[i]), float(acc_rate[i]), status[i], round(float(ood_share[i]), 4), bool(ood[i])]
                    + [round(float(v), 5) for v in mean[i]] + [round(float(v), 5) for v in logsd[i]])
 shrink = 1 - s.var(1) / (1 / 12)
 pv.write_json(RES / "metrics/real_posteriors.json", {
     "n_posteriors": len(keys), "all_finite": bool(finite.all()), "samples_outside_prior": int(outside.sum()),
-    "n_ood_flagged": int(ood.sum()), "median_ood_share": float(np.median(ood_share)),
+    "n_ood_flagged": int(ood.sum()), "n_projected": int(sum(x == "projected_to_prior_box" for x in status)),
+    "acceptance_rate": dict(zip(keys, map(float, acc_rate))), "median_ood_share": float(np.median(ood_share)),
     "median_shrinkage": {st: {n: float(np.median(shrink[[i for i, k in enumerate(keys) if k.endswith(st)], j]))
                               for j, n in enumerate(names)} for st in ("MedOff", "MedOn")}, "provenance": meta})
+print(f"rejection sampling: {sum(x == 'rejection_ok' for x in status)}/{len(keys)} ok; projected {sum(x != 'rejection_ok' for x in status)}; "
+      f"median acceptance {np.median(acc_rate):.2e} (min {acc_rate.min():.2e})")
 print(f"posteriors: {len(keys)} ({len(set(k.rsplit('|', 1)[0] for k in keys))} hemispheres x 2 states) x {N_S} samples; "
       f"all finite {bool(finite.all())}; samples outside prior {int(outside.sum())}; OOD flagged {int(ood.sum())} "
       f"(median share of bins outside dev range {np.median(ood_share):.2f})")
@@ -121,7 +149,7 @@ for n_, i in enumerate(off):
     dpost, dprior = lsd(Lsim[sel], L[i]), lsd(Lprior, L[i])
     sub, hemi, _ = keys[i].split("|")
     rows.append({"subject": sub, "hemisphere": hemi, "n_valid_draws": int(sel.sum()),
-                 "median_lsd_posterior": float(np.median(dpost)), "median_lsd_prior": float(np.median(dprior)),
+                 "median_lsd_posterior": float(np.median(dpost)), "median_lsd_prior": float(np.median(dprior)), "sampling_status": status[i],
                  "above_limit": bool(np.median(dpost) >= LIMIT), "ood_share": float(ood_share[i])})
 with open(RES / "tables/real_ppc.csv", "w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
