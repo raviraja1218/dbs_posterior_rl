@@ -1,4 +1,4 @@
-R1 tracked files: 2377, total 578.8 MB; files >= 100 MB: 0
+R1 tracked files: 2378, total 578.8 MB; files >= 100 MB: 0
         20.4 MB  results/phase4/posteriors/test/posteriors_test.npz
          8.4 MB  results/phase3/models/npe_final.pt
          6.8 MB  results/phase4/posteriors/dev/posteriors_dev.npz
@@ -20,61 +20,11 @@ R1 tracked files: 2377, total 578.8 MB; files >= 100 MB: 0
          1.9 MB  paper/figures/Fig1.tif
          1.4 MB  paper/figures/Fig2.tif
 R2 tracked under data/: 0
-R3 secret scan: 3771 objects in history scanned; hits 801; .env/credential files 0
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldR_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldR_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldL_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-Rest_acq-…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-Rest_acq-…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-Rest_acq-…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldL_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldL_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldR_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldR_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldL_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldR_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldR_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldL_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldL_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldL_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldL_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldL_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldL_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldL_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldL_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldL_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldL_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldR_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldR_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldR_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldR_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldR_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldR_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldL_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldL_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldL_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldL_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldL_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-HoldL_acq…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-Rest_acq-…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-Rest_acq-…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-Rest_acq-…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-Rest_acq-…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-Rest_acq-…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-Rest_acq-…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-Rest_acq-…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-Rest_acq-…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-Rest_acq-…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-Rest_acq-…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-Rest_acq-…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-Rest_acq-…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-Rest_acq-…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-Rest_acq-…'
-   openai_anthropic_key: results/phase8/data_checksums.sha256 (blob 60b6e8d042) starts 'sk-Rest_acq-…'
+R3 secret scan: 3778 objects in history scanned; hits 0; .env/credential files 0
 R4 lock tags present: 9/9
-git store: size-pack 0 bytes, loose 522.49 MiB (upload is about the pack size)
+git store: size-pack 0 bytes, loose 522.54 MiB (upload is about the pack size)
 PASS R1
 PASS R2
-FAIL R3
+PASS R3
 PASS R4
-STEP 9.2 PRE-PUSH CHECK FAIL
+STEP 9.2 PRE-PUSH CHECK PASS
