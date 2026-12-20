@@ -109,3 +109,10 @@
 - scripts/p9_4_package.sh: environment.yml + requirements.txt (exported from dbsrl), full README, paper/data_availability.txt,
   results/phase9/tables/zenodo_manifest.csv (data/p1_validation_runs, p2_cohort, p3_features, p5_sanity_r2, p8_features;
   OpenNeuro recordings not included). Zenodo record published only at submission.
+
+## 2026-12-20 — Step 9.4 run 1: fresh-clone FAIL (locked file overwritten), corrected
+- p9_4_package.sh wrote requirements.txt (locked) and possibly README.md; the fresh clone's verify_locked caught it
+  ("checksum mismatch in locked file: requirements.txt"). The failed check is kept in history (commit 1de3346).
+- Fix: every locked file changed since phase8-locked restored from that tag; the new root environment.yml removed.
+  Final environment exported to results/phase9/environment_final.yml and requirements_final.txt; the full README goes to
+  .github/README.md when README.md is locked. Package script now never writes a file listed in any phase lock.

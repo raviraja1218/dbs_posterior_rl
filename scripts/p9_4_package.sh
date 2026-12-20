@@ -4,11 +4,18 @@
 # published only at submission).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-conda env export -n dbsrl --no-builds | grep -v "^prefix:" > environment.yml
-pip freeze --exclude-editable | grep -v " @ file://" > requirements.txt
-echo "environment.yml: $(grep -c '' environment.yml) lines; requirements.txt: $(grep -c '' requirements.txt) packages"
+# Files listed in any phase lock are never rewritten (CHANGE_LOG 9.4 run 1): exports go to results/phase9/, and the full
+# README goes to .github/README.md (GitHub shows it in place of the root README) if the root README.md is locked.
+locked() { cat results/phase*/checksums.sha256 | awk '{print $2}' | sed 's/^\*//' | grep -qxF "$1"; }
+mkdir -p results/phase9
+ENV=results/phase9/environment_final.yml; REQ=results/phase9/requirements_final.txt
+conda env export -n dbsrl --no-builds | grep -v "^prefix:" > $ENV
+pip freeze --exclude-editable | grep -v " @ file://" > $REQ
+echo "$ENV: $(grep -c '' $ENV) lines; $REQ: $(grep -c '' $REQ) packages"
+README=README.md; if locked README.md; then README=.github/README.md; mkdir -p .github; fi
+echo "full README written to $README"
 
-cat > README.md <<'RD'
+cat > "$README" <<'RD'
 # dbs_posterior_rl
 
 **Posterior-conditioned closed-loop deep brain stimulation for Parkinson's disease: an in-silico study.**
@@ -32,7 +39,8 @@ and a frozen `results/phaseN/GATE_REPORT.md`.
 ## Reproduce the paper's figures and tables (one command)
 
 ```bash
-conda env create -f environment.yml        # environment "dbsrl" (Python 3.10); or: pip install -r requirements.txt
+conda env create -f results/phase9/environment_final.yml   # environment "dbsrl" (Python 3.10)
+# or: pip install -r results/phase9/requirements_final.txt
 conda activate dbsrl
 ln -s /path/to/simulation_data data        # see "Data" below
 python scripts/p9_reproduce.py             # rebuilds paper/figures and paper/tables, compares with the committed files
@@ -102,4 +110,4 @@ with open(out / "zenodo_manifest.csv", "w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=["file", "bytes", "sha256"]); w.writeheader(); w.writerows(rows)
 print(f"zenodo manifest: {len(rows)} files, {sum(r['bytes'] for r in rows) / 2**30:.2f} GB (from {', '.join(dirs)})")
 PY
-echo "package written: environment.yml, requirements.txt, README.md, paper/data_availability.txt, results/phase9/tables/zenodo_manifest.csv"
+echo "package written: $ENV, $REQ, $README, paper/data_availability.txt, results/phase9/tables/zenodo_manifest.csv"
