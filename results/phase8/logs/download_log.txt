@@ -54,3 +54,45 @@
 2026-12-19T03:53:46Z [1/40] sub-0cGdk9 MedOff (HoldL): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 35.4 GB
 2026-12-19T04:20:45Z [2/40] sub-0cGdk9 MedOn (HoldL): 8 LFP channels, 239.1 s rest at 2000 Hz; .fif deleted; free 35.5 GB
 2026-12-19T08:54:32Z   download attempt 1 failed for sub-2IU8mi/ses-PeriOp/meg/sub-2IU8mi_ses-PeriOp_task-HoldL_acq-MedOff_run-1_meg.fif: ConnectionError(ReadTimeoutError("HTTPSConnectionPool(host='s3.amazonaws.com', port=443): Read timed out."))
+2026-12-19T08:56:47Z === step 8.1 second run (corrected selection and channel rules)
+2026-12-19T08:56:48Z ds004998 snapshot 1.2.2: 641 files
+2026-12-19T08:57:22Z chosen: 40 recordings (first parts, 80.8 GB to stream) from 20 patients; with both MedOff and MedOn: 20; tasks used ['HoldL', 'HoldR', 'Rest']
+2026-12-19T10:52:48Z [3/40] sub-2IU8mi MedOff (HoldL): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 33.7 GB
+2026-12-19T13:57:58Z [4/40] sub-2IU8mi MedOn (HoldL): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 33.1 GB
+2026-12-19T17:21:34Z [5/40] sub-2IhVOz MedOff (HoldR): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 32.8 GB
+2026-12-19T17:50:57Z [6/40] sub-2IhVOz MedOn (HoldR): 8 LFP channels, 273.0 s rest at 2000 Hz; .fif deleted; free 32.7 GB
+2026-12-19T18:02:07Z [7/40] sub-6m9kB5 MedOff (Rest): 16 LFP channels, 287.2 s rest at 2000 Hz; .fif deleted; free 34.0 GB
+2026-12-19T18:21:45Z [8/40] sub-6m9kB5 MedOn (Rest): 16 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 32.3 GB
+2026-12-19T18:45:03Z [9/40] sub-8RgPiG MedOff (Rest): 16 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 32.2 GB
+2026-12-19T18:57:42Z [10/40] sub-8RgPiG MedOn (Rest): 16 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 32.2 GB
+2026-12-19T19:10:52Z [11/40] sub-AB2PeX MedOff (HoldL): 8 LFP channels, 286.0 s rest at 2000 Hz; .fif deleted; free 32.2 GB
+2026-12-19T19:22:38Z [12/40] sub-AB2PeX MedOn (HoldL): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 32.0 GB
+2026-12-19T19:34:47Z [13/40] sub-AbzsOg MedOff (HoldL): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 31.9 GB
+2026-12-19T19:47:30Z [14/40] sub-AbzsOg MedOn (HoldL): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 31.9 GB
+2026-12-19T19:57:27Z [15/40] sub-BYJoWR MedOff (HoldR): 8 LFP channels, 298.0 s rest at 2000 Hz; .fif deleted; free 31.7 GB
+2026-12-19T20:08:53Z [16/40] sub-BYJoWR MedOn (HoldR): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 31.7 GB
+2026-12-19T20:19:05Z [17/40] sub-FIyfdR MedOff (HoldR): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 31.8 GB
+2026-12-19T20:36:21Z [18/40] sub-FIyfdR MedOn (HoldR): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 31.6 GB
+2026-12-19T20:45:37Z [19/40] sub-FYbcap MedOff (HoldL): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 31.7 GB
+2026-12-19T20:55:18Z [20/40] sub-FYbcap MedOn (HoldL): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 31.7 GB
+2026-12-19T21:04:46Z [21/40] sub-PuPVlx MedOff (HoldL): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 31.1 GB
+2026-12-19T21:15:27Z [22/40] sub-PuPVlx MedOn (HoldL): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 31.1 GB
+2026-12-19T21:24:21Z [23/40] sub-QZTsn6 MedOff (HoldL): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 31.4 GB
+2026-12-19T21:44:40Z [24/40] sub-QZTsn6 MedOn (HoldL): 8 LFP channels, 281.0 s rest at 2000 Hz; .fif deleted; free 32.7 GB
+2026-12-19T21:55:16Z [25/40] sub-VopvKx MedOff (HoldR): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 32.6 GB
+2026-12-19T22:08:01Z [26/40] sub-VopvKx MedOn (HoldR): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 32.4 GB
+2026-12-19T22:18:30Z [27/40] sub-dCsWjQ MedOff (HoldL): 8 LFP channels, 294.0 s rest at 2000 Hz; .fif deleted; free 32.5 GB
+2026-12-19T22:30:46Z [28/40] sub-dCsWjQ MedOn (HoldL): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 32.2 GB
+2026-12-19T22:41:58Z [29/40] sub-gNX5yb MedOff (HoldL): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 45.2 GB
+2026-12-19T22:52:28Z [30/40] sub-gNX5yb MedOn (HoldL): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 45.2 GB
+2026-12-19T23:03:11Z [31/40] sub-hnetKS MedOff (HoldL): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 45.3 GB
+2026-12-19T23:15:12Z [32/40] sub-hnetKS MedOn (HoldL): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 45.3 GB
+2026-12-19T23:34:30Z [33/40] sub-i4oK0F MedOff (HoldL): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 44.9 GB
+2026-12-19T23:43:38Z [34/40] sub-i4oK0F MedOn (HoldL): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 45.0 GB
+2026-12-19T23:54:27Z [35/40] sub-iDpl28 MedOff (HoldR): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 44.8 GB
+2026-12-20T00:05:23Z [36/40] sub-iDpl28 MedOn (HoldR): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 44.4 GB
+2026-12-20T00:25:52Z [37/40] sub-jyC0j3 MedOff (HoldR): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 48.3 GB
+2026-12-20T00:46:20Z [38/40] sub-jyC0j3 MedOn (HoldR): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 48.2 GB
+2026-12-20T00:58:26Z [39/40] sub-oLNpHd MedOff (HoldL): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 48.2 GB
+2026-12-20T01:16:19Z [40/40] sub-oLNpHd MedOn (HoldL): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 48.2 GB
+2026-12-20T01:16:19Z DONE: 40 recordings, 20 patients, 20 with both states; all 16 LFP channels False; all rest segments >= 60 s True; free 48.2 GB

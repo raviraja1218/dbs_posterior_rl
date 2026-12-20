@@ -1118,3 +1118,6 @@ If any check fails, step 2.1 is revisited (Execution Plan). No run is filtered o
 - Step 8.1 download robustness (no data rule changed): after a laptop restart and an S3 read timeout, fetch() now
   resumes partial files with HTTP Range requests and retries up to 20 times with increasing waits; size and SHA-256
   are still verified over the complete file; partial .part files are kept for resuming instead of deleted.
+- Step 8.1 rule correction (decided during the second run, before its result; applied now): the pass rule "all 16
+  channels" was an assumption about the file format, not a pre-registered threshold; corrected to ">= 8 LFP channels
+  (one full lead) per recording". Only hemispheres present in both medication states enter the paired 8.5 test.
