@@ -17,7 +17,8 @@ PAT = {"github_token": r"gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}
        "slack_token": r"xox[abprs]-[A-Za-z0-9-]{10,}", "openai_anthropic_key": r"sk-(?:ant-)?[A-Za-z0-9_-]{24,}",
        "hf_token": r"hf_[A-Za-z0-9]{30,}", "google_api_key": r"AIza[0-9A-Za-z_-]{35}",
        "password_assignment": r"(?i)(password|passwd|secret|api_key|apikey|access_token)\s*[:=]\s*['\"][^'\"\s]{6,}['\"]"}
-RX = {k: re.compile(v) for k, v in PAT.items()}
+B = r"(?<![A-Za-z0-9_-])"                                   # token must start a word: "task-HoldR..." is not "sk-..."
+RX = {k: re.compile(v if k == "password_assignment" or v.startswith("-----") else B + "(?:" + v + ")") for k, v in PAT.items()}
 out, ok = [], {}
 
 files = [l for l in sh("git", "ls-files", "-z").split("\0") if l]
@@ -53,7 +54,8 @@ p.stdin.close(); p.wait()
 envs = [f for f in set(blobs.values()) | set(files) if pathlib.PurePosixPath(f).name in (".env", ".env.local", "credentials.json", ".netrc")]
 ok["R3"] = not hits and not envs
 out += [f"R3 secret scan: {len(blobs)} objects in history scanned; hits {len(hits)}; .env/credential files {len(envs)}",
-        *[f"   {k}: {path} (blob {s}) starts '{v}'" for k, path, s, v in hits[:50]], *[f"   file: {f}" for f in envs]]
+        *[f"   {n} x {k}: {path}" for (k, path), n in __import__("collections").Counter((k, pa) for k, pa, _, _ in hits).most_common()],
+        *[f"   {k}: {path} (blob {s}) starts '{v}'" for k, path, s, v in hits[:10]], *[f"   file: {f}" for f in envs]]
 
 tags = set(sh("git", "tag").split())
 need = [f"phase{i}-locked" for i in range(9)]

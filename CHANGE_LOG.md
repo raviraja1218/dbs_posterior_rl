@@ -78,3 +78,10 @@
   R3 secret scan of every text object in the full history + tracked .env/credential files, must be empty;
   R4 all 9 lock tags. Push main + tags; PASS = remote main hash equals local and 9/9 lock tags on the remote.
 - Added: LICENSE (MIT, code), .gitignore (data/, caches), short README. Results/figures CC BY 4.0 (Zenodo at submission).
+
+## 2026-12-20 — Step 9.2 pre-push check, run 1: FAIL (false positive, nothing pushed)
+- R3 reported 801 "openai_anthropic_key" hits, all in results/phase8/data_checksums.sha256: the pattern sk-... matched
+  inside BIDS file names ("task-HoldR_acq-..."). No secret was present.
+- Fix: token patterns must start a word (not preceded by a letter, digit, "_" or "-"); private-key and password rules
+  unchanged; hit summary by type and file added. Pass rule unchanged (0 hits). Tested: "task-HoldR_..." not flagged,
+  real-style sk-ant-/ghp_ tokens flagged.
