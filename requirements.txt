@@ -78,11 +78,9 @@ nvidia-nvshmem-cu13==3.4.5
 nvidia-nvtx==13.0.85
 omegaconf==2.3.1
 opt_einsum==3.4.0
-packaging==26.4
 pandas==2.3.3
 patsy==1.0.3
 pillow==12.3.0
-pip==26.2.1
 platformdirs==4.12.4
 pluggy==1.7.0
 pooch==1.9.0
@@ -99,7 +97,6 @@ SALib==1.6.0
 sbi==0.27.0
 scikit-learn==1.7.2
 scipy==1.15.3
-setuptools==84.0.0
 six==1.17.0
 skorch==1.4.0
 statsmodels==0.15.0
@@ -116,7 +113,6 @@ typing_extensions==4.16.0
 tzdata==2026.6
 urllib3==2.8.0
 Werkzeug==3.1.9
-wheel==0.48.0
 wrapt==2.5.2
 zarr==2.18.3
 zuko==1.6.0

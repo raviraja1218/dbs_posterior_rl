@@ -1,0 +1,7 @@
+Data Availability (draft for the manuscript; the DOI is added at submission)
+
+All code, configuration files, locked result tables, trained estimators and policies, and the scripts that build every
+figure and table are available at https://github.com/raviraja1218/dbs_posterior_rl (release archived on Zenodo, DOI:
+[added at submission]). The feature-level virtual-cohort data and the virtual cohort recordings needed to rebuild the
+figures are archived in the same Zenodo record (file list and SHA-256: results/phase9/tables/zenodo_manifest.csv).
+The real recordings analysed in Phase 8 are the publicly available OpenNeuro dataset ds004998 and are not redistributed.
