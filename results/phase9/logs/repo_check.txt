@@ -20,12 +20,12 @@ R1 tracked files: 2379, total 578.8 MB; files >= 100 MB: 0
          1.9 MB  paper/figures/Fig1.tif
          1.4 MB  paper/figures/Fig2.tif
 R2 tracked under data/: 0
-R3 secret scan: 3805 objects in history scanned; hits 0; .env/credential files 0
+R3 secret scan: 3809 objects in history scanned; hits 0; .env/credential files 0
 R5 working tree clean: True
 R6 (report only) personal directory paths in tracked text files: 1 distinct
    /home/raviraja: 16 files, e.g. results/phase0/logs/install_log.txt
 R4 lock tags present: 9/9
-git store: size-pack 0 bytes, loose 522.70 MiB (upload is about the pack size)
+git store: size-pack 0 bytes, loose 522.72 MiB (upload is about the pack size)
 PASS R1
 PASS R2
 PASS R3
