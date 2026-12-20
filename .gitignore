@@ -5,3 +5,8 @@ __pycache__/
 *.zarr
 *.h5
 sbi-logs/
+data
+data/
+*.part
+.env
+*.egg-info/

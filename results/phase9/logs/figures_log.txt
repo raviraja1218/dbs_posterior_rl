@@ -1,0 +1,56 @@
+Fig1: 7.5 x 4.2 in, 600 dpi, src/dbsrl/plotting/fig1.py
+   6757032349409a5783b8b842c2a38ed99fe9a28e9f916480672d1df86e10a9b7  data/p2_cohort/dev/cohort_dev.npz
+Fig2: 7.5 x 7.0 in, 600 dpi, src/dbsrl/plotting/fig2.py
+   1599c274ecd9f7cc73c093eafbe6ff22a5303d8f2259ad0dfd17a542768909dd  data/p1_validation_runs/p1_2_jax_healthy.npz
+   bab597ec7f49e9f3c6e329faeae317e795007dc8d351e02a30974e1778c82c80  data/p1_validation_runs/p1_2_jax_pd.npz
+   90989f67637c61307464a44017ffeda40198ac0f249bf7ba8901a70e45f82bab  results/phase1/metrics/dbs_check.json
+   14fb9da75a8298fdf5fac225128ad4235bea81c337c3437da268a112860e5e50  results/phase1/metrics/meanfield_check.json
+   1ef20a226de7a88286c68f9db80c0bff76e158a2523a626469369af9b187448d  results/phase1/metrics/network_check.json
+   862ce4bf1a6acf6ff9009040bb8d9b1b40f82c1aff0f978ea8689847c87dcbea  results/phase1/metrics/numerics_check.json
+Fig3: 7.5 x 8.6 in, 600 dpi, src/dbsrl/plotting/fig3.py
+   fd91641c386da9d76f7e9e5fd7efd12e24ab1238ede943d936f52023b99705d1  results/phase4/posteriors/dev/posteriors_dev.npz
+   162f828552eea9b02cd9ece0ea2a5234f52259ff4d307539c2790fd0bb6bdd59  results/phase4/tables/recovery_dev_per_patient.csv
+   08c09a613f47930f057dfcd020a8b5f30786e7a68259c67001d8586a3a0e032e  results/phase4/tables/recovery_dev.csv
+   999c517e89e751620eae741fbe5dfac3c566c82b09f3a1c1bc66210c38274efc  results/phase4/tables/identifiability_H1.csv
+   633e3bbe366321d1dc1987991b5f514f29257892466d9cbc243db17a25761c00  results/phase7/tables/identifiability_test.csv
+   564a4c62eba63054aaf3d620bf43336ed45b7f79b2098e6ef6a3b39ec07fb919  results/phase3/metrics/calibration_arrays_ensemble.npz
+   298294120f460286944ab1e9a1f70a0ef536b6780af2882634fc0d4c84c97050  results/phase8/tables/off_on_per_hemisphere.csv
+   572be483448cc1e9d0553d34c03bb40ade42697a8da0f5d201009fda0b1b1ce7  results/phase8/tables/off_on_shift.csv
+Fig4: 7.5 x 8.4 in, 600 dpi, src/dbsrl/plotting/fig4.py
+   ef55604bb7e0e0f73f87a316a548371d644da288009cfd273071e75f60539fc4  results/phase7/tables/test_scores_per_patient.csv
+   f013263a5f63f3333b989f5882403aec39508cd81b7d312fc7212f477da0e4f4  results/phase7/tables/secondary_metrics.csv
+   adcb5489b6c67cb594659051b674beaa04039a26c1447942f735f9fe49ad0862  results/phase7/tables/statistics_all.csv
+   182cb9d1b0db73d09cc25931b0d37424dfcf442e5072be31f78ef07ed4a7ac4d  data/p5_sanity_r2/batch_000.npz
+   3d9483934ad60dc8dd04e9f8ec3b295ac37757a434e612c5c581ecf08113bd33  data/p5_sanity_r2/batch_001.npz
+Fig5: 5.2 x 3.9 in, 600 dpi, src/dbsrl/plotting/fig5.py
+   78093a9a55467d621fb24c0494a12fa95857302345d71db3d0153dda1ebd2949  results/phase7/tables/sobol_H3.csv
+   999c517e89e751620eae741fbe5dfac3c566c82b09f3a1c1bc66210c38274efc  results/phase4/tables/identifiability_H1.csv
+Fig6: 7.5 x 3.6 in, 600 dpi, src/dbsrl/plotting/fig6.py
+   a032a07b2716a01a8db8060c03e09b1cc29b0f1b390153e822326b22abd05d0c  results/phase7/metrics/robustness_H4.json
+   ff599a10b266a2ac5e13df7b5abee9f0151c0288a96bf7224e6e977612ffa12e  results/phase7/tables/robustness_H4.csv
+   737690f5608b07df1c7c7389532c26a075b94932f57382509c8dd0ba2d48f1aa  results/phase7/metrics/statistics.json
+   f43fe2e8bf00954d0a6f62759d20b1729e9280da3fc2466d425f97c0dc4b806a  results/phase7/metrics/ablations.json
+S1_Fig: 5.2 x 2.4 in, 600 dpi, src/dbsrl/plotting/figS1.py
+   d0522810f287a598e0af46e6426794ae94377a4102c6c19ff1cc39dec9e4f208  results/phase1/metrics/neuron_check.json
+S2_Fig: 7.5 x 2.5 in, 600 dpi, src/dbsrl/plotting/figS2.py
+   862ce4bf1a6acf6ff9009040bb8d9b1b40f82c1aff0f978ea8689847c87dcbea  results/phase1/metrics/numerics_check.json
+S3_Fig: 5.2 x 2.4 in, 600 dpi, src/dbsrl/plotting/figS3.py
+   554caadcd8a6876c3688202b8fe51ceed139adf20197953fbdd48b7d3ab2fdb3  results/phase1/metrics/throughput.json
+S4_Fig: 7.5 x 2.8 in, 600 dpi, src/dbsrl/plotting/figS4.py
+   6757032349409a5783b8b842c2a38ed99fe9a28e9f916480672d1df86e10a9b7  data/p2_cohort/dev/cohort_dev.npz
+   758cc5f7708b68fdc816c586fca6d30ec3e246054d897a130c6f8813a51d8de6  results/phase2/metrics/bank_validity_by_stage.csv
+S5_Fig: 7.5 x 3.8 in, 600 dpi, src/dbsrl/plotting/figS5.py
+   b498f98b7a363815f5bd6de45e4b56a57af33721d23ff0cfe23fc511869b0969  data/p3_features/cohort_features.npz
+S6_Fig: 7.5 x 2.7 in, 600 dpi, src/dbsrl/plotting/figS6.py
+   a77256cf6fdef4d0b39e4d452dff0f5988874ca5742461bf0fb284f1e37efe08  results/phase4/tables/ppc_per_patient.csv
+   14cc8f55df4e5304ab27e5fb95ef915d1e6b8b3ad99419df36a9222e4f8513ed  results/phase8/tables/real_ppc.csv
+   b2918882424ad07d12fce47386cb7ed240304b3d2ef807dceb76a90085217e8b  results/phase8/metrics/real_ppc.json
+   b498f98b7a363815f5bd6de45e4b56a57af33721d23ff0cfe23fc511869b0969  data/p3_features/cohort_features.npz
+   dc551a87ba37d2d739b4fa46f728a71f5a1a12850581b17b2953d7bfefad8801  data/p8_features/real_features.npz
+S7_Fig: 7.5 x 2.5 in, 600 dpi, src/dbsrl/plotting/figS7.py
+   16ea0129e957671da2e86222bcabfbe1c6df94619371fe49f7a5b57a88c36be2  results/phase6/metrics/pilot.json
+   1edd39d3f90c0c08636cfaa2b5269af43155c5bdc817f34dd3a45e64c16fc034  results/phase6/metrics/train_nominal.json
+   89e1156c9c96039d68ade022596a17832ac75d17bd9b4295f3652d41717cae39  results/phase6/metrics/train_prior_rand.json
+   1e3a91f12ad77b0e57f8edba7910a65bc5b217b301572e9ce9d9c990033105da  results/phase6/metrics/train_post_cond.json
+S8_Fig: 7.5 x 6.2 in, 600 dpi, src/dbsrl/plotting/figS8.py
+   f43fe2e8bf00954d0a6f62759d20b1729e9280da3fc2466d425f97c0dc4b806a  results/phase7/metrics/ablations.json
