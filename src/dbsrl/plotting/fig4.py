@@ -75,12 +75,14 @@ def make(ctx):
     axC.set_ylabel("Mean episode return (per patient)")
     axC.set_title("Pre-registered return per test patient (higher is better)"); letter(axC, "C", dx=-0.06)
     tr = _traces(ctx); aD, aE = trc.subplots(1, 2)
-    for c in TR:
+    win = slice(100, 200)                                         # 10-20 s of the 30 s episode (display window)
+    for c in ("none", "continuous", "single"):
         if c in tr:
-            pb, a = tr[c]; t = np.arange(1, len(pb) + 1) * 0.1
-            aD.plot(t, pb, color=CCOL[c], lw=0.7, label=CLABEL[c]); aE.plot(t, a, color=CCOL[c], lw=0.7)
-    aD.set_xlabel("Time (s)"); aD.set_ylabel("Beta band power (a.u.)"); aD.legend(fontsize=5.5, loc="upper right", ncol=2)
-    aD.set_title("Example: development patient 1, tuned baselines"); letter(aD, "D", dx=-0.13)
-    aE.set_xlabel("Time (s)"); aE.set_ylabel("Stimulation amplitude (fraction of max)"); aE.set_title("Stimulation")
-    letter(aE, "E", dx=-0.13)
+            pb, a = tr[c]; t = np.arange(1, len(pb) + 1)[win] * 0.1
+            aD.plot(t, pb[win], color=CCOL[c], lw=0.9, label=CLABEL[c]); aE.step(t, a[win], where="post", color=CCOL[c], lw=0.9)
+    aD.set_xlabel("Time (s)"); aD.set_ylabel("Beta band power (a.u.)"); aD.legend(fontsize=6, loc="upper right", ncol=3)
+    aD.set_ylim(top=aD.get_ylim()[1] * 1.25)
+    aD.set_title("Example: development patient P000, 10 s, tuned baselines"); letter(aD, "D", dx=-0.13)
+    aE.set_xlabel("Time (s)"); aE.set_ylabel("Amplitude (fraction of max)"); aE.set_title("Stimulation amplitude")
+    letter(aE, "E", dx=-0.17)
     return fig

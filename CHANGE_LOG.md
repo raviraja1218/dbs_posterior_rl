@@ -69,3 +69,12 @@
   were saved, and none are re-simulated (hard rule).
 - S1: f-I MARE and rheobase from neuron_check.json (no f-I curve arrays are stored). S4: dev patients in the prior's unit
   space (Prior.to_unit) + bank validity by stage.
+
+## 2026-12-20 — Step 9.1 visual check on real data; step 9.2 definitions
+- All 14 figures checked by eye on the real data. Fixed: Fig 3E legend placement; Fig 4 D-E shown as a 10 s window with
+  no DBS, continuous and single-threshold aDBS (5 overlapping traces were unreadable); Fig 5 label placement; S8 labels.
+  No data or statistic changed.
+- 9.2 pre-push check (scripts/p9_2_repo_check.py): R1 no tracked file >= 100 MB; R2 nothing under data/ tracked;
+  R3 secret scan of every text object in the full history + tracked .env/credential files, must be empty;
+  R4 all 9 lock tags. Push main + tags; PASS = remote main hash equals local and 9/9 lock tags on the remote.
+- Added: LICENSE (MIT, code), .gitignore (data/, caches), short README. Results/figures CC BY 4.0 (Zenodo at submission).

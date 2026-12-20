@@ -91,9 +91,9 @@ def make(ctx):
         ax.set_xticks([0, 1], ["MedOff", "MedOn"]); ax.set_xlim(-0.3, 1.3); ax.set_ylim(-0.02, 1.02)
         ax.set_title(f"{PLABEL[p]}: Δ {float(s['median_diff_on_minus_off']):+.3f}, Holm p {float(s['p_holm']):.2g}", fontsize=7)
     axs[0].set_ylabel("Posterior mean (unit)")
-    axs[2].plot([], [], color=OI["blue"], marker="o", ms=2.2, label="hemisphere")
-    axs[2].plot([], [], color="#9e9e9e", ls="--", marker="o", ms=2.2, mfc="white", label="projected onto prior")
-    axs[2].legend(loc="lower right", fontsize=6.5)
+    axs[0].plot([], [], color=OI["blue"], marker="o", ms=2.2, label="hemisphere")
+    axs[0].plot([], [], color="#9e9e9e", ls="--", marker="o", ms=2.2, mfc="white", label="projected onto prior")
+    axs[0].legend(loc="upper right", fontsize=6.5)
     sE.suptitle(f"Real STN-LFP (OpenNeuro ds004998), {len(hemi)} hemispheres: no medication shift", x=0.01, ha="left", fontsize=8)
     letter(axs[0], "E", dx=-0.28)
     return fig
