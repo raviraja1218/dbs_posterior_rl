@@ -42,3 +42,11 @@
   F3 locked tools only: verify_locked(0..7) passes and tree clean;
   F4 no .zip/.fif/.part left in data/p8_openneuro_ds004998; deleted .fif files listed with SHA-256 (tables/deleted_source_files.csv).
 - Gate: all five steps done with locked tools only (plan). PPC above limit and no medication shift are findings, not gate items.
+
+## 2026-12-20 — Phase 8 LOCKED (tag phase8-locked, 4b47b23); Phase 9 order and repository decision (user)
+- Phase 9 order: 9.1 final figures -> 9.2 code, results and figures to GitHub -> 9.3 tables -> 9.4 reproducibility
+  -> 9.5 manuscript (last) -> 9.6 audit, lock, final push.
+- Repository https://github.com/raviraja1218/dbs_posterior_rl created PUBLIC by the user (plan: public at submission).
+  Deviation on record. Before the first push: nothing under data/ tracked (OpenNeuro, raw simulations, sealed truth stay
+  local), secret scan of files and history empty, no file >= 100 MB. Zenodo DOI still minted only at submission.
+- Cosmetic: p8_lock.sh printed two Phase 7 progress labels (sed copy); the checks run were Phase 8's (logs/p8_fwd.log).
