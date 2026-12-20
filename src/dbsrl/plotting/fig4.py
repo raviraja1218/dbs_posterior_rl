@@ -4,9 +4,24 @@ CI; patients as faint points); B paired differences in return, posterior-conditi
 import numpy as np
 import matplotlib.pyplot as plt
 
+from .common import ROOT
 from .style import W2, CCOL, CLABEL, CSHORT, CONTROLLERS, letter
 
 PHASES = (5, 6, 7)
+TR = ["none", "continuous", "single", "dual", "pi"]          # job encoding of scripts/p5_4c_sanity_r2.py (controller index)
+
+
+def _traces(ctx):
+    """Development patient index 0, episode 0, tuned baselines (Phase 5.4, round 2): beta power and amplitude per 100 ms."""
+    out = {}
+    for f in sorted((ROOT / "data/p5_sanity_r2").glob("batch_*.npz")):
+        z = ctx.data(str(f.relative_to(ROOT)), 5); J = z["jobs"]
+        for i, (c, p, e) in enumerate(J):
+            if int(p) == 0 and int(e) == 0 and TR[int(c)] not in out:
+                out[TR[int(c)]] = (z["pb"][i].copy(), z["a"][i].copy())
+        if len(out) == len(TR):
+            break
+    return out
 
 
 def _f(x):
@@ -18,8 +33,8 @@ def make(ctx):
     sec = {r["controller"]: r for r in ctx.csv("results/phase7/tables/secondary_metrics.csv")}
     H2 = [r for r in ctx.csv("results/phase7/tables/statistics_all.csv") if r["hypothesis"] == "H2"]
     n = len({r["patient_id"] for r in S})
-    fig = plt.figure(figsize=(W2, 6.4), layout="constrained")
-    top, bot = fig.subfigures(2, 1, height_ratios=[1.15, 1])
+    fig = plt.figure(figsize=(W2, 8.4), layout="constrained")
+    top, bot, trc = fig.subfigures(3, 1, height_ratios=[1.15, 1, 0.85])
     axA, axB = top.subplots(1, 2, width_ratios=[1, 1.15])
 
     for c in CONTROLLERS:
@@ -59,4 +74,13 @@ def make(ctx):
     axC.set_xticks(range(len(CONTROLLERS)), [CSHORT[c] for c in CONTROLLERS], fontsize=6.5)
     axC.set_ylabel("Mean episode return (per patient)")
     axC.set_title("Pre-registered return per test patient (higher is better)"); letter(axC, "C", dx=-0.06)
+    tr = _traces(ctx); aD, aE = trc.subplots(1, 2)
+    for c in TR:
+        if c in tr:
+            pb, a = tr[c]; t = np.arange(1, len(pb) + 1) * 0.1
+            aD.plot(t, pb, color=CCOL[c], lw=0.7, label=CLABEL[c]); aE.plot(t, a, color=CCOL[c], lw=0.7)
+    aD.set_xlabel("Time (s)"); aD.set_ylabel("Beta band power (a.u.)"); aD.legend(fontsize=5.5, loc="upper right", ncol=2)
+    aD.set_title("Example: development patient 1, tuned baselines"); letter(aD, "D", dx=-0.13)
+    aE.set_xlabel("Time (s)"); aE.set_ylabel("Stimulation amplitude (fraction of max)"); aE.set_title("Stimulation")
+    letter(aE, "E", dx=-0.13)
     return fig

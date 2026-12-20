@@ -59,3 +59,13 @@
 - Style: Arial, or the metric-compatible Liberation Sans; 6-9 pt; Okabe-Ito palette, one fixed colour per controller;
   widths 5.2/7.5 in, height <= 8.75 in (asserted); TIFF LZW 600 dpi + PDF (+ PNG preview).
 - Batch 1: Fig 3, 4, 5, 6, S6, S8. Batch 2: Fig 1, Fig 2, S1-S5, S7, and the Fig 4 example traces.
+
+## 2026-12-20 — Step 9.1 batch 2 (Fig 1, Fig 2, S1-S5, S7, Fig 4 traces)
+- Fig 2 reads data/p1_validation_runs/p1_2_jax_{healthy,pd}.npz. Phase 1 predates data checksums, so these two files are
+  unlisted; their SHA-256 is recorded in figures_log and flagged "unlisted". All other data files must match a lock listing.
+- Fig 2 panel C overlays the mean-field DBS sweep on the spiking sweep (the plan's "mean-field vs spiking" panel);
+  panel E = Brian2 cross-check. Spectra use the locked pipeline's log_spectrum.
+- Fig 4 D-E example traces: data/p5_sanity_r2 (tuned baselines, dev patient index 0, episode 0). No per-step RL traces
+  were saved, and none are re-simulated (hard rule).
+- S1: f-I MARE and rheobase from neuron_check.json (no f-I curve arrays are stored). S4: dev patients in the prior's unit
+  space (Prior.to_unit) + bank validity by stage.

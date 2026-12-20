@@ -16,7 +16,7 @@ class Ctx:
     def __init__(self, phases):
         for ph in phases:
             pv.verify_locked(ph)
-        self.phases, self.sources = list(phases), {}
+        self.phases, self.sources, self.unlisted = list(phases), {}, []
 
     def path(self, rel):
         p = ROOT / rel
@@ -27,12 +27,23 @@ class Ctx:
         return p
 
     def data(self, rel, phase):
-        """A file under data/: must be listed, with the same SHA-256, in results/phase<phase>/data_checksums.sha256."""
+        """A file under data/. Checked against results/phase<phase>/data_checksums.sha256 (or that phase's
+        checksums.sha256). Phases locked before data checksums existed (0-1) leave the file unlisted: allowed, and
+        recorded as such in the figures log (CHANGE_LOG 9.1)."""
         p = self.path(rel)
-        lst = ROOT / f"results/phase{phase}/data_checksums.sha256"
-        want = {l.split(maxsplit=1)[1].lstrip("*").strip(): l.split()[0] for l in lst.read_text().splitlines() if l.strip()}
-        if want.get(rel) != self.sources[rel]:
-            raise RuntimeError(f"{rel}: not in phase {phase} data checksums or changed since the lock")
+        want = {}
+        for lst in (ROOT / f"results/phase{phase}/data_checksums.sha256", ROOT / f"results/phase{phase}/checksums.sha256"):
+            if lst.exists():
+                for l in lst.read_text().splitlines():
+                    if l.strip():
+                        d, f = l.split(maxsplit=1); want[f.lstrip("*").strip()] = d
+        if rel in want:
+            if want[rel] != self.sources[rel]:
+                raise RuntimeError(f"{rel}: changed since the phase {phase} lock")
+        elif phase >= 2:
+            raise RuntimeError(f"{rel}: not in the phase {phase} checksum listings")
+        else:
+            self.unlisted.append(rel)
         return np.load(p, allow_pickle=False)
 
     def csv(self, rel):
