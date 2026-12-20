@@ -30,3 +30,15 @@
 - If the budget ends with < 200 accepted for a member (acceptance < 0.1%): that member's first 200 raw samples are
   projected (clipped) onto the box; status "projected_to_prior_box", reported. Such hemispheres stay in 8.5 (plan: OOD
   is flagged, not excluded); 8.5 adds a sensitivity test without them.
+
+## 2026-12-20 — Step 8.5 result; Phase 8 forward-check definitions (written before they run)
+- 8.5 PASS (verdict, effect size, CI recorded). Primary (22 hemispheres), median d = On - Off [95% CI], Holm p, r:
+  g_stn_gpe -0.004 [-0.023, +0.013] 1 -0.16; g_gpe_stn +0.001 [-0.049, +0.029] 1 -0.06; pd +0.005 [-0.022, +0.014] 1 +0.04.
+  Per patient (n 20) and projected excluded (n 15): all Holm p >= 0.83. Expected direction (pd lower in MedOn): NOT confirmed.
+- Forward checks (Phase 8 feeds only Phase 9):
+  F1 every planned output present and complete (inventory 40, real_features 44, posterior summaries 44, real_ppc 22,
+     off_on_shift 9, per-hemisphere 22, exclusions, 3 figures pdf+png, real_posteriors.npz);
+  F2 Results numbers copied unchanged from metrics/*.json to tables/phase8_summary_numbers.csv;
+  F3 locked tools only: verify_locked(0..7) passes and tree clean;
+  F4 no .zip/.fif/.part left in data/p8_openneuro_ds004998; deleted .fif files listed with SHA-256 (tables/deleted_source_files.csv).
+- Gate: all five steps done with locked tools only (plan). PPC above limit and no medication shift are findings, not gate items.
