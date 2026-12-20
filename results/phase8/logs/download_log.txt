@@ -96,3 +96,6 @@
 2026-12-20T00:58:26Z [39/40] sub-oLNpHd MedOff (HoldL): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 48.2 GB
 2026-12-20T01:16:19Z [40/40] sub-oLNpHd MedOn (HoldL): 8 LFP channels, 300.0 s rest at 2000 Hz; .fif deleted; free 48.2 GB
 2026-12-20T01:16:19Z DONE: 40 recordings, 20 patients, 20 with both states; all 16 LFP channels False; all rest segments >= 60 s True; free 48.2 GB
+2026-12-20T04:37:54Z === step 8.1 second run (corrected selection and channel rules)
+2026-12-20T04:37:57Z ds004998 snapshot 1.2.2: 641 files
+2026-12-20T04:38:33Z chosen: 40 recordings (first parts, 80.8 GB to stream) from 20 patients; with both MedOff and MedOn: 20; tasks used ['HoldL', 'HoldR', 'Rest']

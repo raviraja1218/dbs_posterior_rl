@@ -1,0 +1,7 @@
+2026-12-20T04:37:54Z === step 8.1 second run (corrected selection and channel rules)
+2026-12-20T04:37:57Z ds004998 snapshot 1.2.2: 641 files
+2026-12-20T04:38:33Z chosen: 40 recordings (first parts, 80.8 GB to stream) from 20 patients; with both MedOff and MedOn: 20; tasks used ['HoldL', 'HoldR', 'Rest']
+Traceback (most recent call last):
+  File "/home/raviraja/projects/dbs_posterior_rl/scripts/p8_1_download.py", line 168, in <module>
+    f"{ok16}; all rest segments >= 60 s {ok300}; free {free_bytes() / 1e9:.1f} GB")
+NameError: name 'ok300' is not defined
