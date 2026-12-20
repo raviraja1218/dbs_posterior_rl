@@ -1,7 +1,5 @@
-Traceback (most recent call last):
-  File "/home/raviraja/projects/dbs_posterior_rl/scripts/p8_1_download.py", line 59, in <module>
-    pv.git_hash(require_clean=True)
-  File "/home/raviraja/projects/dbs_posterior_rl/src/dbsrl/provenance.py", line 63, in git_hash
-    raise RuntimeError("uncommitted changes in tracked files; commit before writing data:\n" + dirty)
-RuntimeError: uncommitted changes in tracked files; commit before writing data:
-M scripts/p8_1_download.py
+2026-12-20T04:39:48Z === step 8.1 second run (corrected selection and channel rules)
+2026-12-20T04:39:50Z ds004998 snapshot 1.2.2: 641 files
+2026-12-20T04:40:33Z chosen: 40 recordings (first parts, 80.8 GB to stream) from 20 patients; with both MedOff and MedOn: 20; tasks used ['HoldL', 'HoldR', 'Rest']
+2026-12-20T04:40:33Z DONE: 40 recordings, 20 patients, 20 with both states; at least one 8-contact lead True; all rest segments >= 60 s True; free 50.2 GB
+STEP 8.1 PASS (rest STN-LFP of every chosen recording extracted; checksums recorded; no archives left)
