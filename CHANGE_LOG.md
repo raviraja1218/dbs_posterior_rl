@@ -50,3 +50,12 @@
   Deviation on record. Before the first push: nothing under data/ tracked (OpenNeuro, raw simulations, sealed truth stay
   local), secret scan of files and history empty, no file >= 100 MB. Zenodo DOI still minted only at submission.
 - Cosmetic: p8_lock.sh printed two Phase 7 progress labels (sed copy); the checks run were Phase 8's (logs/p8_fwd.log).
+
+## 2026-12-20 — Step 9.1 definitions (figures)
+- One module per figure in src/dbsrl/plotting/; each calls verify_locked for the phases it reads and reads only locked
+  files (results/phaseN; data/ files only if their SHA-256 matches results/phaseN/data_checksums.sha256). No new
+  statistics in figures: all medians, CIs and p-values come from locked tables/JSON. Every source is logged with its
+  SHA-256 in results/phase9/logs/figures_log.{json,txt}.
+- Style: Arial, or the metric-compatible Liberation Sans; 6-9 pt; Okabe-Ito palette, one fixed colour per controller;
+  widths 5.2/7.5 in, height <= 8.75 in (asserted); TIFF LZW 600 dpi + PDF (+ PNG preview).
+- Batch 1: Fig 3, 4, 5, 6, S6, S8. Batch 2: Fig 1, Fig 2, S1-S5, S7, and the Fig 4 example traces.

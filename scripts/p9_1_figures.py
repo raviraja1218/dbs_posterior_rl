@@ -1,0 +1,40 @@
+"""Step 9.1: build the paper figures from locked files only. usage: python scripts/p9_1_figures.py [Fig3 Fig4 ...]
+Each module verifies the locked phases it reads; every file read is logged with its SHA-256.
+Outputs: paper/figures/*.{tif,pdf} (+ preview PNG), results/phase9/logs/figures_log.json and figures_log.txt."""
+import importlib
+import json
+import pathlib
+import sys
+import time
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
+from dbsrl import provenance as pv  # noqa: E402
+from dbsrl.plotting import style  # noqa: E402
+from dbsrl.plotting.common import Ctx, export  # noqa: E402
+
+FIGS = {"Fig3": ("fig3", False), "Fig4": ("fig4", False), "Fig5": ("fig5", False), "Fig6": ("fig6", False),
+        "S6_Fig": ("figS6", True), "S8_Fig": ("figS8", True)}
+DEV = "--dev" in sys.argv
+want = [a for a in sys.argv[1:] if not a.startswith("--")] or list(FIGS)
+head = pv.git_hash(require_clean=not DEV)
+style.apply()
+LOG = pv.ROOT / "results/phase9/logs"; LOG.mkdir(parents=True, exist_ok=True)
+logf = LOG / "figures_log.json"
+log = json.loads(logf.read_text()) if logf.exists() else {}
+for name in want:
+    mod_name, supp = FIGS[name]
+    mod = importlib.import_module(f"dbsrl.plotting.{mod_name}")
+    t0 = time.time()
+    ctx = Ctx(mod.PHASES)
+    fig = mod.make(ctx)
+    info = export(fig, name, supp=supp)
+    info.update({"module": f"src/dbsrl/plotting/{mod_name}.py", "phases_verified": list(mod.PHASES), "sources": ctx.sources,
+                 "git": head, "font": style.font_name(), "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+    log[name] = info
+    print(f"{name}: {info['width_in']} x {info['height_in']} in, {len(ctx.sources)} locked sources, font {info['font']}, "
+          f"{time.time() - t0:.1f} s")
+logf.write_text(json.dumps(log, indent=1))
+(LOG / "figures_log.txt").write_text("\n".join(
+    f"{k}: {v['width_in']} x {v['height_in']} in, {v['dpi']} dpi, {v['module']}\n" + "\n".join(f"   {s}  {p}" for p, s in v["sources"].items())
+    for k, v in sorted(log.items())) + "\n")
+print(f"figures built: {len(want)}; log: results/phase9/logs/figures_log.txt")
